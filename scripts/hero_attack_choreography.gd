@@ -48,6 +48,14 @@ const MOTIF_COLORS := {
 	"hammer_stamp": Color("#ffb478"), "quick_etch": Color("#c1bfdc"),
 	"mirror_dart": Color("#a5caff"), "veil_step": Color("#ac91f2"),
 	"cinder_brand": Color("#f7997f"), "wildfire_globe": Color("#e8af51"), "sear": Color("#ff693f"),
+	"rivet_rebuke": Color("#e4bc72"), "shieldwheel": Color("#9de5e7"),
+	"gatecrash": Color("#f2a365"), "oathstrike": Color("#d9e7a7"),
+	"shelter_blow": Color("#85d7c7"), "bastion_pulse": Color("#a0d7f3"),
+	"guardian_hook": Color("#a5ced0"), "citadel_step": Color("#87e2b8"),
+	"running_lance": Color("#f1cf7f"), "vaulting_spear": Color("#e7d9ae"),
+	"turning_spear": Color("#cdad81"), "banner_pierce": Color("#f0d28c"),
+	"measured_cut": Color("#eee2c9"), "pursuit_point": Color("#dcb7f2"),
+	"dueling_flourish": Color("#efb3c9"), "victors_feint": Color("#c6b2ed"),
 }
 
 const MOTIF_VARIANTS := {
@@ -64,6 +72,15 @@ const SIGNATURE_EFFECTS := {
 	"bash": "hammer", "shield_ram": "hammer", "rebound": "hammer", "bulwark_charge": "hammer",
 	"slam": "hammer", "meteor_seal": "meteor",
 	"domino_maul": "hammer", "impact_driver": "hammer", "hammer_stamp": "hammer",
+}
+
+# Select reviewed native body clips independently of the contact effect family.
+# A heavy protective rush still emits a dash wake, without borrowing a quick jab pose.
+const AUTHORED_ACTION_FAMILIES := {
+	"rivet_rebuke": "attack_quick", "shieldwheel": "attack_heavy", "gatecrash": "attack_heavy", "oathstrike": "attack_guard",
+	"shelter_blow": "attack_guard", "bastion_pulse": "attack_guard", "guardian_hook": "attack_guard", "citadel_step": "attack_heavy",
+	"running_lance": "attack_quick", "vaulting_spear": "attack_heavy", "turning_spear": "attack_quick", "banner_pierce": "attack_heavy",
+	"measured_cut": "attack_quick", "pursuit_point": "attack_quick", "dueling_flourish": "attack_heavy", "victors_feint": "attack_guard",
 }
 
 
@@ -100,6 +117,8 @@ static func profile(id: String, tile: Dictionary) -> Dictionary:
 		"signature_effect": signature_effect,
 		"sprite_fusion": _sprite_fusion(base_id, tile, style),
 	}
+	if AUTHORED_ACTION_FAMILIES.has(base_id):
+		result["action_family"] = AUTHORED_ACTION_FAMILIES[base_id]
 	result["tile_animation"] = TileAnimation.recipe(id, tile, result)
 	return result
 
@@ -119,7 +138,7 @@ static func _sprite_fusion(base_id: String, tile: Dictionary, style: String) -> 
 		return "energy"
 	if base_id in ["pull", "tether_dart"]:
 		return "energy"
-	if base_id in ["grapple", "hook_bash", "hook_sweep"]:
+	if base_id in ["grapple", "hook_bash", "hook_sweep", "guardian_hook"]:
 		return "impact"
 	if tile.has("chorus_guard") or base_id in ["guard_refrain", "echo_chime"]:
 		return "holy_light"
@@ -147,12 +166,14 @@ static func _style(base_id: String, tile: Dictionary) -> String:
 			or base_id in ["pull", "gravity_hook", "hook_bash", "graviton", "event_horizon"]:
 		return "pull"
 	match base_id:
-		"bash", "shield_ram", "rebound", "shove", "shield_tap", "bellows_strike", "rampart_counter", "riposte", "reversal_plate":
+		"bash", "shield_ram", "rebound", "shove", "shield_tap", "bellows_strike", "rampart_counter", "riposte", "reversal_plate", "rivet_rebuke", "oathstrike":
 			return "thrust"
-		"jab", "pike_thrust", "needle_point", "aegis_intercept", "recoil_thrust":
+		"jab", "pike_thrust", "needle_point", "aegis_intercept", "recoil_thrust", "turning_spear", "measured_cut":
 			return "thrust"
-		"sweep", "iron_arc", "crosscut":
+		"sweep", "iron_arc", "crosscut", "shieldwheel", "dueling_flourish":
 			return "spin"
+		"shelter_blow":
+			return "guard"
 		"meteor_seal", "meteor_volley", "flare_mortar", "short_fuse", "furnace_burst", "cinder_wave", "wildfire_globe", "shieldshock":
 			return "burst"
 		"rail_shot", "star_piercer", "rivet_bolt", "tap_bolt", "sundering_bolt", "spark_shot", "backdraft_bolt", "tonic_dart", "sear":

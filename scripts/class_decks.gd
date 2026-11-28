@@ -1,18 +1,18 @@
 extends RefCounted
 
 const SPECIALTY_COMMONS := {
-	"warden": ["iron_vow", "bellows_strike", "reversal_plate", "rampart_rush"],
-	"bulwark": ["iron_vow", "line_guard", "aegis_intercept", "shieldshock"],
+	"warden": ["iron_vow", "bellows_strike", "reversal_plate", "rampart_rush", "rivet_rebuke", "shieldwheel", "gatecrash", "oathstrike"],
+	"bulwark": ["iron_vow", "line_guard", "aegis_intercept", "shieldshock", "shelter_blow", "bastion_pulse", "guardian_hook", "citadel_step"],
 	"breaker": ["bellows_strike", "rake", "domino_maul", "impact_driver"],
 	"hexwright": ["shrapnel", "tether_dart", "convergence_pulse", "severing_tether"],
 	"wayfarer": ["retreat_shot", "slip_cut", "mirror_dart", "veil_step"],
-	"lancer": ["spur", "slip_cut", "phalanx_charge", "recoil_thrust"],
+	"lancer": ["spur", "phalanx_charge", "recoil_thrust", "running_lance", "vaulting_spear", "turning_spear", "banner_pierce"],
 	"cantor": ["line_guard", "lantern_shot", "guard_refrain", "echo_chime"],
 	"apothecary": ["pilgrim_aid", "lantern_shot", "tonic_dart", "catalyst_flask"],
 	"rune_smith": ["stave_crush", "tap_bolt", "hammer_stamp", "quick_etch"],
 	"starshot": ["retreat_shot", "spark_shot", "backdraft_bolt", "parallax_shot"],
 	"cinder_mage": ["furnace_burst", "bellows_strike", "cinder_brand", "wildfire_globe", "sear"],
-	"duelist": ["finishing_cut", "slip_cut", "pinpoint_lunge", "vanishing_cut"],
+	"duelist": ["finishing_cut", "slip_cut", "pinpoint_lunge", "vanishing_cut", "measured_cut", "pursuit_point", "dueling_flourish", "victors_feint"],
 }
 
 const ALTERNATE_STARTERS := {
@@ -36,7 +36,7 @@ const DECKS := {
 		"summary": "Shield strikes and knockback",
 		"common": ["shield_tap", "bash", "brace", "guard", "pike_thrust", "shove", "sweep", "shot", "cover", "first_aid"],
 		"uncommon": ["shoulder_check", "bulwark_bell", "field_dressing", "hook_sweep"],
-		"extra_common": ["iron_arc", "iron_vow", "line_guard", "pilgrim_aid", "rake", "bellows_strike", "spur", "stave_crush",
+		"extra_common": ["rivet_rebuke", "iron_vow", "shieldwheel", "gatecrash", "rake", "bellows_strike", "spur", "oathstrike",
 			"reversal_plate", "rampart_rush"],
 		"signature": "rampart_counter",
 		"extra_uncommon": ["ward_lantern", "piercing_burst", "reverse_cut"],
@@ -44,7 +44,7 @@ const DECKS := {
 	},
 	"bulwark": {
 		"summary": "Party protection and heavy hits",
-		"common": ["pike_thrust", "cover", "breaker_maul", "guard", "brace", "slam", "shield_tap", "first_aid", "bash", "shot"],
+		"common": ["pike_thrust", "cover", "breaker_maul", "guard", "shelter_blow", "slam", "shield_tap", "bastion_pulse", "guardian_hook", "citadel_step"],
 		"uncommon": ["bulwark_bell", "field_dressing", "shoulder_check", "sundering_bolt"],
 		"extra_common": ["iron_arc", "iron_vow", "line_guard", "pilgrim_aid", "short_fuse", "bellows_strike", "lantern_shot", "stave_crush",
 			"aegis_intercept", "shieldshock"],
@@ -87,7 +87,7 @@ const DECKS := {
 		"summary": "Build momentum by closing and retreating",
 		"common": ["retreat_shot", "pike_thrust", "shove", "jab", "blink", "grapple", "finishing_cut", "brace", "shot", "bash"],
 		"uncommon": ["shoulder_check", "crossfire", "hook_sweep", "sundering_bolt"],
-		"extra_common": ["iron_vow", "rake", "tether_dart", "bellows_strike", "slip_cut", "spur", "crosscut", "tap_bolt",
+		"extra_common": ["running_lance", "vaulting_spear", "tether_dart", "bellows_strike", "turning_spear", "spur", "crosscut", "banner_pierce",
 			"phalanx_charge", "recoil_thrust"],
 		"mobility_specialty": "phalanx_charge",
 		"signature": "comet_charge",
@@ -146,7 +146,7 @@ const DECKS := {
 	},
 	"duelist": {
 		"summary": "Quick hits on one target and finishing blows",
-		"common": ["jab", "finishing_cut", "shield_tap", "pike_thrust", "snap_shot", "blink", "signal_flare", "grapple", "shot", "bash"],
+		"common": ["jab", "finishing_cut", "shield_tap", "measured_cut", "snap_shot", "blink", "signal_flare", "pursuit_point", "dueling_flourish", "victors_feint"],
 		"uncommon": ["shoulder_check", "sundering_bolt", "hook_sweep", "crossfire"],
 		"extra_common": ["iron_arc", "iron_vow", "rake", "slip_cut", "spur", "crosscut", "tap_bolt", "stave_crush",
 			"pinpoint_lunge", "vanishing_cut"],

@@ -2,6 +2,8 @@ extends RefCounted
 
 const ArsenalTiles = preload("res://scripts/arsenal_tiles.gd")
 const ClassExpansionTiles = preload("res://scripts/class_expansion_tiles.gd")
+const ShieldIdentityTiles = preload("res://scripts/shield_identity_tiles.gd")
+const MobileIdentityTiles = preload("res://scripts/mobile_identity_tiles.gd")
 const UniversalTileUpgrades = preload("res://scripts/universal_tile_upgrades.gd")
 const GlassPilotEnemies = preload("res://scripts/glass_pilot_enemies.gd")
 const MoonPilotEnemies = preload("res://scripts/moon_pilot_enemies.gd")
@@ -156,7 +158,7 @@ const CORE_FORGE_FAMILIES := {
 	"bash": BASH_TIERS, "blink": BLINK_TIERS, "shot": SHOT_TIERS, "guard": GUARD_TIERS, "slam": SLAM_TIERS,
 }
 const HERO_CLASSES := {
-	"warden": {"label": "Warden", "description": "Gain 4 guard on the first Bash-family hit each loop."},
+	"warden": {"label": "Warden", "description": "Gain 4 Guard on your first Bash, shield strike, or Guard-granting melee hit each loop."},
 	"bulwark": {"label": "Bulwark", "description": "Once per loop, intercept an ally's incoming strike and reduce it by 6. Alone, reduce your first strike."},
 	"breaker": {"label": "Breaker", "description": "A push that sends a foe into another deals 5 extra damage to both."},
 	"hexwright": {"label": "Hexwright", "description": "Pull tiles draw enemies in with extra force."},
@@ -167,7 +169,7 @@ const HERO_CLASSES := {
 	"rune_smith": {"label": "Rune Smith", "description": "Finish a tile at least 3 beats wide to charge your next hit for 5 bonus damage."},
 	"starshot": {"label": "Starshot", "description": "Ranged critical chance is 15%, rising to 30% beyond 210 units. The first critical shot each loop can dash back. Deal 5 extra damage beyond 200 units."},
 	"cinder_mage": {"label": "Cinder Mage", "description": "Once per loop, hit an enemy pushed or pulled in the last 3 beats to burn it for 3 damage per beat for 2 beats."},
-	"duelist": {"label": "Duelist", "description": "Repeated hits on one target build up to 6 bonus damage. Resets when you switch."}
+	"duelist": {"label": "Duelist", "description": "Repeated hits on your target build up to 6 bonus damage. Switching targets resets the bonus; splash keeps your focus."}
 }
 const CAMPAIGN_ENEMIES := {
 	"recruit": {"name": "Clockwork Recruit", "art": "brass_recruit", "hp": 30, "radius": 24.0, "speed": 87.0,
@@ -514,7 +516,7 @@ const CORE_TILES := {
 }
 
 static var _arsenal_tiles: Dictionary = ArsenalTiles.SPECS.merged(ClassExpansionTiles.SPECS).merged(
-	VanguardSpecialties.SPECS).merged(ArtificeSpecialties.SPECS)
+	VanguardSpecialties.SPECS).merged(ArtificeSpecialties.SPECS).merged(ShieldIdentityTiles.SPECS).merged(MobileIdentityTiles.SPECS)
 static var TILES: Dictionary = CORE_TILES.merged(_arsenal_tiles)
 static var FORGE_FAMILIES: Dictionary = CORE_FORGE_FAMILIES.duplicate()
 
@@ -562,6 +564,16 @@ static func _static_init() -> void:
 
 static func is_ranged_tile(tile_id: String) -> bool:
 	return tile_id in RANGED_TILES or TILES.get(tile_id, {}).get("ranged", false)
+
+
+static func is_warden_shield_strike(tile_id: String) -> bool:
+	var tile: Dictionary = TILES.get(tile_id, {})
+	if tile.is_empty() or int(tile.get("damage", 0)) <= 0:
+		return false
+	if tile.get("family", "") in ["bash", "guard"]:
+		return true
+	return not is_ranged_tile(tile_id) and (tile.get("shield_strike", false)
+		or tile.get("icon", "") == "guard" or int(tile.get("guard", 0)) > 0)
 
 
 static func critical_chance(class_id: String, tile_id: String, distance: float) -> float:
@@ -1886,6 +1898,8 @@ func _heal_from_tile(actor: Dictionary, recipient: Dictionary, tile_id: String, 
 
 
 func _cast_arsenal_attack(actor: Dictionary, target: Dictionary, tile_id: String, tile: Dictionary) -> void:
+	var prior_dash_tick := int(actor.get("last_dash_tick", -1))
+	var prior_teleport_tick := int(actor.get("last_teleport_tick", -1))
 	if tile.get("blink_strike", false) and not _blink_to_target(actor, target, tile_id, 0.0):
 		return
 	var charge := {}
@@ -1909,7 +1923,7 @@ func _cast_arsenal_attack(actor: Dictionary, target: Dictionary, tile_id: String
 	damage += _recent_guard_hit_bonus(actor, tile)
 	if actor.get("last_primary_tile_target", "") == target.id:
 		damage += int(tile.get("repeat_target_damage", 0))
-	var last_blink := int(actor.get("last_teleport_tick", -1))
+	var last_blink := prior_teleport_tick
 	if tile.has("teleport_followup_damage") and last_blink >= 0 and last_blink < tick \
 			and tick - last_blink <= int(tile.teleport_followup_beats) * TICKS_PER_BEAT:
 		damage += int(tile.teleport_followup_damage)
@@ -1939,7 +1953,7 @@ func _cast_arsenal_attack(actor: Dictionary, target: Dictionary, tile_id: String
 	VanguardSpecialties.apply_attack_followup(self, actor, target, tile_id, tile, impact,
 		charge.get("route", PackedVector2Array()))
 	if tile.has("dash_followup_damage") and target.hp > 0:
-		var last_dash := int(actor.get("last_dash_tick", -1))
+		var last_dash := prior_dash_tick
 		if last_dash >= 0 and last_dash < tick and tick - last_dash <= int(tile.dash_followup_beats) * TICKS_PER_BEAT:
 			_damage(actor, target, int(tile.dash_followup_damage), tile_id, "Backdraft", {"dash_followup": true})
 	_apply_splash(actor, target, tile_id, tile, healing_bonus)
@@ -1982,6 +1996,7 @@ func _cast_arsenal_attack(actor: Dictionary, target: Dictionary, tile_id: String
 		if tile.has("intercept_guard"):
 			VanguardSpecialties.prime_intercept(self, actor, tile_id, tile)
 	_apply_arsenal_guard_followups(actor, tile_id, tile)
+	_warden_guard(actor, tile_id)
 
 
 func _apply_arsenal_guard_followups(actor: Dictionary, tile_id: String, tile: Dictionary) -> void:
@@ -2180,6 +2195,8 @@ func _cast_guard(actor: Dictionary, tile_id: String, tile: Dictionary, rule: Str
 			else:
 				_damage(actor, target, damage, tile_id)
 		_guard_from_tile(actor, actor, tile.guard, tile_id)
+		if not target.is_empty():
+			_warden_guard(actor, tile_id)
 		if tile.has("bastion_block_threshold"):
 			_prime_bastion_ward(actor, tile_id, tile)
 		if target.is_empty() and not _activation.is_empty():
@@ -2246,7 +2263,8 @@ func _blink_to_target(actor: Dictionary, target: Dictionary, tile_id: String, re
 
 func _warden_guard(actor: Dictionary, tile_id: String) -> void:
 	var loop_index := floori(float(tick - 1) / LOOP_TICKS)
-	if actor.name == "Warden" and actor.last_bash_loop != loop_index:
+	var class_id: String = actor.get("class", "warden" if actor.name == "Warden" else "")
+	if class_id == "warden" and actor.last_bash_loop != loop_index and is_warden_shield_strike(tile_id):
 		actor.last_bash_loop = loop_index
 		_guard(actor, 4, tile_id)
 
@@ -4288,6 +4306,10 @@ func _class_attack_damage(actor: Dictionary, target: Dictionary, tile_id: String
 				target["burn_tick"] = tick + TICKS_PER_BEAT
 				target["burn_left"] = 2
 		"duelist":
+			# A blade's secondary splash must not select a different duel target.
+			if _activation.get("actor") == actor.id and _activation.get("tile") == tile_id \
+					and _activation.get("target") != target.id:
+				return amount
 			var streak := 0
 			if actor.get("focus_target", "") == target.id:
 				streak = mini(3, actor.get("focus_streak", 0) + 1)

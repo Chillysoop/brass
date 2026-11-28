@@ -123,6 +123,9 @@ func release_seconds(state: String) -> float:
 
 
 static func action_family(profile: Dictionary, identity := "") -> String:
+	var authored: String = str(profile.get("action_family", ""))
+	if authored in ["attack_quick", "attack_heavy", "attack_ranged", "attack_cast", "attack_guard", "attack_mobility"]:
+		return authored
 	var style: String = profile.get("style", "slash")
 	var beats := int(profile.get("tile_animation", {}).get("beats", profile.get("beats", 0)))
 	if style == "spin" or (beats >= 4 and style in ["shot", "bolt", "heavy", "burst", "mine", "thrust"]):

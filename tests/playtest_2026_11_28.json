@@ -1,0 +1,409 @@
+{
+  "date": "2026-11-28",
+  "baseline_build": "c2fa0dee2c217ab59365c29caae5536eed55c356",
+  "scope": "Class identity for Warden, Bulwark, Lancer and Duelist; combat correctness; multihero UI runs; compact window usability.",
+  "constraints": [
+    "Map environmental work paused",
+    "Existing targeting retained without expansion",
+    "No scout previews, enemy tips, forced combo coaching, or new drawbacks"
+  ],
+  "method": {
+    "interface": "Visible Windows UI using computer-use; all run choices, reward picks, inventory changes and fights controlled through the UI.",
+    "profiles": "Copy of the previously UI-earned 24 November test profiles in a new isolated APPDATA directory; real user saves untouched.",
+    "knowledge": "Informed playtest after implementing the changes, not a blind first-time-player test.",
+    "live_gameplay": "All choices and combat were operated through visible UI. No forced seeds, rewards, hero stats, wins or run advancement.",
+    "progression": "Slot1 had legitimately earned Easy completion and22Marks from the24November UI test. Medium awarded41Marks. Spent24earnedMarks to unlock Bulwark,Lancer,Rune Smith; Hard awarded69Marks. No stat meta or mastery selected.",
+    "separation": "Actual UI attempts below are separate from code-driven model audits and rendering/regression fixtures.",
+    "viewport": "Native Windows Godot window at856x565, with Windows DPI virtualization producing573x409 captures, plus maximized2560x1440 capture. GPU fixtures also checked actual engine856x535/565 and1280x800.",
+    "user_saves": "Untouched; all test data was isolated under a temporary APPDATA directory."
+  },
+  "implementation": {
+    "common_decks_per_affected_class": 20,
+    "new_common_roots": 16,
+    "total_new_family_forms": 144,
+    "authored_upgrade_forms": 128,
+    "forge_shape": "1-2-2-2-2 shared choices; each rarity changes or adds a combat rule",
+    "overlaps": {
+      "warden_bulwark": {
+        "before": 14,
+        "after": 6
+      },
+      "lancer_duelist": {
+        "before": 13,
+        "after": 5
+      }
+    },
+    "mechanics_fixes": [
+      "Warden passive recognizes damaging shield/Guard-granting melee hits and remains once per loop",
+      "Duelist secondary splash preserves primary-target focus",
+      "Earlier dash/teleport history is captured before the current ability's own movement"
+    ],
+    "visuals": "Authored emitter recipes, native action selection and existing per-frame weapon/hand anchors for all16new roots; exact tile-end release retained.",
+    "legacy_saves": "Removed draft roots and their upgrades remain valid owned tiles. IDs and save format preserved."
+  },
+  "ui_attempts": [
+    {
+      "difficulty": "Medium",
+      "region": "Brass Frontier",
+      "seed": 1340429708,
+      "lead": "Warden",
+      "meta": [],
+      "mastery": null,
+      "openingRelic": "Bridgeplate",
+      "act1": {
+        "result": "Victory",
+        "hp": 91,
+        "recruited": "Duelist",
+        "kit": "Blade and Shield",
+        "nodes": [
+          "Gate Trial",
+          "Class Cache",
+          "Wall Patrol",
+          "The Tempered Guard",
+          "Dust Patrol",
+          "Ember Post",
+          "Tollkeeper"
+        ],
+        "relics": [
+          "Bridgeplate",
+          "Barrage Rack",
+          "Tollkeeper's Repair Kit"
+        ],
+        "notable": [
+          "New Rivet Rebuke offered after opening and selected.",
+          "Elite ended at93HP; damage window ranked Rivet Rebuke at11 damage.",
+          "Same-width stored Stand Together swapped with Rampart Counter.",
+          "Rest directly advanced one Rivet Rebuke to Companion Rivet without matching copies.",
+          "Selected new Legendary Unbroken Rhythm from first boss; auto-equipped final beat."
+        ]
+      },
+      "status_note": "Completed both acts",
+      "act2": {
+        "nodes": [
+          "Upper Gate Patrol",
+          "Dust Patrol",
+          "Roadside Shop",
+          "Gate Watch",
+          "Piston Guard",
+          "Lantern Camp",
+          "The Gilded Marshal"
+        ],
+        "choices": [
+          "New Victor's Feint and Pursuit Point selected",
+          "Shop Shield Ram,Field Dressing,Brass Metronome",
+          "Shield Ram three-copy combine→Rebound Rare; wider output stored safely until space freed",
+          "Reward third Victor's Feint→Guarded Feint; rest→Returning Feint",
+          "Equal-width Pursuit Point/Returning Feint swap"
+        ],
+        "save_check": "Saved and quit during Piston Guard's first of two hero rewards. Relaunch resumed the same pending hero draft, then the second hero's third-copy upgrade."
+      },
+      "result": "victory",
+      "final_boss": "The Gilded Marshal",
+      "final_hp": {
+        "Warden": 59,
+        "Duelist": 77
+      },
+      "unlocks": [
+        "Brass Frontier Hard",
+        "Glass Foundry Easy"
+      ],
+      "marks_earned": 41,
+      "marks_available": 63,
+      "additional_checks": [
+        "reward third-copy Victor's Feint automatically prompted forge",
+        "Rest upgraded Guarded Feint to Returning Feint without duplicates",
+        "Equal-width Pursuit Point / Returning Feint swap persisted",
+        "save-title/quit/relaunch resumed correct queued hero reward"
+      ],
+      "limitations": "Informed UI playtest after implementation; no stat meta or mastery selected; slot copied from previously earned Easy clear."
+    },
+    {
+      "seed": 984495266,
+      "lead": "Duelist",
+      "starter_relic": "Pocket Bell",
+      "starter_tile": "Jab",
+      "stat_meta": false,
+      "mastery": false,
+      "classes_unlocked_with_earned_marks": [
+        "Bulwark",
+        "Lancer",
+        "Rune Smith"
+      ],
+      "act1_nodes": [
+        "Gate Trial",
+        "Salvage Bench: copied Jab",
+        "Scrap Brigade",
+        "Brass Vanguard",
+        "Roadside Shop",
+        "Ember Post",
+        "Tollkeeper"
+      ],
+      "decisions": [
+        "Jab Armor-Piercing opening reward",
+        "Spur from first regular win",
+        "Dragged two-wide Spur ahead of three quick jabs; neighbors slid into free cells"
+      ],
+      "act1_result": {
+        "boss_victory_hp": 14,
+        "elite_victory_hp": 40,
+        "relics": [
+          "Pocket Bell",
+          "Barrage Rack",
+          "Tollkeeper's Repair Kit"
+        ],
+        "legendary": "Dawn Bastion",
+        "recruit": "Apothecary",
+        "kit": "Field Medic",
+        "recovery_changes": [
+          "Moved Sundering Bolt to Apothecary",
+          "Equipped Dawn Bastion early on Duelist",
+          "Moved Emergency Dose to start of healer lane"
+        ],
+        "notes": "Choosing Jab as opener caused early out-of-range misses. Moving Spur first improved contact; under-filled offense made elite costly. No stat tuning."
+      },
+      "act2_nodes": [
+        "Upper Gate Patrol",
+        "Dust Patrol",
+        "Piston Guard",
+        "Brass Vanguard",
+        "Roadside Shop",
+        "Lantern Camp",
+        "Gilded Marshal"
+      ],
+      "act2_before_boss": {
+        "hp": {
+          "Duelist": 100,
+          "Apothecary": 100
+        },
+        "relic_additions": [
+          "Guard Relay",
+          "Mercy Seal"
+        ],
+        "upgrade_checks": [
+          "Reward drag displaced two overlapping tiles into storage",
+          "Rare Sundering Bolt third copy combined using timeline+storage+reward into Incendiary Epic",
+          "Rest advanced Jab Executioner into Shockwave Legendary"
+        ]
+      },
+      "act2_result": {
+        "boss_victory_hp": {
+          "Duelist": 9,
+          "Apothecary": 100
+        },
+        "legendary_rewards": [
+          "Master's Point",
+          "Mercy Rain"
+        ],
+        "recruit": "Lancer",
+        "kit": "Outrider"
+      },
+      "act3_nodes": [
+        "Regent's Outer Guard",
+        "Dust Patrol",
+        "Piston Guard",
+        "Brass Vanguard",
+        "Roadside Shop",
+        "Lantern Camp",
+        "Iron Regent"
+      ],
+      "act3_checks": [
+        "Lancer recruited and filled from spare party tiles without loss",
+        "Legacy Rare Running Lance (Comet Charge family) replaced Phalanx Charge via reward drag",
+        "Three-hero reward queues completed after every win",
+        "Snap Shot reward third-copy combine returned to third-hero draft"
+      ],
+      "act3_hp_progress": [
+        {
+          "node": "Regent's Outer Guard",
+          "Duelist": 55,
+          "Apothecary": 100,
+          "Lancer": 100
+        },
+        {
+          "node": "Dust Patrol",
+          "Duelist": 100,
+          "Apothecary": 100,
+          "Lancer": 100
+        }
+      ],
+      "act3_result": {
+        "result": "Victory",
+        "final_hp": {
+          "Duelist": 85,
+          "Apothecary": 100,
+          "Lancer": 100
+        },
+        "earned_marks": 69,
+        "available_marks": 108,
+        "masteries_unlocked": [
+          "Apothecary",
+          "Lancer"
+        ],
+        "trophies": [
+          "Finishing Cut · Incendiary",
+          "Snap Shot · Executioner",
+          "Meteor Seal"
+        ],
+        "relics_added": [
+          "Bridgeplate",
+          "Stepped Gear"
+        ],
+        "checks": [
+          "Final three per-hero trophy picks persisted to victory recap",
+          "Rest direct upgrade Meteor Run→Thunder Gallop, then empty arena/storage",
+          "Actual movement family was legacy Comet Charge; Rare label Running Lance collided with new Common root and is being renamed Comet Lance"
+        ],
+        "no_stat_meta": true,
+        "no_masteries_selected": true
+      },
+      "result": "Victory: full three-act Hard run",
+      "observations": [
+        "First-act elite left Duelist40HP; Tollkeeper14HP; second-act boss9HP. Recovery required changing placement and sharing party healing.",
+        "Moving Dawn Bastion early and healing onto two heroes restored the lead hero to full HP by midActIII.",
+        "Quick reward clicks safely stored items when lanes were full. Explicit reward drags equipped and displaced or swapped tiles as shown.",
+        "ActIII elite and final boss completed all3hero tile queues. Final trophies reached the correct3hero recap."
+      ],
+      "animation_note": "ActIII's Rare Running Lance→Meteor Run→Thunder Gallop belonged to the existing Comet Charge family, not the new Common Running Lance root. The confusing Rare label is now Comet Lance."
+    },
+    {
+      "scope": "Targeted opening and compact UI validation, not a completed expedition or fresh-profile blind test",
+      "seed": 2378680945,
+      "difficulty": "Medium",
+      "class": "Rune Smith",
+      "no_stat_meta": true,
+      "no_mastery": true,
+      "starter_relic": "Stepped Gear",
+      "starter_tile": "Slam",
+      "nodes": [
+        "Gate Trial: victory95HP",
+        "Gate Watch: victory89HP",
+        "Roadside Shop: purchased Slam24gold, Purchased card retained"
+      ],
+      "final_hp": 89,
+      "result": "Stopped and saved after targeted checks",
+      "checks": [
+        "Unlocked Rune Smith selected through Choose from roster",
+        "Full compact Title/region/difficulty/hero/relic/starter flows reachable",
+        "Quick Etch clicked into the cell directly following four-wide Slam",
+        "Shop third Slam stored safely",
+        "Storage Combine3 consumed timeline+storage copies into Shockwave",
+        "Shockwave dragged back before Quick Etch in compact window",
+        "Maximize restored normal large-screen layout",
+        "Save & title returned to Continue with same profile"
+      ]
+    }
+  ],
+  "ui_findings": [
+    {
+      "area": "Compact scaling",
+      "status": "Fixed and retested",
+      "finding": "The original restored native window still scaled a1280x800 reference down, making text smaller than compact fixtures. Adaptive reference sizing now uses the real smaller window while preserving large-window aspect scaling."
+    },
+    {
+      "area": "Compact title and selection",
+      "status": "Fixed and retested",
+      "finding": "Clipped title commands and region/difficulty cards are now reachable. Compact title uses a single-line wordmark; regions browse whole cards in a responsive grid with fixed Back; all3difficulties and seed entry fit."
+    },
+    {
+      "area": "Ability identification",
+      "status": "Fixed and regression-tested",
+      "finding": "Different-family labels collided. Existing Comet Rare renamed Comet Lance; new upgrade labels renamed Rivet Verdict,Oathbound Reprisal,Turning Standard. IDs/mechanics unchanged. Naming regression covers144new forms against all other families."
+    },
+    {
+      "area": "Reward, storage and forge",
+      "status": "Passed in actual UI",
+      "finding": "Same-width swaps, displacement to storage, cross-hero transfers, reward third-copy upgrades, direct rest upgrades, manual storage Combine3, and partial-party queued-reward save/resume all completed without lost items."
+    },
+    {
+      "area": "Shop",
+      "status": "Passed in actual UI",
+      "finding": "Purchased stock stayed visible and grey. Recover was disabled at full party HP. Rune Smith shop purchase stored safely and combined with timeline copies through storage."
+    },
+    {
+      "area": "Combat stats overlay",
+      "status": "Passed in Medium actual UI and GPU fixtures",
+      "finding": "Semi-transparent right-side stats overlapped combat without replacing or resizing the arena. Later Rune Smith encounters ended before the attempted live stats inspection; no extra per-tile stats claim for that check."
+    },
+    {
+      "area": "Range and openings",
+      "status": "Design observation",
+      "finding": "Hard Duelist's one-beat Jab opener spent early activations out of melee range. Moving a rush attack first improved contact. One informed attempt cannot establish opening balance across classes."
+    },
+    {
+      "area": "Encounter readability",
+      "status": "Follow-up recommendation",
+      "finding": "Dust Patrol,Piston Guard and Brass Vanguard labels recur across acts even when formations differ. Consider distinct encounter names by roster/role so variety is easier to perceive; this needs no map environmental work."
+    },
+    {
+      "area": "Later enemy body animation",
+      "status": "Known remaining art gap",
+      "finding": "Read-only asset audit found12enemyidentities with nativeRun+Attack,3withnativeAttack/noRun,77withidle+proceduralmovement. The first-act roster has native attack/run coverage. This pass does not claim new native sheets for all later enemies."
+    },
+    {
+      "area": "Mouse coordinates",
+      "status": "No product input bug reproduced",
+      "finding": "Some Sky clicks near the maximized Menu hit an adjacent control under DPI virtualization. Engine-window coordinate input through1.35xscale and96pxletterboxing passed. No speculative product workaround added."
+    }
+  ],
+  "supplemental_models": {
+    "method": "96code-driven seeded full-run simulations using2existing heuristic policies, sixclasses, Medium/Hard, seeds1-4. They are not UI playtests or estimates of human win rates.",
+    "runs": 96,
+    "wins": 46,
+    "losses": 50,
+    "incomplete": 0,
+    "coverage": "All16new roots offered naturally;8usedincombat;7retainedinfinalbuilds.64affectedclassruns:61offerednewcontent,24equippedit,17retainedit.",
+    "legal_forge_upgrades": 299,
+    "upgrade_actions": {
+      "reward_combines": 97,
+      "camp_upgrades": 121,
+      "inventory_combines": 81
+    },
+    "limitations": [
+      "Small seed sample",
+      "Old heuristic scorer does not value every new mechanic equally",
+      "Results should motivate further human class tests rather than automatic stat tuning"
+    ]
+  },
+  "verification": {
+    "broad_runner_results": 70,
+    "headless_note": "All 70 runner entries passed with empty stderr and no errors/warnings; two render-only suites intentionally skipped under headless and subsequently passed with a real GPU.",
+    "gpu_identity": {
+      "release_sequences": 889,
+      "wide_preparation_sequences": 129,
+      "exact_duplicate_sequences": 0,
+      "visibility_normalization_preparation_failures": 0,
+      "similarity_review": "206 tile IDs fell below the audit's 6% normalized-distance review threshold, including 32 of the 144 new forms. These are similarity signals, not exact duplicates. Bastion Pulse and Bulwark Bell are the closest new-base comparison, sharing a holy-light foundation. Further art differentiation remains worthwhile; no claim that every effect looks far apart."
+    },
+    "gpu_contact": {
+      "tiles": 889,
+      "display_sizes_px": [26, 55],
+      "phases": "Exact release progress zero plus three miss phases",
+      "failures": 0
+    },
+    "forge_presentation_cases": 2667,
+    "targeted": [
+      "Deck size,ownership,exclusivity,specialty and legacy checkpoint preservation",
+      "All144new forms exact tile-end activation including beat12",
+      "Class passives,prior-vs-self movement,primary-vs-splash focus,party protection and solo fallback",
+      "Full longest ability descriptions in1/2/3hero reward/shop layouts",
+      "Native compact title/regions/difficulty/hero/relic/starter navigation and menu input",
+      "Packed runtime from a separate candidate directory without source fallback"
+    ],
+    "packed_catalog": {
+      "tiles": 889,
+      "authored_visual_roots": 145,
+      "actors": 104,
+      "native_motions": 93,
+      "extra_hero_actions": 18,
+      "reactions": 24,
+      "particle_frames": 144
+    },
+    "live_logs": "No runtime errors in the visible UI test sessions."
+  },
+  "remaining_limits": [
+    "Only two full multihero UI victories in this pass; Rune Smith was a targeted opening check.",
+    "These informed runs do not replace another blind first-time-player test.",
+    "New-family authored timing/render fixtures cover all forms; actual expeditions did not naturally equip every new root.",
+    "All12classes were covered by existing regression suites, but this content expansion changes only4classes."
+  ]
+}

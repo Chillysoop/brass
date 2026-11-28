@@ -25,7 +25,7 @@ const BOSS_RELICS := {
 }
 const EARLY_BUILD_DIRECTIONS := {
 	"warden": [
-		{"label": "Guard and counter", "opening": "iron_arc", "followup": "iron_vow"},
+		{"label": "Guard and counter", "opening": "rivet_rebuke", "followup": "iron_vow"},
 		{"label": "Timed knockback", "opening": "bellows_strike", "followup": "shove"},
 	],
 	"hexwright": [

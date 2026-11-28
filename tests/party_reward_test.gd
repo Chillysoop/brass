@@ -12,18 +12,38 @@ const ORIGINAL_STARTERS := {
 	"rune_smith": "slam", "starshot": "rivet_bolt", "cinder_mage": "shrapnel", "duelist": "jab",
 }
 const EXCLUSIVE_COMMONS := {
-	"warden": ["reversal_plate", "rampart_rush"],
-	"bulwark": ["aegis_intercept", "shieldshock"],
+	"warden": ["reversal_plate", "rampart_rush", "rivet_rebuke", "shieldwheel", "gatecrash", "oathstrike"],
+	"bulwark": ["aegis_intercept", "shieldshock", "shelter_blow", "bastion_pulse", "guardian_hook", "citadel_step"],
 	"breaker": ["domino_maul", "impact_driver"],
 	"hexwright": ["convergence_pulse", "severing_tether"],
 	"wayfarer": ["mirror_dart", "veil_step"],
-	"lancer": ["phalanx_charge", "recoil_thrust"],
+	"lancer": ["phalanx_charge", "recoil_thrust", "running_lance", "vaulting_spear", "turning_spear", "banner_pierce"],
 	"cantor": ["guard_refrain", "echo_chime"],
 	"apothecary": ["tonic_dart", "catalyst_flask"],
 	"rune_smith": ["hammer_stamp", "quick_etch"],
 	"starshot": ["backdraft_bolt", "parallax_shot"],
 	"cinder_mage": ["cinder_brand", "wildfire_globe", "sear"],
-	"duelist": ["pinpoint_lunge", "vanishing_cut"],
+	"duelist": ["pinpoint_lunge", "vanishing_cut", "measured_cut", "pursuit_point", "dueling_flourish", "victors_feint"],
+}
+const IDENTITY_COMMONS := {
+	"warden": ["rivet_rebuke", "shieldwheel", "gatecrash", "oathstrike"],
+	"bulwark": ["shelter_blow", "bastion_pulse", "guardian_hook", "citadel_step"],
+	"lancer": ["running_lance", "vaulting_spear", "turning_spear", "banner_pierce"],
+	"duelist": ["measured_cut", "pursuit_point", "dueling_flourish", "victors_feint"],
+}
+const EXTRA_UNCOMMONS := {
+	"warden": ["ward_lantern", "piercing_burst", "reverse_cut"],
+	"bulwark": ["ward_lantern", "piercing_burst", "flare_mortar"],
+	"breaker": ["piercing_burst", "reverse_cut", "flare_mortar"],
+	"hexwright": ["ward_lantern", "piercing_burst", "flare_mortar"],
+	"wayfarer": ["ward_lantern", "piercing_burst", "reverse_cut"],
+	"lancer": ["reverse_cut", "piercing_burst", "flare_mortar"],
+	"cantor": ["ward_lantern", "piercing_burst", "flare_mortar"],
+	"apothecary": ["ward_lantern", "reverse_cut", "flare_mortar"],
+	"rune_smith": ["ward_lantern", "piercing_burst", "flare_mortar"],
+	"starshot": ["piercing_burst", "reverse_cut", "flare_mortar"],
+	"cinder_mage": ["piercing_burst", "reverse_cut", "flare_mortar"],
+	"duelist": ["ward_lantern", "reverse_cut", "flare_mortar"],
 }
 
 var failures: Array[String] = []
@@ -76,8 +96,7 @@ func _check_class_decks() -> void:
 		var uncommon: Array = ClassDecks.uncommon(class_id)
 		var signature := ClassDecks.signature(class_id)
 		var exclusive: Array = EXCLUSIVE_COMMONS[class_id]
-		var expansion_common_count := 8 + exclusive.size()
-		var common_count := 10 + expansion_common_count
+		var common_count := 21 if class_id == "cinder_mage" else 20
 		_check(common.size() == common_count and common.all(func(id: String):
 			return common.count(id) == 1 and ArenaSim.TILES.has(id) \
 				and ArenaSim.TILES[id].get("rarity", "common") == "common"),
@@ -87,12 +106,17 @@ func _check_class_decks() -> void:
 			"%s should have 8 distinct Uncommons." % class_id)
 		var new_commons := common.filter(func(id: String): return id in ClassExpansionTiles.COMMON_IDS)
 		var new_uncommons := uncommon.filter(func(id: String): return id in ClassExpansionTiles.UNCOMMON_IDS)
-		_check(new_commons.size() == expansion_common_count and new_uncommons.size() == 4,
-			"%s should gain %d extra Commons and four extra Uncommons." % [class_id, expansion_common_count])
+		var expansion_common_count := 6 if class_id in ["warden", "lancer"] else (11 if class_id == "cinder_mage" else 10)
+		_check(new_commons.size() == expansion_common_count and new_uncommons == [signature] + EXTRA_UNCOMMONS[class_id],
+			"%s should preserve its remaining expansion Commons and its exact signature plus three expansion Uncommons." % class_id)
+		if IDENTITY_COMMONS.has(class_id):
+			_check(IDENTITY_COMMONS[class_id].size() == 4 and IDENTITY_COMMONS[class_id].all(func(id: String): return id in common),
+				"%s replaces four shared Commons with four exclusive identity roots while keeping its deck at twenty." % class_id)
 		_check(uncommon.filter(func(id: String): return signature_owners.has(id)) == [signature],
 			"%s should list only its own signature." % class_id)
 		var specialties := ClassDecks.specialties(class_id)
-		_check(specialties.size() == 2 + exclusive.size() and exclusive.all(func(id: String):
+		var shared_specialties := 1 if class_id == "lancer" else 2
+		_check(specialties.size() == shared_specialties + exclusive.size() and exclusive.all(func(id: String):
 			return id in specialties), "%s should have its own specialty list." % class_id)
 		for id: String in specialties:
 			var tier_sizes := TilePacking.forge_tiers(id).map(func(tier: Array): return tier.size())
@@ -152,8 +176,9 @@ func _check_specialty_paths(id: String) -> void:
 		for index in range(tiers[tier].size()):
 			var variant: String = tiers[tier][index]
 			var tile: Dictionary = ArenaSim.TILES[variant]
+			var improves_primary: bool = tile.damage > base.damage if base.damage > 0 else tile.get("guard", 0) > base.get("guard", 0)
 			_check(tile.get("upgrade_path") == path_names[index] and tile.width == base.width and tile.targets == base.targets
-				and tile.damage > base.damage and TilePacking.next_options(variant) == next,
+				and improves_primary and TilePacking.next_options(variant) == next,
 				"%s should preserve its named path, timing, targets, and access to both next forms." % variant)
 
 

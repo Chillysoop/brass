@@ -8,21 +8,21 @@ const FrontierRun = preload("res://scripts/frontier_run.gd")
 
 const MATCHED_SEEDS := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 42, 76]
 const DIRECTIONS := {
-	"warden": [["iron_arc", "iron_vow"], ["bellows_strike", "shove"]],
+	"warden": [["rivet_rebuke", "iron_vow"], ["bellows_strike", "shove"]],
 	"hexwright": [["shrapnel", "furnace_burst"], ["rake", "line_guard"]],
 	"starshot": [["spark_shot", "signal_flare"], ["retreat_shot", "tap_bolt"]],
 }
 const MARSHAL_BUILDS := {
 	"team": {
 		"heroes": ["warden", "starshot"],
-		"tiles": [["dawn_bastion", "bash", "iron_arc", "shield_tap"],
+		"tiles": [["dawn_bastion", "bash", "shieldwheel", "shield_tap"],
 			["rivet_bolt", "deadeye", "shot", "sundering_bolt"]],
 		"break": "marshal_shattered",
 	},
 	"pressure": {
 		"heroes": ["starshot", "warden"],
 		"tiles": [["rivet_bolt", "spark_shot", "star_piercer", "deadeye"],
-			["guard", "iron_arc", "first_aid", "ward_lantern"]],
+			["guard", "shieldwheel", "first_aid", "ward_lantern"]],
 		"break": "marshal_pressure_break",
 	},
 	"defense": {

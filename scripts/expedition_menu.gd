@@ -94,6 +94,18 @@ func _show_page(page: String, location: String = "brass") -> void:
 func _focus_current_page() -> void:
 	if is_instance_valid(_focus_target) and _focus_target.is_visible_in_tree():
 		_focus_target.grab_focus()
+		_reveal_focused_selection.call_deferred()
+
+
+func _reveal_focused_selection() -> void:
+	var viewport := find_child("ExpeditionCardViewport", true, false) as ScrollContainer
+	if viewport == null or not is_instance_valid(_focus_target):
+		return
+	var surface := _focus_target.get_parent() as Control
+	while surface != null and not surface is PanelContainer:
+		surface = surface.get_parent() as Control
+	if surface != null and surface.size.y <= viewport.size.y:
+		viewport.ensure_control_visible(surface)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -115,29 +127,43 @@ func _title() -> void:
 	var content := HBoxContainer.new()
 	content.size_flags_vertical = SIZE_EXPAND_FILL
 	rows.add_child(content)
+	var title_view := ScrollContainer.new()
+	title_view.name = "TitleActionsViewport"
+	title_view.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	title_view.follow_focus = true
+	title_view.size_flags_vertical = SIZE_EXPAND_FILL
+	content.add_child(title_view)
 	var left := _stack(11)
-	left.custom_minimum_size.x = 438
+	left.size_flags_horizontal = SIZE_EXPAND_FILL
+	left.size_flags_vertical = SIZE_EXPAND_FILL
 	left.alignment = BoxContainer.ALIGNMENT_CENTER
-	content.add_child(left)
+	title_view.add_child(left)
 	var wordmark := _label("Brass &\nAether", 67, IVORY, true)
+	wordmark.name = "TitleWordmark"
 	wordmark.add_theme_color_override("font_shadow_color", Color("#0a121b"))
 	wordmark.add_theme_constant_override("shadow_offset_x", 2)
 	wordmark.add_theme_constant_override("shadow_offset_y", 3)
 	left.add_child(wordmark)
 	left.add_child(_rule())
-	left.add_child(_space(13))
+	var title_space := _space(13)
+	left.add_child(title_space)
 	var resumable: bool = not _run.data.is_empty()
+	var resume_caption: Label
+	var title_buttons: Array[Button] = []
 	if resumable:
 		var caption: String = "View run result" if _run.data.get("phase") == "result" else "Continue"
 		var resume := _button(caption, func(): resume_requested.emit(), true)
 		resume.name = "ContinueRun"
 		left.add_child(resume)
+		title_buttons.append(resume)
 		_focus_target = resume
-		left.add_child(_label(_resume_caption(), 16, TEAL))
+		resume_caption = _label(_resume_caption(), 16, TEAL)
+		left.add_child(resume_caption)
 	var start := _button("New Expedition", func(): _show_page("regions", _latest_region()), not resumable)
 	GameIcons.decorate(start, "route", 24)
 	start.name = "NewExpedition"
 	left.add_child(start)
+	title_buttons.append(start)
 	var start_hint := _wrap("Start a new run with this slot’s unlocks and Aether Marks.", 16, TEAL)
 	start_hint.name = "NewExpeditionHint"
 	left.add_child(start_hint)
@@ -147,13 +173,16 @@ func _title() -> void:
 	GameIcons.decorate(chart, "relic", 24)
 	chart.name = "AetherChart"
 	left.add_child(chart)
+	title_buttons.append(chart)
 	var practice := _button("Arena Practice", func(): practice_requested.emit())
 	GameIcons.decorate(practice, "battle", 24)
 	practice.name = "ArenaPractice"
 	left.add_child(practice)
+	title_buttons.append(practice)
 	var quit := _button("Quit", func(): quit_requested.emit(), false, true)
 	quit.name = "Quit"
 	left.add_child(quit)
+	title_buttons.append(quit)
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 12)
 	rows.add_child(footer)
@@ -165,7 +194,43 @@ func _title() -> void:
 	slot_status.name = "ActiveSaveSlot"
 	footer.add_child(slot_status)
 	if not _run.save_error.is_empty():
-		rows.add_child(_label(_run.save_error, 15, CORAL))
+		left.add_child(_wrap(_run.save_error, 15, CORAL))
+	var fit_title := func():
+		if not is_instance_valid(screen) or not is_instance_valid(left):
+			return
+		var compact := size.y < 700 or size.x < 900
+		var short := size.y < 500
+		var inset_x := (16 if short else 24) if compact else 53
+		var inset_y := (16 if short else 24) if compact else 38
+		for side: String in ["left", "right"]:
+			screen.add_theme_constant_override("margin_" + side, inset_x)
+		for side: String in ["top", "bottom"]:
+			screen.add_theme_constant_override("margin_" + side, inset_y)
+		title_view.custom_minimum_size.x = minf(438, maxf(1, size.x - inset_x * 2))
+		rows.add_theme_constant_override("separation", 8 if short else (10 if compact else 14))
+		left.add_theme_constant_override("separation", 5 if short else (7 if compact else 11))
+		wordmark.text = "Brass & Aether" if compact else "Brass &\nAether"
+		wordmark.add_theme_font_size_override("font_size", 34 if short else (42 if compact else 67))
+		title_space.visible = not compact
+		start_hint.visible = not compact
+		if resume_caption != null:
+			resume_caption.add_theme_font_size_override("font_size", 14 if compact else 16)
+		slot_status.add_theme_font_size_override("font_size", 13 if short else (14 if compact else 15))
+		for button: Button in title_buttons + [choose_slots]:
+			button.custom_minimum_size.y = 34 if short else (40 if compact else 46)
+			if button == choose_slots:
+				button.custom_minimum_size.y = 34 if short else 36
+			for state: String in ["normal", "hover", "pressed", "disabled"]:
+				var style := button.get_theme_stylebox(state).duplicate() as StyleBoxFlat
+				style.content_margin_top = 4 if short else (6 if compact else 11)
+				style.content_margin_bottom = style.content_margin_top
+				button.add_theme_stylebox_override(state, style)
+	resized.connect(fit_title)
+	screen.tree_exiting.connect(func():
+		if resized.is_connected(fit_title):
+			resized.disconnect(fit_title)
+	)
+	fit_title.call()
 
 
 func _save_slots() -> void:
@@ -248,10 +313,9 @@ func _regions() -> void:
 	_backdrop("title-art.webp", "arena.webp", 0.26)
 	var layout := _body()
 	_header(layout, "Choose a region", "Title", func(): _show_page("title"))
-	var cards := HBoxContainer.new()
-	cards.add_theme_constant_override("separation", 14)
-	cards.size_flags_vertical = SIZE_EXPAND_FILL
-	layout.add_child(cards)
+	var viewport := _selection_viewport(layout)
+	var cards := _selection_grid(viewport, 4)
+	var records: Array[Dictionary] = []
 	for id: String in REGIONS:
 		var region: Dictionary = REGIONS[id]
 		var available: bool = region.implemented and _run.can_start("easy", id)
@@ -261,7 +325,8 @@ func _regions() -> void:
 		art.size_flags_vertical = SIZE_EXPAND_FILL
 		var copy := _card_copy(card, 260)
 		copy.add_child(_label(status, 13, TEAL if available else CORAL))
-		copy.add_child(_label(region.name, 29, IVORY, true))
+		var title := _label(region.name, 29, IVORY, true)
+		copy.add_child(title)
 		copy.add_child(_wrap(region.description, 15, MUTED))
 		var hint: String = _region_hint(id)
 		var button := _button("Select region" if available else status, func(): _select_region(id), available)
@@ -274,8 +339,19 @@ func _regions() -> void:
 		spacer.size_flags_vertical = SIZE_EXPAND_FILL
 		copy.add_child(spacer)
 		copy.add_child(button)
+		records.append({"art": art, "copy": copy, "title": title, "button": button})
 		if available and (_focus_target == null or id == _location):
 			_focus_target = button
+	var fit := func():
+		var compact := _fit_selection_chrome(layout)
+		cards.columns = 4 if size.x >= 1100 else (2 if size.x >= 680 else 1)
+		for record: Dictionary in records:
+			record.art.custom_minimum_size.y = 112 if compact else 350
+			record.copy.get_parent().custom_minimum_size.y = 0 if compact else 260
+			record.copy.add_theme_constant_override("separation", 6 if compact else 8)
+			record.title.add_theme_font_size_override("font_size", 24 if compact else 29)
+			_fit_selection_button(record.button, compact)
+	_bind_page_resize(layout, fit)
 
 
 func _select_region(location: String) -> void:
@@ -296,32 +372,48 @@ func _difficulty() -> void:
 	var layout := _body()
 	_header(layout, region.name, "Regions", func(): _show_page("regions", _location))
 	layout.add_child(_label("Choose a difficulty", 21, GOLD))
-	var cards := HBoxContainer.new()
-	cards.add_theme_constant_override("separation", 15)
-	cards.size_flags_vertical = SIZE_EXPAND_FILL
-	layout.add_child(cards)
+	var viewport := _selection_viewport(layout)
+	var cards := _selection_grid(viewport, 3)
+	var records: Array[Dictionary] = []
 	for difficulty: String in DIFFICULTIES:
-		_difficulty_card(cards, difficulty)
+		records.append(_difficulty_card(cards, difficulty))
 	_seed_editor(layout)
+	var fit := func():
+		var compact := _fit_selection_chrome(layout)
+		cards.columns = 3 if size.x >= 720 else 1
+		for record: Dictionary in records:
+			if record.art != null:
+				record.art.custom_minimum_size.y = 96 if compact else 235
+			record.copy.add_theme_constant_override("separation", 4 if compact else 8)
+			var padding := record.copy.get_parent() as MarginContainer
+			padding.add_theme_constant_override("margin_top", 8 if compact else 13)
+			padding.add_theme_constant_override("margin_bottom", 8 if compact else 13)
+			record.title.add_theme_font_size_override("font_size", 28 if compact else 38)
+			record.bosses.add_theme_font_size_override("font_size", 16 if compact else 19)
+			_fit_selection_button(record.button, compact)
+	_bind_page_resize(layout, fit)
 
 
-func _difficulty_card(cards: HBoxContainer, difficulty: String) -> void:
+func _difficulty_card(cards: Control, difficulty: String) -> Dictionary:
 	var spec: Dictionary = DIFFICULTIES[difficulty]
 	var available: bool = _run.can_start(difficulty, _location)
 	var status := _difficulty_status(difficulty, available)
 	var card := _card(cards, available)
 	var emblem := "difficulty-%s.webp" % difficulty
 	var has_emblem := ResourceLoader.exists("res://assets/" + emblem)
+	var art: Control
 	if has_emblem:
-		_art_frame(card, emblem, "", available, false)
+		art = _art_frame(card, emblem, "", available, false)
 	var copy := _card_copy(card, 0, true)
 	copy.size_flags_vertical = SIZE_EXPAND_FILL
 	if not has_emblem:
 		copy.add_child(_label(["◇", "✧", "✦"][DIFFICULTIES.keys().find(difficulty)], 42, GOLD))
-	copy.add_child(_label(difficulty.capitalize(), 38, IVORY, true))
+	var title := _label(difficulty.capitalize(), 38, IVORY, true)
+	copy.add_child(title)
 	copy.add_child(_label(status, 14, TEAL if available else CORAL))
 	copy.add_child(_rule())
-	copy.add_child(_label(spec.bosses + "  ·  " + spec.heroes, 19, IVORY))
+	var bosses := _label(spec.bosses + "  ·  " + spec.heroes, 19, IVORY)
+	copy.add_child(bosses)
 	copy.add_child(_wrap(spec.recruit, 16, MUTED))
 	var spacer := Control.new()
 	spacer.size_flags_vertical = SIZE_EXPAND_FILL
@@ -338,6 +430,61 @@ func _difficulty_card(cards: HBoxContainer, difficulty: String) -> void:
 		_start_buttons.append(button)
 		if _focus_target == null:
 			_focus_target = button
+	return {"art": art, "copy": copy, "title": title, "bosses": bosses, "button": button}
+
+
+func _selection_viewport(layout: VBoxContainer) -> ScrollContainer:
+	var viewport := ScrollContainer.new()
+	viewport.name = "ExpeditionCardViewport"
+	viewport.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	viewport.size_flags_vertical = SIZE_EXPAND_FILL
+	viewport.follow_focus = true
+	layout.add_child(viewport)
+	return viewport
+
+
+func _selection_grid(viewport: ScrollContainer, columns: int) -> GridContainer:
+	var cards := GridContainer.new()
+	cards.name = "ExpeditionCardGrid"
+	cards.columns = columns
+	cards.size_flags_horizontal = SIZE_EXPAND_FILL
+	cards.size_flags_vertical = SIZE_EXPAND_FILL
+	cards.add_theme_constant_override("h_separation", 14)
+	cards.add_theme_constant_override("v_separation", 14)
+	viewport.add_child(cards)
+	return cards
+
+
+func _fit_selection_chrome(layout: VBoxContainer) -> bool:
+	var compact := size.y < 700 or size.x < 900
+	var margin := layout.get_parent() as MarginContainer
+	for side: String in ["left", "right"]:
+		margin.add_theme_constant_override("margin_" + side, 24 if compact else 44)
+	for side: String in ["top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 20 if compact else 31)
+	layout.add_theme_constant_override("separation", 10 if compact else 13)
+	var header := layout.get_child(0) as HBoxContainer
+	(header.get_child(0) as Label).add_theme_font_size_override("font_size", 32 if compact else 48)
+	_fit_selection_button(header.get_child(1), compact)
+	return compact
+
+
+func _fit_selection_button(button: Button, compact: bool) -> void:
+	button.custom_minimum_size.y = 40 if compact else 46
+	for state: String in ["normal", "hover", "pressed", "disabled"]:
+		var style := button.get_theme_stylebox(state).duplicate() as StyleBoxFlat
+		style.content_margin_top = 6 if compact else 11
+		style.content_margin_bottom = style.content_margin_top
+		button.add_theme_stylebox_override(state, style)
+
+
+func _bind_page_resize(layout: Control, fit: Callable) -> void:
+	resized.connect(fit)
+	layout.tree_exiting.connect(func():
+		if resized.is_connected(fit):
+			resized.disconnect(fit)
+	)
+	fit.call()
 
 
 func _seed_editor(layout: VBoxContainer) -> void:
@@ -354,6 +501,7 @@ func _seed_editor(layout: VBoxContainer) -> void:
 	_seed_input.text_changed.connect(_seed_changed)
 	section.add_child(_seed_input)
 	_seed_warning = _label("", 14, CORAL)
+	_seed_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_seed_warning.size_flags_horizontal = SIZE_EXPAND_FILL
 	section.add_child(_seed_warning)
 	_seed_changed(_seed_text)

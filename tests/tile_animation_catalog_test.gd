@@ -46,7 +46,7 @@ func _initialize() -> void:
 				and layer.get("pulses", 0) in range(1, 5), "%s has supported bounded mechanic particles." % id)
 
 	var signatures := {}
-	_check(Catalog.MOTIFS.size() == 129 and used.size() == 129, "All 129 authored identities are present and used.")
+	_check(Catalog.MOTIFS.size() == used.size() and not used.is_empty(), "Every runtime ability identity has one authored catalog entry, without orphaned motifs.")
 	for id: String in Catalog.MOTIFS:
 		var row: Dictionary = Catalog.MOTIFS[id]
 		_check(used.has(id), "%s is reachable from a real tile." % id)
@@ -81,7 +81,7 @@ func _initialize() -> void:
 	for failure: String in failures:
 		printerr(failure)
 	if failures.is_empty():
-		print("All %d runtime tile recipes, 129 textured particle prescriptions, actual mechanic layers, forge branches, full-block tempo and unknown fallbacks passed." % ArenaSim.TILES.size())
+		print("All %d runtime tile recipes, %d textured particle prescriptions, actual mechanic layers, forge branches, full-block tempo and unknown fallbacks passed." % [ArenaSim.TILES.size(), Catalog.MOTIFS.size()])
 	quit(0 if failures.is_empty() else 1)
 
 

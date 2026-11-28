@@ -70,14 +70,14 @@ func _check_warden(choices: Array) -> void:
 	party.units[2].hp = 40
 	party.units[0].guard = 3
 	_advance(party, support_edge)
-	_check(support_amount > 0 and party.units[0].guard == 3 and party.units[1].guard == 0
+	_check(support_amount > 0 and party.units[0].guard == 3 + 4 and party.units[1].guard == 0
 		and party.units[2].guard == support_amount,
-		"%s should protect the weakest other living hero while keeping the caster's Guard." % support)
+		"%s protects the weakest other living hero and adds Warden's first shield-hit Guard to the caster's existing Guard." % support)
 	var solo := _fixture([[_tile(support, 0)], []], ["warden", "duelist"])
 	solo.units[1].hp = 0
 	_advance(solo, support_edge)
-	_check(support_amount > 0 and solo.units[0].guard == support_amount and solo.units[1].guard == 0,
-		"%s should grant Guard to its caster when no other hero is alive." % support)
+	_check(support_amount > 0 and solo.units[0].guard == support_amount + 4 and solo.units[1].guard == 0,
+		"%s grants its solo fallback Guard plus Warden's first shield-hit Guard when no other hero is alive." % support)
 
 
 func _check_hexwright(choices: Array) -> void:

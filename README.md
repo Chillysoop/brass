@@ -10,6 +10,19 @@ From the title screen, choose **New Expedition**, select **Brass Frontier**, and
 
 Each class has its own combat reward deck. Use **View class deck** on a hero or recruit card to inspect each tile and the class's signature Uncommon. After the victory animation, click a reward to equip it on its hero's timeline when it fits, or put it in shared storage otherwise. You can also drag rewards into position. Rewards resolve for each hero in party order. Rerolls start at 5 gold and double in price with each use until the next act. The expedition saves after each pick. After choosing a recruit, the run seed offers two of their class's three starting kits. Choose one to put both tiles on the new hero's timeline.
 
+Warden, Bulwark, Lancer, and Duelist each replace four shared Commons with four exclusive ability roots while retaining a 20-Common deck. Warden/Bulwark now share 6 roots instead of 14; Lancer/Duelist share 5 instead of 13. Their existing Uncommon cards and original starter choices remain available.
+
+| Class | New Common roots | Combat identity |
+| --- | --- | --- |
+| Warden | Rivet Rebuke, Shieldwheel, Gatecrash, Oathstrike | Shield strikes, answers to blocked hits, knockback, and openings for another attack. |
+| Bulwark | Shelter Blow, Bastion Pulse, Guardian Hook, Citadel Step | Ally protection, wards, interception, and advancing with shared Guard. |
+| Lancer | Running Lance, Vaulting Spear, Turning Spear, Banner Pierce | Movement-powered thrusts, curved approaches, return charges, and sweeping a charge path. |
+| Duelist | Measured Cut, Pursuit Point, Dueling Flourish, Victor's Feint | Sustained focus, precise approaches, surrounding blade sweeps, and carrying a finishing blow into a new duel. |
+
+These sixteen roots have 144 forms in total: each uses the shared **1–2–2–2–2** forge structure from Common through Legendary. Each rarity introduces or changes a combat rule, and either path remains available at the next rarity. Existing owned tiles from the earlier decks remain usable in saved runs.
+
+Warden's once-per-loop Guard passive now recognizes Bash, shield strikes, and Guard-granting melee hits. Duelist keeps focus on the primary target when an attack also splashes nearby enemies. Follow-ups that require an earlier dash or teleport read the movement history from before the current ability activates, preserving that history through the ability's own movement.
+
 Storage, sequence, and forge tiles share the same illustrated ability preview. Fitting reward combinations apply when you choose the next-tier path and continue to the next hero's draft or the map after saving. Rest-site upgrades return to the empty arena for further arrangement. Boss Legendary drafts and paid rerolls prefer different base tile upgrade trees whenever the class pool allows it.
 
 Tile and relic descriptions show their complete text without internal scroll areas. Tile choices use framed rarity cards; relic choices keep their separate portrait treatment. Shops use a merchant stock display, coin prices, and a separate services counter. Purchased stock remains visible and marked **Purchased**.
@@ -17,6 +30,10 @@ Tile and relic descriptions show their complete text without internal scroll are
 During a run, relics sit at the top left and the top-right game menu holds utility actions such as **Save & title**, **Tile storage**, and **Combat stats**. Primary battle and Continue controls remain directly available in the same right-hand cluster. Tile rewards focus the receiving hero's sequence; storage opens as a right-side drawer so full ability text has room.
 
 The [24 November 2026 playtest record](tests/playtest_2026_11_24.json) separates three UI-only fresh-profile Easy victories from the supplemental model audits and regression checks. Warden finished at 92 HP, Starshot at 13 HP, and Hexwright at 25 HP without stat meta upgrades. These were Act I clears, the only difficulty initially available on each empty profile. Compact party layouts retain the existing targeting controls and full-size inventory tiles, with party scrolling for dense arrangements.
+
+The [28 November 2026 playtest record](tests/playtest_2026_11_28.json) records full UI victories on Medium (Warden and Duelist, finishing at 59/77 HP) and Hard (Duelist, Apothecary, and Lancer, finishing at 85/100/100 HP), plus a targeted Rune Smith opening and compact-window check. These were informed tests on copies of previously earned progression, without stat meta upgrades or selected masteries. The record separates them from 96 automated class audits and rendering/regression checks.
+
+Restored small windows now use a matching logical canvas; larger windows keep the original aspect-preserving scale. Compact title commands remain reachable, region selection browses whole cards in a responsive grid, and difficulty choices retain their descriptions, locks, start buttons, and seed entry. Ability and relic descriptions keep their full text.
 
 In **Brass Frontier Medium and Hard**, the lead hero's first tile draft offers their familiar class starter, a shared or relic-linked tile, and one of two alternate attacks from their class deck. The seed determines which alternate appears. Starshot can see Backdraft Bolt or Parallax Shot, and Lancer can see Phalanx Charge or Recoil Thrust. Take an alternate and the first combat draft favors new tiles while still offering a third copy when you can combine it.
 
@@ -39,6 +56,8 @@ Sprite Fusion supplies the combat character art and animated effects. Wider tile
 All twelve heroes select class-appropriate native action poses and have animated hit reactions and defeats. The complete Act I enemy roster has native movement and attack cycles. Per-frame hand, weapon and muzzle landmarks attach effects to the displayed pose; distance-driven strides, target-facing backpedaling and layered recoil keep movement and impacts connected to the characters. Weapon recovery follows its own animation clock while longer spell effects finish playing.
 
 Each combat tile combines Sprite Fusion contact art with original animated pixel particles. Authored emitters give abilities distinct material, motion and timing; forge paths reshape their particle wakes without wireframe overlays.
+
+The sixteen new class roots have authored effect recipes and select suitable native shield, lance, dueling, and support actions from the existing Sprite Fusion sheets. Their effects follow weapon and hand anchors, vary across forge paths and rarities, and release at the tile's exact right edge.
 
 The custom particle atlas contains twelve shaded materials and twelve lifecycle frames per material. Rebuild it with `node tools/bake_combat_particle_textures.mjs`.
 

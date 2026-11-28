@@ -12,6 +12,7 @@ const SPECS := {
 	"shieldshock": {
 		"label": "Shieldshock", "width": 3, "range": 180.0, "damage": 17, "rarity": "common",
 		"recent_block_damage": 5, "recent_block_beats": 3, "block_wave_damage": 7, "block_wave_radius": 135.0,
+		"shield_strike": true,
 		"targets": ENEMY_TARGETS, "icon": "area",
 		"description": "If your Guard absorbed damage within 3 beats, deal 5 extra damage to the target and 7 damage to each other enemy within 135 units of it.",
 	},

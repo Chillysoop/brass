@@ -1778,7 +1778,8 @@ func _check_party_specialty_route(run: FrontierRun, region: String, path: String
 	if not (run.choose_node(second) and run.finish_combat(true, [100, 100])):
 		check(false, "%s Act II must reach a second ordinary fight." % region)
 		return
-	var eligible := ["reversal_plate", "rampart_rush"]
+	var eligible := _unowned_party_specialties(run, "warden")
+	check(not eligible.is_empty(), "The Act II fixture has unowned, unlocked Warden specialty families to introduce.")
 	if region == "brass":
 		check(not run.data.get("act_specialty_offers", {}).has("warden") \
 			and run.data.offers.all(func(id: String): return ArenaSim.TILES[id].rarity == "common"),
@@ -1807,6 +1808,8 @@ func _check_party_specialty_route(run: FrontierRun, region: String, path: String
 		return
 	run.data.relics.assign(["pocket_bell"])
 	run.loadout.lanes[1] = [{"id": "shield_ram", "start": 0, "target": "nearest"}]
+	eligible = _unowned_party_specialties(run, "warden")
+	check(not eligible.is_empty(), "The Act III fixture has unowned, unlocked Warden specialty families to introduce.")
 	var act_three_gate: Dictionary = run.available_nodes()[0]
 	if not run.choose_node(act_three_gate.id):
 		check(false, "%s Act III must reach its opening battle." % region)
@@ -1837,6 +1840,15 @@ func _check_party_specialty_route(run: FrontierRun, region: String, path: String
 			"%s Act III offers a separate class specialty to %s." % [region, hero.id])
 		if not run.reward("skip"):
 			break
+
+
+func _unowned_party_specialties(run: FrontierRun, hero_id: String) -> Array:
+	var owned_families := {}
+	for items: Array in run.loadout.lanes + run.loadout.storage:
+		for item: Dictionary in items:
+			owned_families[_reward_tile_family(item.id)] = true
+	return ClassDecks.specialties(hero_id).filter(func(family: String):
+		return not owned_families.has(family) and run.forge_family_available(family))
 
 
 func _recruit_at_next_boss(run: FrontierRun) -> bool:

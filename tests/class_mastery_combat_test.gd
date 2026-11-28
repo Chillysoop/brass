@@ -208,7 +208,9 @@ func _check_warden_tiles() -> void:
 		var damage: int = plate.damage + (plate.recent_block_damage if trial.boosted else 0)
 		_check_direct_hit(sim, "reversal_plate", edge, enemy.id, damage, "Reversal Plate requires an actual block inside its window")
 		var guarded := _tile_events(sim, "reversal_plate", "guard", edge)
-		_check(guarded.size() == 1 and guarded[0].amount == plate.guard, "Reversal Plate grants Guard on its hit.")
+		_check(guarded.map(func(event: Dictionary): return int(event.amount)) == [plate.guard, 4]
+			and hero.guard == plate.guard + 4 + (1 if trial.guard == 0 else 0),
+			"Reversal Plate grants its own Guard and Warden's first shield-hit Guard on the same edge.")
 
 	var rush := _fixture("warden", "", [_tile("rampart_rush", 0)])
 	var origin: Vector2 = rush.units[0].pos
@@ -221,9 +223,9 @@ func _check_warden_tiles() -> void:
 	rush.step()
 	var push_hits := _tile_events(rush, "rampart_rush", "push", edge)
 	_check(_tile_events(rush, "rampart_rush", "charge", edge).size() == 1
-		and origin.distance_to(rush.units[0].pos) > 100 and rush.units[0].guard == ArenaSim.TILES.rampart_rush.guard
+		and origin.distance_to(rush.units[0].pos) > 100 and rush.units[0].guard == ArenaSim.TILES.rampart_rush.guard + 4
 		and push_hits.map(func(hit: Dictionary): return hit.target) == [rush.units[1].id, rush.units[2].id],
-		"Rampart Rush moves the Warden, pushes the main target and its neighbor, and grants Guard on the same edge.")
+		"Rampart Rush moves the Warden, pushes both targets, and grants its own Guard plus the shield passive on the same edge.")
 
 
 func _check_duelist_tiles() -> void:

@@ -3,14 +3,20 @@ extends SceneTree
 const Arena = preload("res://arena.tscn")
 const ArenaSim = preload("res://scripts/arena_sim.gd")
 const FrontierRun = preload("res://scripts/frontier_run.gd")
-const LONG_TILES := ["vanishing_cut_upgrade_legendary_power", "shieldshock_upgrade_legendary_technique", "wildfire_globe_upgrade_legendary_technique"]
 
 var failures: Array[String] = []
 var paths: Array[String] = []
 var game: Control
+var long_tiles: Array = []
 
 
 func _initialize() -> void:
+	long_tiles = ArenaSim.TILES.keys()
+	long_tiles.sort_custom(func(left: String, right: String):
+		var a: int = ArenaSim.TILES[left].description.length()
+		var b: int = ArenaSim.TILES[right].description.length()
+		return a > b if a != b else left < right)
+	long_tiles = long_tiles.slice(0, 3)
 	call_deferred("_run")
 
 
@@ -65,12 +71,12 @@ func _fixture(heroes := 1) -> FrontierRun:
 
 func _full_reward_text(heroes: int, stats: bool) -> void:
 	var run := _fixture(heroes)
-	run.data.offers = LONG_TILES.duplicate()
+	run.data.offers = long_tiles.duplicate()
 	game.combat_meter_open = stats
 	game.run_return()
 	await _settle()
 	var viewport: Rect2 = root.get_visible_rect().grow(1)
-	for id: String in LONG_TILES:
+	for id: String in long_tiles:
 		var action := game.frontier_screen.find_child("RewardTile_" + id, true, false) as Button
 		if not _check(action != null, "Every Legendary ability remains a selectable reward."):
 			continue
@@ -84,7 +90,8 @@ func _full_reward_text(heroes: int, stats: bool) -> void:
 			and viewport.encloses(panel.get_global_rect()) and game.frontier_screen.get_global_rect().grow(1).encloses(panel.get_global_rect()),
 			"Every line of %s is visible in %d-hero %s rewards (stats %s): %d in %s; card %s; overlay %s." % [id, heroes, root.size, stats, body.get_content_height(), body.size, panel.get_global_rect(), game.frontier_screen.size])
 		var stats_row := panel.find_child("TileStats", true, false)
-		_check(stats_row.find_child("AttackIcon", true, false) != null, "Attack damage has the shared sword icon.")
+		if ArenaSim.TILES[id].damage > 0:
+			_check(stats_row.find_child("AttackIcon", true, false) != null, "Attack damage has the shared sword icon.")
 	_check(not game.storage_screen.visible and game.storage_screen._docked and game.storage_button.is_visible_in_tree(),
 		"The right storage drawer remains reachable without reducing full-text choice width.")
 	var menu: Control = game.action_menu
@@ -187,11 +194,11 @@ func _preview_lifecycle() -> void:
 	await _settle()
 	var screen: Control = game.frontier_screen
 	var before := screen.get_signal_connection_list("resized").size()
-	var unused: Control = screen.tile_hover_card(LONG_TILES[0], "warden", "")
+	var unused: Control = screen.tile_hover_card(long_tiles[0], "warden", "")
 	unused.free()
 	_check(screen.get_signal_connection_list("resized").size() == before,
 		"An unshown tooltip never leaves a resize subscription behind.")
-	var shown: Control = screen.tile_hover_card(LONG_TILES[1], "warden", "")
+	var shown: Control = screen.tile_hover_card(long_tiles[1], "warden", "")
 	root.add_child(shown)
 	await _settle()
 	shown.queue_free()

@@ -12,6 +12,7 @@ extends SceneTree
 # paid reroll per act while keeping enough gold for an inexpensive shop tile.
 
 const FrontierRun = preload("res://scripts/frontier_run.gd")
+const ClassDecks = preload("res://scripts/class_decks.gd")
 const ArenaSim = preload("res://scripts/arena_sim.gd")
 const TilePacking = preload("res://scripts/tile_packing.gd")
 const REST_FORGE_HEALTH := 0.70
@@ -35,20 +36,7 @@ const PARTNER_PRIORITY := ["warden", "hexwright", "apothecary", "starshot", "due
 const ROUTE_PRIORITY := ["elite", "battle", "shop", "event", "rest", "boss"]
 const ELITE_RELIC_PRIORITY := ["barrage_rack", "twin_bell", "longshot_prism", "siege_fuse", "switchback_lens", "afterimage"]
 const BOSS_RELIC_PRIORITY := ["tollkeeper_signet", "bellmaker_long_echo", "bellmaker_resonant_plate"]
-const SPECIALTIES := {
-	"warden": ["iron_vow", "bellows_strike", "reversal_plate", "rampart_rush"],
-	"hexwright": ["shrapnel", "tether_dart", "convergence_pulse", "severing_tether"],
-	"duelist": ["finishing_cut", "slip_cut", "pinpoint_lunge", "vanishing_cut"],
-	"apothecary": ["pilgrim_aid", "lantern_shot", "tonic_dart", "catalyst_flask"],
-	"starshot": ["retreat_shot", "spark_shot", "backdraft_bolt", "parallax_shot"],
-	"bulwark": ["iron_vow", "line_guard", "aegis_intercept", "shieldshock"],
-	"breaker": ["bellows_strike", "rake", "domino_maul", "impact_driver"],
-	"lancer": ["spur", "slip_cut", "phalanx_charge", "recoil_thrust"],
-	"cantor": ["line_guard", "lantern_shot", "guard_refrain", "echo_chime"],
-	"rune_smith": ["stave_crush", "tap_bolt", "hammer_stamp", "quick_etch"],
-	"wayfarer": ["retreat_shot", "slip_cut", "mirror_dart", "veil_step"],
-	"cinder_mage": ["furnace_burst", "bellows_strike", "cinder_brand", "wildfire_globe"],
-}
+const SPECIALTIES := ClassDecks.SPECIALTY_COMMONS
 
 var scratch := ""
 var difficulty := "medium"

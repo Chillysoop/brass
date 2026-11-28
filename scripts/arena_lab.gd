@@ -27,6 +27,7 @@ const TileKeywords = preload("res://scripts/tile_keywords.gd")
 const FrontierRun = preload("res://scripts/frontier_run.gd")
 const FrontierScreen = preload("res://scripts/frontier_screen.gd")
 const GameActionMenu = preload("res://scripts/game_action_menu.gd")
+const GameWindowScale = preload("res://scripts/game_window_scale.gd")
 const ArsenalTiles = preload("res://scripts/arsenal_tiles.gd")
 const ClassExpansionTiles = preload("res://scripts/class_expansion_tiles.gd")
 const ClassDecks = preload("res://scripts/class_decks.gd")
@@ -132,11 +133,23 @@ var drag_preview_key: Array = []
 var faded_cards: Dictionary = {}
 
 func _ready() -> void:
+	var window := get_window()
+	if not window.size_changed.is_connected(_sync_window_scale):
+		window.size_changed.connect(_sync_window_scale)
+	_sync_window_scale()
 	theme = _theme()
 	_build()
 	_load_fixture("duo")
 	run.load_active_save_slot()
 	run_menu()
+
+
+func _sync_window_scale() -> void:
+	# The headless server reports a placeholder physical window, not a display.
+	if DisplayServer.get_name() == "headless":
+		return
+	GameWindowScale.sync(get_window())
+
 
 func _theme() -> Theme:
 	var result := Theme.new()

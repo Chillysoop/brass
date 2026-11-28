@@ -2,6 +2,8 @@ extends RefCounted
 
 const MartialSpecialtyUpgrades = preload("res://scripts/martial_specialty_upgrades.gd")
 const ArcaneSpecialtyUpgrades = preload("res://scripts/arcane_specialty_upgrades.gd")
+const ShieldIdentityTiles = preload("res://scripts/shield_identity_tiles.gd")
+const MobileIdentityTiles = preload("res://scripts/mobile_identity_tiles.gd")
 const ForgeUpgradeStages = preload("res://scripts/forge_upgrade_stages.gd")
 const RARITIES := ["common", "uncommon", "rare", "epic", "legendary"]
 const CORE_PULL_FORCE := {"pull": 735.0, "gravity_hook": 935.0}
@@ -187,7 +189,7 @@ const AUTHORED_SIGNATURES := {
 	},
 	"comet_charge": {
 		"power": [
-			{"label": "Running Lance", "damage": 23, "range": 440.0, "push": 660.0, "windup_bonus": 6, "lance_travel_bonus": 12},
+			{"label": "Comet Lance", "damage": 23, "range": 440.0, "push": 660.0, "windup_bonus": 6, "lance_travel_bonus": 12},
 			{"label": "Meteor Run", "damage": 27, "range": 475.0, "push": 700.0, "windup_bonus": 7, "lance_travel_bonus": 16,
 				"charge_path_damage": 5, "charge_path_radius": 32.0},
 			{"label": "Thunder Gallop", "damage": 31, "range": 510.0, "push": 750.0, "windup_bonus": 8, "lance_travel_bonus": 20,
@@ -224,7 +226,8 @@ const AUTHORED_SIGNATURES := {
 	},
 }
 
-static var _specialty_paths: Dictionary = MartialSpecialtyUpgrades.PATHS.merged(ArcaneSpecialtyUpgrades.PATHS)
+static var _specialty_paths: Dictionary = MartialSpecialtyUpgrades.PATHS.merged(ArcaneSpecialtyUpgrades.PATHS).merged(
+	ShieldIdentityTiles.PATHS).merged(MobileIdentityTiles.PATHS)
 
 
 static func build(base_tiles: Dictionary) -> Dictionary:
@@ -349,7 +352,6 @@ static func _describe_upgrade(tile: Dictionary) -> String:
 		if tile.has("charge_path_damage"):
 			lines.append("Deal %d damage to other enemies whose bodies come within %d units of your charge path." % [
 				tile.charge_path_damage, int(tile.charge_path_radius)])
-		lines.append("%d reach." % int(tile.range))
 		if tile.has("pull_before_hit"):
 			lines.append("Pull the target toward you with %d force before the hit." % int(tile.pull))
 		if tile.has("guard_break"):
