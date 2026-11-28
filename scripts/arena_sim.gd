@@ -4,6 +4,7 @@ const ArsenalTiles = preload("res://scripts/arsenal_tiles.gd")
 const ClassExpansionTiles = preload("res://scripts/class_expansion_tiles.gd")
 const ShieldIdentityTiles = preload("res://scripts/shield_identity_tiles.gd")
 const MobileIdentityTiles = preload("res://scripts/mobile_identity_tiles.gd")
+const RoninTiles = preload("res://scripts/ronin_tiles.gd")
 const UniversalTileUpgrades = preload("res://scripts/universal_tile_upgrades.gd")
 const GlassPilotEnemies = preload("res://scripts/glass_pilot_enemies.gd")
 const MoonPilotEnemies = preload("res://scripts/moon_pilot_enemies.gd")
@@ -169,7 +170,7 @@ const HERO_CLASSES := {
 	"rune_smith": {"label": "Rune Smith", "description": "Finish a tile at least 3 beats wide to charge your next hit for 5 bonus damage."},
 	"starshot": {"label": "Starshot", "description": "Ranged critical chance is 15%, rising to 30% beyond 210 units. The first critical shot each loop can dash back. Deal 5 extra damage beyond 200 units."},
 	"cinder_mage": {"label": "Cinder Mage", "description": "Once per loop, hit an enemy pushed or pulled in the last 3 beats to burn it for 3 damage per beat for 2 beats."},
-	"duelist": {"label": "Duelist", "description": "Repeated hits on your target build up to 6 bonus damage. Switching targets resets the bonus; splash keeps your focus."}
+	"duelist": {"label": "Duelist", "description": "Repeated attacks on your target build up to 6 bonus damage. Switching targets resets the bonus; splash keeps your focus."}
 }
 const CAMPAIGN_ENEMIES := {
 	"recruit": {"name": "Clockwork Recruit", "art": "brass_recruit", "hp": 30, "radius": 24.0, "speed": 87.0,
@@ -516,7 +517,7 @@ const CORE_TILES := {
 }
 
 static var _arsenal_tiles: Dictionary = ArsenalTiles.SPECS.merged(ClassExpansionTiles.SPECS).merged(
-	VanguardSpecialties.SPECS).merged(ArtificeSpecialties.SPECS).merged(ShieldIdentityTiles.SPECS).merged(MobileIdentityTiles.SPECS)
+	VanguardSpecialties.SPECS).merged(ArtificeSpecialties.SPECS).merged(ShieldIdentityTiles.SPECS).merged(MobileIdentityTiles.SPECS).merged(RoninTiles.SPECS)
 static var TILES: Dictionary = CORE_TILES.merged(_arsenal_tiles)
 static var FORGE_FAMILIES: Dictionary = CORE_FORGE_FAMILIES.duplicate()
 
@@ -1654,23 +1655,29 @@ func _add_tile_visual_cue(actor: Dictionary, tile_id: String, origin: Vector2, f
 	var impact: Vector2 = target.get("pos", origin)
 	var anchored := false
 	var contact_points: Array[Vector2] = []
+	var landed_cuts := 0
 	for index in range(first_event, _events.size()):
 		var event: Dictionary = _events[index]
 		if event.actor != actor.id or event.tile != tile_id or event.kind not in ["hit", "guard", "heal", "pull", "push"]:
 			continue
 		var point: Vector2 = event.from if event.kind in ["push", "pull"] else event.to
+		if event.kind == "hit" and event.target == _activation.target:
+			landed_cuts = maxi(landed_cuts, int(event.get("cut_index", 1)))
 		if not anchored and event.target == _activation.target:
 			impact = point
 			anchored = true
 		if point not in contact_points:
 			contact_points.append(point)
-	visual_cues.append({
+	var cue := {
 		"kind": "hero_cast", "tick": tick, "actor": actor.id, "tile": tile_id,
 		"target": _activation.target, "from": origin, "to": impact, "contact_points": contact_points,
 		"strike_from": _activation.get("attack_origin", origin), "from_afterimage": _activation.has("attack_origin"),
 		"arrival": actor.pos,
 		"landed": _activation.status == "landed", "radius": radius if is_finite(radius) else 0.0,
-	})
+	}
+	if tile.get("base_tile", tile_id) in RoninTiles.ROOTS or int(tile.get("slash_hits", 1)) > 1:
+		cue["slash_hits_landed"] = landed_cuts
+	visual_cues.append(cue)
 
 
 func _cast(actor: Dictionary, tile_id: String, rule: String, reach := -1.0) -> void:
@@ -1918,6 +1925,9 @@ func _cast_arsenal_attack(actor: Dictionary, target: Dictionary, tile_id: String
 	if was_burning and burning_bonus > 0:
 		damage += burning_bonus
 		burn_details["burning_bonus"] = burning_bonus
+	if int(tile.get("slash_hits", 1)) > 1:
+		burn_details["cut_index"] = 1
+		burn_details["slash_hits"] = int(tile.slash_hits)
 	var healing_bonus := int(tile.get("healing_damage_bonus", 0)) if _last_party_heal_loop == _loop_index() else 0
 	damage += healing_bonus
 	damage += _recent_guard_hit_bonus(actor, tile)
@@ -1948,6 +1958,7 @@ func _cast_arsenal_attack(actor: Dictionary, target: Dictionary, tile_id: String
 	damage += StarterSpecialtyEffects.hexwright_pull_bonus(self, actor, target, tile_id, tile)
 	_strip_guard(actor, target, tile_id, int(tile.get("guard_break", 0)))
 	_damage(actor, target, damage, tile_id, "", burn_details)
+	_apply_slash_hits(actor, target, tile_id, tile)
 	if tile.get("charge_carry", false) and actor.hp > 0:
 		_carry_charge_past_target(actor, target, tile_id, impact, charge)
 	VanguardSpecialties.apply_attack_followup(self, actor, target, tile_id, tile, impact,
@@ -1997,6 +2008,26 @@ func _cast_arsenal_attack(actor: Dictionary, target: Dictionary, tile_id: String
 			VanguardSpecialties.prime_intercept(self, actor, tile_id, tile)
 	_apply_arsenal_guard_followups(actor, tile_id, tile)
 	_warden_guard(actor, tile_id)
+
+
+func _apply_slash_hits(actor: Dictionary, target: Dictionary, tile_id: String, tile: Dictionary) -> void:
+	# One tile has one primary hit for focus, criticals, enchantments and relics.
+	# Its fixed secondary cuts resolve in this same tick, never during windup.
+	var cuts := clampi(int(tile.get("slash_hits", 1)), 1, 6)
+	var damage := maxi(0, int(tile.get("slash_damage", 0)))
+	if cuts <= 1 or damage <= 0:
+		return
+	for index in range(1, cuts):
+		if actor.hp <= 0 or target.hp <= 0:
+			break
+		_damage(actor, target, damage, tile_id, "Sword cut", {
+			"slash_followup": true, "cut_index": index + 1, "slash_hits": cuts,
+		})
+		if target.hp <= 0:
+			# A follow-up cut can earn the same on-kill opening as the first cut.
+			# It cannot retrigger a primary kill because dead targets stop the burst.
+			_prime_duel_followup(actor, target, tile_id)
+			break
 
 
 func _apply_arsenal_guard_followups(actor: Dictionary, tile_id: String, tile: Dictionary) -> void:

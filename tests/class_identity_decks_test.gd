@@ -29,7 +29,7 @@ func _initialize() -> void:
 				for upgraded: String in ArenaSim.FORGE_FAMILIES[id][tier]:
 					_check(upgraded in pool, "Owning %s enables its %s rewards." % [id, upgraded])
 	_check(_overlap("warden", "bulwark") == 6, "Warden and Bulwark share six Common roots, down from fourteen.")
-	_check(_overlap("lancer", "duelist") == 5, "Lancer and Duelist share five Common roots, down from thirteen.")
+	_check(_overlap("lancer", "duelist") == 4, "Lancer and Duelist share four Common roots after the sword school replaces Spur.")
 	_check(ArenaSim.is_warden_shield_strike("shieldshock")
 		and ArenaSim.is_warden_shield_strike("shieldshock_upgrade_legendary_power")
 		and not ArenaSim.is_warden_shield_strike("guard") and not ArenaSim.is_warden_shield_strike("shot"),

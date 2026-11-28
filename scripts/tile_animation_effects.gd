@@ -4,6 +4,7 @@ extends RefCounted
 # release time and real contacts. Every emission below is a local visual aftereffect.
 const SpriteFusionVfx = preload("res://scripts/sprite_fusion_vfx.gd")
 const Particles = preload("res://scripts/combat_particles.gd")
+const RoninBladeEffects = preload("res://scripts/ronin_blade_effects.gd")
 const GOLDEN_ANGLE := 2.39996323
 const MAX_PARTICLES := 38
 const BACK_MATERIALS := ["smoke", "dust"]
@@ -16,6 +17,9 @@ const ACCENT_PRIORITY := ["burn", "overflow", "echo", "harmony", "intercept", "p
 static func draw_release(canvas: CanvasItem, recipe: Dictionary, start: Vector2, target: Vector2,
 		arrival: Vector2, progress: float, size: float, hit: bool, footprint: Vector2, layer: String) -> void:
 	if recipe.is_empty() or progress < 0.0 or progress >= 1.0:
+		return
+	if RoninBladeEffects.handles(recipe):
+		RoninBladeEffects.draw_release(canvas, recipe, start, target, arrival, progress, size, hit, layer)
 		return
 	var p := clampf(progress, 0.0, 0.999)
 	var unit := clampf(size, 13.0, 55.0)
@@ -69,6 +73,8 @@ static func _socket(recipe: Dictionary, name: String, fallback: Vector2) -> Vect
 
 
 static func draw_weapon_trace(canvas: CanvasItem, profile: Dictionary, progress: float, size: float) -> void:
+	if profile.has("ronin_root"):
+		return # The dedicated cuts already trace the live blade and hand sockets.
 	if progress < 0.0 or progress >= 0.42 or profile.get("style", "") not in ["slash", "spin", "thrust", "heavy"]:
 		return
 	var sockets: Dictionary = profile.get("emission_sockets", {})
@@ -288,6 +294,9 @@ static func _finish(kind: String, q: float, size: float, fraction: float, side: 
 static func draw_anticipation(canvas: CanvasItem, recipe: Dictionary, at: Vector2, facing: float,
 		size: float, progress: float, _profile_color: Color, beats: float) -> void:
 	if recipe.is_empty():
+		return
+	if RoninBladeEffects.handles(recipe):
+		RoninBladeEffects.draw_anticipation(canvas, recipe, at, facing, size, progress, beats)
 		return
 	var p := clampf(progress, 0.0, 0.999)
 	SpriteFusionVfx.draw_anticipation(canvas, at, facing, size, p, _profile(recipe), beats)

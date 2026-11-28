@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-28",
+  "baseline_build": "469c918dab425b5873e15194347f50dc0ee92a06",
+  "scope": "Duelist Ronin sword archetype: eight roots, 72 forms, real slash flurries, authored steel-white/crimson effects and original sword icons.",
+  "constraints": [
+    "Keep the 12-class roster",
+    "Map environmental work remains paused",
+    "Retain existing targeting without expansion, enemy tips or forced combo coaching",
+    "Damage and movement resolve at the exact tile right edge, including the final slot",
+    "Shared 1-2-2-2-2 forge choices with a combat rule change at every rarity"
+  ],
+  "method": {
+    "interface": "Visible Windows UI through the computer-use skill; choices, shopping, timeline edits, storage transfers, forge and fights operated through UI only.",
+    "profile": "New empty isolated APPDATA profile, Slot 1, zero starting Marks, no meta upgrades or mastery.",
+    "knowledge": "Informed implementation playtest, not a blind first-time-player test.",
+    "randomness": "Random seed generated normally by the UI. No forced offers, stats, wins or advancement.",
+    "viewport": "1280x800 launch; maximized Windows capture at 2560x1440.",
+    "user_saves": "Untouched. Test process exited through Title and Quit.",
+    "separation": "The live attempt is distinct from automated mechanics, UI integration and GPU fixtures. Only Windstep Cut and Windstep Shelter from the new families were acquired and used in this live run. Other families are covered by the automated checks below."
+  },
+  "implementation": {
+    "roots": ["reed_cut", "crossed_steel", "crescent_cut", "windstep_cut", "counterdraw", "still_moon", "petal_storm", "moonfall"],
+    "new_forms": 72,
+    "upgraded_forms": 64,
+    "duelist_common_roots": 20,
+    "recruit_kit": {"id": "ronin", "tiles": ["reed_cut", "windstep_cut"], "total_duelist_kits": 4, "seeded_choices_shown": 2},
+    "flurry_policy": "The first cut receives primary focus, critical, mastery, relic and enchantment bonuses. Fixed secondary cuts resolve in the same endpoint tick, consume Guard individually, stop on actor/target death and do not repeat primary bonuses. A secondary-cut kill may prime one kill-chain opening.",
+    "visuals": "Eight authored textured blade-effect families with hand/blade anchors, preparation spanning the full tile width and actual landed-cut counts. Existing native Duelist quick/heavy/parry body sheets are reused. No new katana/sheath body sprite or Sprite Fusion generation is claimed.",
+    "damage_display": "Shared tile stats show total base flurry damage and explain uniform or mixed cut amounts; critical tooltip identifies first-cut-only critical rolls.",
+    "legacy": "Removed draft roots retain their tile definitions for saved equipment. Existing recruit kit IDs and pending kits remain valid."
+  },
+  "ui_attempt": {
+    "region": "Brass Frontier",
+    "difficulty": "Easy",
+    "seed": 233182676,
+    "hero": "Duelist",
+    "starter": "Jab",
+    "relics": ["Stepped Gear", "Barrage Rack"],
+    "route": ["Gate Trial", "Class Cache", "Scrap Brigade", "Tempered Guard", "Relay Market", "Lantern Camp", "Bellmaker"],
+    "checkpoints": [
+      {"node": "Gate Trial", "result": "Victory", "hp": 91, "reward": "Windstep Cut"},
+      {"node": "Class Cache", "category": "Damage", "reward": "Needle Point"},
+      {"node": "Scrap Brigade", "result": "Victory", "hp": 91, "reward": "Passing Cut"},
+      {"node": "Tempered Guard", "result": "Victory", "hp": 82, "relic": "Barrage Rack", "reward": "Jab - Armor-Piercing"},
+      {"node": "Relay Market", "purchases": ["Windstep Cut", "Finishing Cut", "15 HP recovery"], "gold_after": 5, "hp_after": 97},
+      {"node": "Lantern Camp", "action": "Forge Windstep Cut into Windstep Shelter without duplicates"},
+      {"node": "Bellmaker", "result": "Victory", "hp": 67, "trophy": "Finishing Cut - Blast Wave"}
+    ],
+    "interactions_verified": [
+      "Windstep appeared naturally in the first reward and a later shop",
+      "Single-click reward equipped the new tile and advanced",
+      "Dragging the three-wide Windstep before Jab slid its neighbor into place",
+      "Purchased shop tiles stayed visible, dimmed and labeled Purchased",
+      "Rest forge opened an empty arena with storage, then offered the new 1-2-2-2-2 family",
+      "Clicking Windstep Shelter immediately upgraded the owned tile",
+      "A three-wide Windstep moved timeline to storage and back with matching dimensions and no loss",
+      "Full ability text and original sword icon appeared in rewards, shop, forge and hover",
+      "Final trophy advanced to the victory recap; Medium unlocked, Duelist mastery unlocked and 22 Marks banked",
+      "Returning to title retained the earned 22 Marks"
+    ],
+    "blocking_bugs_found": [],
+    "runtime_log_errors": 0,
+    "result": "Victory"
+  },
+  "automated_validation": {
+    "regression_suites": {"total": 73, "passed": 73, "timeouts": 0, "method": "Initial broad run: 71 passes. Two fixture-only corrections rerun successfully; no gameplay changes needed.", "corrections": ["Recognize slash_hits as a mechanic-changing combat count in the upgrade test", "Use deterministic seed 8 instead of 4 for the matched Common rarity reward fixture, preserving every original assertion"]},
+    "mechanics": {"forms": 72, "normal_and_final_slot_cases": 144, "checks": ["No early damage or movement", "Exact endpoint ticks", "Fixed follow-up damage and Guard depletion", "No duplicate focus, crit, mastery or relic bonuses", "Primary and secondary kill stopping", "One kill-chain opening", "Misses create no phantom hits", "Legacy attacks unchanged"]},
+    "integration": ["Owned reward and forge forms through Legendary", "Class badges, full text, icons and total damage", "All six possible Ronin recruit-kit pairings across 64 seeds", "Legacy pending recruit kits retained", "Real reward button third-copy combine, rest forge and save/reload"],
+    "gpu": {"ronin_forms": 72, "all_tile_contact_and_miss_cases": 961, "actor_sizes": [26, 55], "checks": ["First visible contact at release", "Actual beat-12 release at 1x and 3x", "Early-death bursts render only landed cuts", "Cached authored profile remains unchanged", "All-tile timing", "Eight-root effect gallery visually inspected"], "note": "GPU checks are separate from the broad headless run. Four existing headless rendering paths explicitly report their GPU limitations."},
+    "forge_presentation_cases": 2883,
+    "packed_runtime": {"isolated_working_directory": true, "source_fallback": false, "tiles": 961, "authored_visual_roots": 153, "ronin_forms": 72, "ronin_endpoint_cases": 144, "new_svg_icons_loaded": 8, "actors": 104, "native_motions": 93, "extra_hero_actions": 18, "hero_reactions": 24, "particle_frames": 144, "existing_sprite_fusion_atlas_layers": "passed", "title_startup": "passed", "stderr": "empty"}
+  },
+  "evidence": {
+    "live_profile": "C:/Users/conne/AppData/Local/Temp/brass-ronin-ui-71ab30a913884166a07b618f18efe997",
+    "broad_results": "C:/Users/conne/AppData/Local/Temp/brass-ui-integration-e35756d891d246979a2c941a3cbc6774/results.json",
+    "upgrade_rerun": "C:/Users/conne/AppData/Local/Temp/brass-ronin-upgrade-counts-0cc36b26d90b47458aa97a2013dccccb",
+    "frontier_rerun": "C:/Users/conne/AppData/Local/Temp/brass-ronin-frontier-fixture-7dbd6de654bb4c3084dae222b31a4892",
+    "gpu": "C:/Users/conne/AppData/Local/Temp/brass-ronin-final-visual-76abec14dd7f7",
+    "packed": "C:/Users/conne/AppData/Local/Temp/brass-ronin-candidate-cef48f9041054badbbdbf351915c37d0"
+  }
+}

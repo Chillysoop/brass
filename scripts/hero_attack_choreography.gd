@@ -3,6 +3,10 @@ extends RefCounted
 const TileAnimation = preload("res://scripts/tile_animation.gd")
 const RARITIES := ["common", "uncommon", "rare", "epic", "legendary"]
 const WHITE := Color("#fff4d5")
+const RONIN_STYLES := {
+	"reed_cut": "slash", "crossed_steel": "slash", "crescent_cut": "spin", "windstep_cut": "dash",
+	"counterdraw": "slash", "still_moon": "slash", "petal_storm": "spin", "moonfall": "slash",
+}
 const PALETTES := {
 	"slash": [Color("#eed9ad"), Color("#fff8df")],
 	"thrust": [Color("#e9dcaa"), Color("#fffbe8")],
@@ -56,6 +60,9 @@ const MOTIF_COLORS := {
 	"turning_spear": Color("#cdad81"), "banner_pierce": Color("#f0d28c"),
 	"measured_cut": Color("#eee2c9"), "pursuit_point": Color("#dcb7f2"),
 	"dueling_flourish": Color("#efb3c9"), "victors_feint": Color("#c6b2ed"),
+	"reed_cut": Color("#f3ede3"), "crossed_steel": Color("#e6e9ec"), "crescent_cut": Color("#efc8ba"),
+	"windstep_cut": Color("#c4dce3"), "counterdraw": Color("#e1bcbe"), "still_moon": Color("#f4e5d3"),
+	"petal_storm": Color("#df8d9b"), "moonfall": Color("#c5c9e0"),
 }
 
 const MOTIF_VARIANTS := {
@@ -81,6 +88,8 @@ const AUTHORED_ACTION_FAMILIES := {
 	"shelter_blow": "attack_guard", "bastion_pulse": "attack_guard", "guardian_hook": "attack_guard", "citadel_step": "attack_heavy",
 	"running_lance": "attack_quick", "vaulting_spear": "attack_heavy", "turning_spear": "attack_quick", "banner_pierce": "attack_heavy",
 	"measured_cut": "attack_quick", "pursuit_point": "attack_quick", "dueling_flourish": "attack_heavy", "victors_feint": "attack_guard",
+	"reed_cut": "attack_quick", "crossed_steel": "attack_quick", "crescent_cut": "attack_heavy", "windstep_cut": "attack_heavy",
+	"counterdraw": "attack_guard", "still_moon": "attack_heavy", "petal_storm": "attack_heavy", "moonfall": "attack_heavy",
 }
 
 
@@ -120,10 +129,19 @@ static func profile(id: String, tile: Dictionary) -> Dictionary:
 	if AUTHORED_ACTION_FAMILIES.has(base_id):
 		result["action_family"] = AUTHORED_ACTION_FAMILIES[base_id]
 	result["tile_animation"] = TileAnimation.recipe(id, tile, result)
+	if RONIN_STYLES.has(base_id):
+		# This tag selects textured steel blade art instead of the shared blue slash
+		# or blunt impact foundation. It never schedules a combat hit.
+		result["ronin_root"] = base_id
+		result.tile_animation["ronin_root"] = base_id
+		result.tile_animation["ronin_hits"] = clampi(int(tile.get("slash_hits", 1)), 1, 6)
 	return result
 
 
 static func _sprite_fusion(base_id: String, tile: Dictionary, style: String) -> String:
+	if RONIN_STYLES.has(base_id):
+		# Retain the established short slash lifetime; the tagged renderer owns art.
+		return "slash"
 	if tile.has("ember_burn_damage") or tile.has("burning_bonus") or base_id in ["cinder_wave", "furnace_burst", "cinder_brand", "wildfire_globe"]:
 		return "fire"
 	if base_id == "meteor_seal":
@@ -152,6 +170,8 @@ static func _sprite_fusion(base_id: String, tile: Dictionary, style: String) -> 
 
 
 static func _style(base_id: String, tile: Dictionary) -> String:
+	if RONIN_STYLES.has(base_id):
+		return RONIN_STYLES[base_id]
 	if int(tile.get("damage", 0)) <= 0:
 		if int(tile.get("heal", 0)) > 0:
 			return "heal"

@@ -74,6 +74,8 @@ const OPTIONS := {
 		"support": {"label": "Blade and Shield", "description": "Gain Guard on a hit, then follow with a quick jab.", "companion": "shield_tap"},
 		"specialty": {"label": "Shadow Blade", "description": "Lunge around a target and blink into striking range of wounded foes.",
 			"tiles": ["pinpoint_lunge", "vanishing_cut"]},
+		"ronin": {"label": "Ronin", "description": "Cut with a quick sword stroke, then dash through with a sweeping slash.",
+			"tiles": ["reed_cut", "windstep_cut"]},
 	},
 }
 
@@ -83,7 +85,7 @@ static func choices(hero_id: String) -> Array:
 		return []
 	var options: Dictionary = OPTIONS[hero_id]
 	var starter := ClassDecks.starter(hero_id)
-	return [
+	var choices := [
 		{"id": "assault", "label": options.assault.label, "description": options.assault.description,
 			"tiles": [starter, options.assault.companion]},
 		{"id": "support", "label": options.support.label, "description": options.support.description,
@@ -91,3 +93,9 @@ static func choices(hero_id: String) -> Array:
 		{"id": "specialty", "label": options.specialty.label, "description": options.specialty.description,
 			"tiles": options.specialty.tiles.duplicate()},
 	]
+	for id: String in options:
+		if id not in ["assault", "support", "specialty"]:
+			var kit: Dictionary = options[id]
+			choices.append({"id": id, "label": kit.label, "description": kit.description,
+				"tiles": kit.tiles.duplicate()})
+	return choices

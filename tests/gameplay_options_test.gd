@@ -244,7 +244,8 @@ func _check_compact_mastery_choices(game: Control, choose_prefix: String) -> voi
 func _check_recruit_kit_catalog() -> void:
 	for hero: String in FrontierRun.HEROES:
 		var options := RecruitLoadouts.choices(hero)
-		_check(options.map(func(kit: Dictionary): return kit.id) == ["assault", "support", "specialty"],
+		var expected_ids := ["assault", "support", "specialty", "ronin"] if hero == "duelist" else ["assault", "support", "specialty"]
+		_check(options.map(func(kit: Dictionary): return kit.id) == expected_ids,
 			"Each kit has a stable ID for %s." % hero)
 		var timelines := {}
 		for kit: Dictionary in options:
@@ -258,7 +259,7 @@ func _check_recruit_kit_catalog() -> void:
 			_check(kit.tiles.size() == 2 and not str(kit.label).is_empty() and not str(kit.description).is_empty() \
 				and width <= ArenaSim.BEATS and damage > 0, "%s's %s is a legal two-tile combat loadout." % [hero, kit.label])
 			timelines[str(kit.tiles)] = true
-		_check(timelines.size() == 3, "%s's three kits offer different sequences." % hero)
+		_check(timelines.size() == expected_ids.size(), "%s's kits offer different sequences." % hero)
 
 
 func _check_seeded_recruit_kits() -> void:
@@ -276,8 +277,8 @@ func _check_seeded_recruit_kits() -> void:
 			var pair: Array = drafts[act].kits.duplicate()
 			pair.sort()
 			variants[act][str(pair)] = true
-	_check(variants[0].size() == 3 and variants[1].size() == 3,
-		"All three kit pairs can appear in both the Act II and Act III recruit drafts.")
+	_check(variants[0].size() >= 3 and variants[0].size() <= 6 and variants[1].size() >= 3 and variants[1].size() <= 6,
+		"Both recruit checkpoints vary legal kit pairs, including the Duelist's fourth kit when offered.")
 	_check(_draft_seeded_kits(run, 1, "brass") == original and original.size() == 2,
 		"The same seed repeats both recruited classes and their ordered kit pairs.")
 	for region: String in ["glass", "crown", "moonwreck"]:

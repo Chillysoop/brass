@@ -293,6 +293,13 @@ func present(units_data: Array, events: Array, tick := 0, attack_cues: Array = [
 				_windups[unit.id] = Vector2i(started, finish)
 	for cue: Dictionary in attack_cues:
 		var profile := _hero_profile(cue.tile) if cue.kind == "hero_cast" else _enemy_profile(cue.tile, cue.get("attack", {}))
+		if profile.has("ronin_root") and cue.has("slash_hits_landed"):
+			# Keep the cached authored card unchanged. A defeated target can stop a
+			# burst early, so its cosmetic cut wakes follow only actual contacts.
+			profile = profile.duplicate()
+			var recipe: Dictionary = profile.tile_animation.duplicate()
+			recipe["ronin_hits"] = clampi(int(cue.slash_hits_landed), 0, int(recipe.get("ronin_hits", 1)))
+			profile["tile_animation"] = recipe
 		var effect := cue.duplicate()
 		effect["profile"] = profile
 		effect["age"] = 0.0

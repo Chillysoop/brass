@@ -4,6 +4,7 @@ const MartialSpecialtyUpgrades = preload("res://scripts/martial_specialty_upgrad
 const ArcaneSpecialtyUpgrades = preload("res://scripts/arcane_specialty_upgrades.gd")
 const ShieldIdentityTiles = preload("res://scripts/shield_identity_tiles.gd")
 const MobileIdentityTiles = preload("res://scripts/mobile_identity_tiles.gd")
+const RoninTiles = preload("res://scripts/ronin_tiles.gd")
 const ForgeUpgradeStages = preload("res://scripts/forge_upgrade_stages.gd")
 const RARITIES := ["common", "uncommon", "rare", "epic", "legendary"]
 const CORE_PULL_FORCE := {"pull": 735.0, "gravity_hook": 935.0}
@@ -227,7 +228,7 @@ const AUTHORED_SIGNATURES := {
 }
 
 static var _specialty_paths: Dictionary = MartialSpecialtyUpgrades.PATHS.merged(ArcaneSpecialtyUpgrades.PATHS).merged(
-	ShieldIdentityTiles.PATHS).merged(MobileIdentityTiles.PATHS)
+	ShieldIdentityTiles.PATHS).merged(MobileIdentityTiles.PATHS).merged(RoninTiles.PATHS)
 
 
 static func build(base_tiles: Dictionary) -> Dictionary:
@@ -334,6 +335,15 @@ static func _apply_stages(tile: Dictionary, stages: Array, ranks: int) -> String
 static func _describe_upgrade(tile: Dictionary) -> String:
 	var lines := PackedStringArray()
 	if tile.damage > 0:
+		var cuts := int(tile.get("slash_hits", 1))
+		if cuts > 1:
+			var extra_damage := int(tile.get("slash_damage", 0))
+			var total := int(tile.damage) + (cuts - 1) * extra_damage
+			if int(tile.damage) == extra_damage:
+				lines.append("Cut %d times for %d damage each (%d total)." % [cuts, tile.damage, total])
+			else:
+				lines.append("Cut %d times: %d damage first, then %d per extra cut (%d total)." % [cuts, tile.damage, extra_damage, total])
+			lines.append("Bonuses apply to the first cut. Stop if the target falls.")
 		if tile.get("charge_carry", false):
 			lines.append("Rush and strike, then pass the target's shoulder if there is room.")
 		elif tile.get("flank_charge", false):
@@ -384,6 +394,10 @@ static func _describe_upgrade(tile: Dictionary) -> String:
 			lines.append("Deal %d extra damage if the last attack you landed hit the same enemy." % tile.repeat_target_damage)
 		if tile.has("splash"):
 			lines.append("Deal %d damage to other enemies within %d range of the target." % [tile.splash_damage, int(tile.splash)])
+			if int(tile.get("splash_guard_break", 0)) > 0:
+				lines.append("Strip up to %d Guard from those enemies before their hits." % tile.splash_guard_break)
+			if int(tile.get("splash_windup_bonus", 0)) > 0:
+				lines.append("Deal %d extra splash damage to enemies winding up attacks." % tile.splash_windup_bonus)
 		if tile.has("healing_damage_bonus"):
 			lines.append("If a hero has already regained HP this loop, the hit and splash deal %d more damage." % tile.healing_damage_bonus)
 		if tile.has("push"):

@@ -190,6 +190,8 @@ static func enemy_art(id: String) -> Texture2D:
 
 static func icon(key: String) -> Texture2D:
 	var path := "res://assets/icons/%s.png" % key
+	if not ResourceLoader.exists(path, "Texture2D"):
+		path = "res://assets/icons/%s.svg" % key
 	return load(path) as Texture2D if ResourceLoader.exists(path, "Texture2D") else null
 
 
@@ -335,7 +337,9 @@ static func tile_stats(spec: Dictionary) -> String:
 	var width := int(spec.width)
 	var stats := PackedStringArray(["1 beat" if width == 1 else "%d beats" % width])
 	if int(spec.get("damage", 0)) > 0:
-		stats.append("%d damage" % int(spec.damage))
+		var damage := CombatIcons.tile_attack_damage(spec)
+		var hits := maxi(1, int(spec.get("slash_hits", 1)))
+		stats.append("%d damage across %d slashes" % [damage, hits] if hits > 1 else "%d damage" % damage)
 	return " · ".join(stats)
 
 
@@ -345,10 +349,11 @@ static func critical_tooltip(tile_id: String, hero_id := "") -> String:
 		return ""
 	var multiplier := str(ArenaSim.CRITICAL_DAMAGE_MULTIPLIER)
 	var far := roundi(ArenaSim.critical_chance(hero_id, tile_id, INF) * 100.0)
+	var slash_note := " Only the first slash rolls for a critical hit." if int(ArenaSim.TILES.get(tile_id, {}).get("slash_hits", 1)) > 1 else ""
 	if near != far:
-		return "%d%% critical chance, rising to %d%% beyond %d range. Critical hits deal %s× damage before defenses." % [
-			near, far, int(ArenaSim.PRECISION_BONUS_RANGE), multiplier]
-	return "Direct hits have a %d%% chance to deal %s× damage before defenses." % [near, multiplier]
+		return ("%d%% critical chance, rising to %d%% beyond %d range. Critical hits deal %s× damage before defenses." % [
+			near, far, int(ArenaSim.PRECISION_BONUS_RANGE), multiplier]) + slash_note
+	return ("Direct hits have a %d%% chance to deal %s× damage before defenses." % [near, multiplier]) + slash_note
 
 
 static func rarity_pips(spec: Dictionary) -> String:

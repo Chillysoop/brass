@@ -12,7 +12,8 @@ const SPECIALTY_COMMONS := {
 	"rune_smith": ["stave_crush", "tap_bolt", "hammer_stamp", "quick_etch"],
 	"starshot": ["retreat_shot", "spark_shot", "backdraft_bolt", "parallax_shot"],
 	"cinder_mage": ["furnace_burst", "bellows_strike", "cinder_brand", "wildfire_globe", "sear"],
-	"duelist": ["finishing_cut", "slip_cut", "pinpoint_lunge", "vanishing_cut", "measured_cut", "pursuit_point", "dueling_flourish", "victors_feint"],
+	"duelist": ["finishing_cut", "slip_cut", "pinpoint_lunge", "vanishing_cut", "measured_cut", "pursuit_point", "dueling_flourish", "victors_feint",
+		"reed_cut", "crossed_steel", "crescent_cut", "windstep_cut", "counterdraw", "still_moon", "petal_storm", "moonfall"],
 }
 
 const ALTERNATE_STARTERS := {
@@ -27,7 +28,7 @@ const ALTERNATE_STARTERS := {
 	"rune_smith": ["hammer_stamp", "quick_etch"],
 	"starshot": ["backdraft_bolt", "parallax_shot"],
 	"cinder_mage": ["cinder_brand", "wildfire_globe"],
-	"duelist": ["pinpoint_lunge", "vanishing_cut"],
+	"duelist": ["pinpoint_lunge", "vanishing_cut", "reed_cut", "windstep_cut"],
 }
 
 # The first core Common is also a starter option.
@@ -145,10 +146,10 @@ const DECKS := {
 		"forge": ["bash", "slam", "blink"],
 	},
 	"duelist": {
-		"summary": "Quick hits on one target and finishing blows",
-		"common": ["jab", "finishing_cut", "shield_tap", "measured_cut", "snap_shot", "blink", "signal_flare", "pursuit_point", "dueling_flourish", "victors_feint"],
+		"summary": "Precise duels, sweeping sword cuts, and relentless slash flurries",
+		"common": ["jab", "finishing_cut", "shield_tap", "measured_cut", "reed_cut", "blink", "crossed_steel", "pursuit_point", "dueling_flourish", "victors_feint"],
 		"uncommon": ["shoulder_check", "sundering_bolt", "hook_sweep", "crossfire"],
-		"extra_common": ["iron_arc", "iron_vow", "rake", "slip_cut", "spur", "crosscut", "tap_bolt", "stave_crush",
+		"extra_common": ["crescent_cut", "windstep_cut", "counterdraw", "slip_cut", "still_moon", "crosscut", "petal_storm", "moonfall",
 			"pinpoint_lunge", "vanishing_cut"],
 		"signature": "needle_point",
 		"extra_uncommon": ["ward_lantern", "reverse_cut", "flare_mortar"],

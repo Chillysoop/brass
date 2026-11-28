@@ -1341,14 +1341,15 @@ func _check_rotating_lead_starters() -> void:
 	for hero: String in FrontierRun.HEROES:
 		var standard := ClassDecks.starter(hero)
 		var alternates := ClassDecks.alternate_starters(hero)
-		check(alternates.size() == 2 and alternates.all(func(id: String):
+		var alternate_count := 4 if hero == "duelist" else 2
+		check(alternates.size() == alternate_count and alternates.all(func(id: String):
 			return id in ClassDecks.specialties(hero) and alternates.count(id) == 1 \
 				and id not in [standard, "shot", "bash"] and ArenaSim.TILES[id].rarity == "common" \
-				and ArenaSim.TILES[id].damage > 0), "%s has two distinct damaging Common starters in its specialties." % hero)
+				and ArenaSim.TILES[id].damage > 0), "%s has %d distinct damaging Common starters in its specialties." % [hero, alternate_count])
 		for difficulty: String in ["medium", "hard"]:
 			var seen: Array[String] = []
 			var first_draft: Array = []
-			for seed in [1, 2, 3, 4, 5, 6, 7, 8, 1]:
+			for seed in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1]:
 				var context := "%s %s seed %d" % [hero, difficulty, seed]
 				if not _open_starter_draft(run, seed, difficulty, hero):
 					check(false, "%s must start the standard lead draft." % context)
@@ -1369,7 +1370,7 @@ func _check_rotating_lead_starters() -> void:
 					seen.append(alternate)
 					_check_alternate_starter_battle(run, alternate, context)
 			check(alternates.all(func(id: String): return id in seen),
-				"Both alternate starters should appear for %s on %s across fixed seeds." % [hero, difficulty])
+				"All alternate starters should appear for %s on %s across fixed seeds." % [hero, difficulty])
 	_check_alternate_opening_reward(run, path)
 	_check_starter_draft_boundaries(run, path)
 	for suffix in ["", ".bak", ".tmp"]:
@@ -1534,8 +1535,9 @@ func _reward_tile_family(id: String) -> String:
 
 func _check_gate_specialty_rarities(run: FrontierRun, path: String) -> void:
 	# The same Duelist setup in Glass has the same normal reward roll without the Brass specialty.
+	# Seed 8 keeps the expanded sword deck's Glass control free of naturally rolled specialties.
 	var fixtures := [
-		{"seed": 4, "difficulty": "medium", "rarity": "common", "relic": "pocket_bell"},
+		{"seed": 8, "difficulty": "medium", "rarity": "common", "relic": "pocket_bell"},
 		{"seed": 267, "difficulty": "hard", "rarity": "uncommon", "relic": "pocket_bell"},
 		{"seed": 798, "difficulty": "hard", "rarity": "rare", "relic": "pocket_bell"},
 		{"seed": 4, "difficulty": "medium", "rarity": "rare", "relic": "brass_metronome"},

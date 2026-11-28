@@ -23,7 +23,8 @@ const EXCLUSIVE_COMMONS := {
 	"rune_smith": ["hammer_stamp", "quick_etch"],
 	"starshot": ["backdraft_bolt", "parallax_shot"],
 	"cinder_mage": ["cinder_brand", "wildfire_globe", "sear"],
-	"duelist": ["pinpoint_lunge", "vanishing_cut", "measured_cut", "pursuit_point", "dueling_flourish", "victors_feint"],
+	"duelist": ["pinpoint_lunge", "vanishing_cut", "measured_cut", "pursuit_point", "dueling_flourish", "victors_feint",
+		"reed_cut", "crossed_steel", "crescent_cut", "windstep_cut", "counterdraw", "still_moon", "petal_storm", "moonfall"],
 }
 const IDENTITY_COMMONS := {
 	"warden": ["rivet_rebuke", "shieldwheel", "gatecrash", "oathstrike"],
@@ -106,7 +107,7 @@ func _check_class_decks() -> void:
 			"%s should have 8 distinct Uncommons." % class_id)
 		var new_commons := common.filter(func(id: String): return id in ClassExpansionTiles.COMMON_IDS)
 		var new_uncommons := uncommon.filter(func(id: String): return id in ClassExpansionTiles.UNCOMMON_IDS)
-		var expansion_common_count := 6 if class_id in ["warden", "lancer"] else (11 if class_id == "cinder_mage" else 10)
+		var expansion_common_count := 4 if class_id == "duelist" else (6 if class_id in ["warden", "lancer"] else (11 if class_id == "cinder_mage" else 10))
 		_check(new_commons.size() == expansion_common_count and new_uncommons == [signature] + EXTRA_UNCOMMONS[class_id],
 			"%s should preserve its remaining expansion Commons and its exact signature plus three expansion Uncommons." % class_id)
 		if IDENTITY_COMMONS.has(class_id):

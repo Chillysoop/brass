@@ -82,18 +82,40 @@ static func _beat_stat(beats: int, extent: int) -> HBoxContainer:
 
 
 static func tile_corner_stat(spec: Dictionary) -> Dictionary:
-	var amounts := {"attack": int(spec.get("damage", 0)), "guard": _tile_guard(spec),
+	var amounts := {"attack": tile_attack_damage(spec), "guard": _tile_guard(spec),
 		"heal": int(spec.get("heal", 0)), "burn": int(spec.get("ember_burn_damage", 0))}
 	for id: String in amounts:
 		if amounts[id] > 0:
-			return {"id": id, "amount": amounts[id]}
+			var metric := {"id": id, "amount": amounts[id]}
+			if id == "attack":
+				metric["detail"] = tile_attack_detail(spec)
+			return metric
 	return {}
+
+
+static func tile_attack_damage(spec: Dictionary) -> int:
+	var damage := maxi(0, int(spec.get("damage", 0)))
+	if damage == 0:
+		return 0
+	var extra_cuts := maxi(0, int(spec.get("slash_hits", 1)) - 1)
+	return damage + extra_cuts * maxi(0, int(spec.get("slash_damage", 0)))
+
+
+static func tile_attack_detail(spec: Dictionary) -> String:
+	var damage := maxi(0, int(spec.get("damage", 0)))
+	var hits := maxi(1, int(spec.get("slash_hits", 1)))
+	if hits <= 1 or damage == 0:
+		return "Base attack damage: %d" % damage
+	var followup := maxi(0, int(spec.get("slash_damage", 0)))
+	var split := "%d × %d" % [hits, damage] if damage == followup else "%d + %d × %d" % [damage, hits - 1, followup]
+	return "Base attack damage: %d total across %d slashes (%s). Before bonuses, criticals, and defenses." % [
+		tile_attack_damage(spec), hits, split]
 
 
 static func add_tile_corner(button: Button, metric: Dictionary) -> void:
 	if metric.is_empty():
 		return
-	var row := stat(metric.id, str(metric.amount), 12)
+	var row := stat(metric.id, str(metric.amount), 12, metric.get("detail", ""))
 	row.name = "TileCornerStat"
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 2)
@@ -116,9 +138,9 @@ static func tile_stats(spec: Dictionary, extent := 16) -> HBoxContainer:
 	row.name = "TileStats"
 	row.add_theme_constant_override("separation", 5 if extent <= 14 else 8)
 	row.add_child(_beat_stat(int(spec.width), extent))
-	var damage := int(spec.get("damage", 0))
+	var damage := tile_attack_damage(spec)
 	if damage > 0:
-		row.add_child(stat("attack", str(damage), extent, "Base attack damage: %d" % damage))
+		row.add_child(stat("attack", str(damage), extent, tile_attack_detail(spec)))
 		var reach := float(spec.get("range", 0.0))
 		if reach > 0.0:
 			var value := str(roundi(reach)) if is_finite(reach) else "∞"
