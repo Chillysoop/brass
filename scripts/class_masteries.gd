@@ -76,6 +76,10 @@ const OPTIONS := {
 			"description": "Gain 5 Guard on your first tile hit against a new target each loop."},
 		{"id": "final_flourish", "label": "Final Flourish", "trigger": "low_hp_hit", "effect": "damage", "amount": 6, "icon": "battle",
 			"description": "Your first tile hit on an enemy at half health or less each loop deals 6 extra damage."},
+		{"id": "flowing_steel", "label": "Flowing Steel", "trigger": "same_target_third", "effect": "damage", "amount": 8, "icon": "ronin-petals",
+			"description": "Your third landed tile attack on the same enemy in one loop deals 8 extra damage, once per loop. Other targets keep separate counts. A flurry counts as one attack."},
+		{"id": "measured_draw", "label": "Measured Draw", "trigger": "prepared_windup", "effect": "damage", "amount": 10, "icon": "ronin-moon",
+			"description": "Your first hit from a tile at least 4 beats wide against an enemy winding up an attack deals 10 extra damage each loop."},
 	],
 }
 

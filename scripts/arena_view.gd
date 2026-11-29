@@ -212,6 +212,7 @@ var _combat_number_layout_size := Vector2.ZERO
 var _burn_badge_style := StyleBoxFlat.new()
 var _attack_casts: Array[Dictionary] = []
 var _actor_casts: Dictionary = {}
+var _ronin_ready_actors: Dictionary = {}
 var _hero_clips: Array[Array] = []
 var _hero_profiles: Dictionary = {}
 var _enemy_profiles: Dictionary = {}
@@ -245,6 +246,7 @@ func reset_view(units_data: Array, lanes: Array = [], reinforcement: Dictionary 
 	_combat_numbers.clear()
 	_attack_casts.clear()
 	_actor_casts.clear()
+	_ronin_ready_actors.clear()
 	_hero_clips.clear()
 	_attack_rate = 1.0
 	for lane: Array in lanes:
@@ -306,6 +308,11 @@ func present(units_data: Array, events: Array, tick := 0, attack_cues: Array = [
 		effect["lifetime"] = AttackAnimation.lifetime(profile)
 		_attack_casts.append(effect)
 		_actor_casts[cue.actor] = effect
+		if cue.kind == "hero_cast":
+			if profile.get("ronin_root", "") in CombatSpriteSheet.RONIN_ROOTS:
+				_ronin_ready_actors[cue.actor] = true
+			else:
+				_ronin_ready_actors.erase(cue.actor)
 		if _attack_casts.size() > MAX_CASTS:
 			var oldest: Dictionary = _attack_casts.pop_front()
 			if _actor_casts.get(oldest.actor, {}) == oldest:
@@ -739,6 +746,9 @@ func _sheet_frame(sheet: RefCounted, unit: Dictionary, prepare: Dictionary, cast
 	var recovery: Dictionary = _movement_recoveries.get(unit.id, {})
 	if not recovery.is_empty() and recovery.age >= 0.0 and sheet.is_animated("recover"):
 		return {"state": "recover", "frame": sheet.frame_at("recover", recovery.age)}
+	if identity == "duelist" and _ronin_ready_actors.get(unit.id, false) \
+			and sheet.has_animation("ronin_ready"):
+		return {"state": "ronin_ready", "frame": 0}
 	if sheet.is_animated("idle"):
 		return {"state": "idle", "frame": sheet.frame_at("idle", _animation_time)}
 	return {}

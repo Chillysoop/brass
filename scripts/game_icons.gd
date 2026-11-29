@@ -89,6 +89,8 @@ const RELIC_ICONS := {
 	"afterimage": "teleport", "barrage_rack": "shot", "siege_fuse": "area",
 	"overflow_chalice": "rest", "stepped_gear": "forge", "mercy_seal": "guard",
 	"twin_bell": "relic", "switchback_lens": "route", "longshot_prism": "shot",
+	"flurry_spindle": "flurry-spindle", "broad_edge": "broad-edge",
+	"windthread_spool": "windthread-spool", "riposte_charm": "riposte-charm",
 	"guard_relay": "guard-relay", "flanking_standard": "flanking-standard",
 	"tollkeeper_signet": "boss", "bastion_medal": "guard", "guild_ledger": "shop",
 	"tollkeeper_repair_kit": "rest", "bellmaker_clapper": "area", "bellmaker_long_echo": "shot",
@@ -142,6 +144,10 @@ static func relic(id: String) -> String:
 
 
 static func relic_art(id: String) -> Texture2D:
+	if id in ["flurry_spindle", "broad_edge", "windthread_spool", "riposte_charm"]:
+		var path := "res://assets/relics/%s.png" % id.replace("_", "-")
+		if ResourceLoader.exists(path, "Texture2D"):
+			return load(path) as Texture2D
 	var index := RELIC_PORTRAITS.find(id)
 	if index < 0:
 		return icon(relic(id))

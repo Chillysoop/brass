@@ -2116,6 +2116,247 @@
         }
       ],
       "path": "res://assets/sprite_fusion/characters/enemy_tar_pitcher.png"
+    },
+    {
+      "name": "hero:duelist:ronin_ready_pose",
+      "request_id": null,
+      "operation": "edit",
+      "prompt": "Change only this same duelist swordfighter into a poised katana fighting stance. Replace the thin straight rapier with one clearly curved steel katana with a dark red wrapped long hilt and small brass round guard, held securely in both hands before the waist with the blade angled upward to the right. Add a simple dark scabbard attached at the left hip. Keep the exact recognizable face, teal feathered hat and plume, teal trousers, purple coat panels, brass shoulder armor, boots, palette, right-facing three-quarter view and pixel art rendering. Bend both knees into a balanced athletic sword stance. Preserve the whole existing character size on the roomy canvas, without enlarging or cropping. No glow, trails, effects, scenery, text or additional weapons.",
+      "inputs": [
+        {
+          "source_sha256": "7ae3ce43be83e01dc47baf352a71ebc38df5ac082e0b624f1589d7bc8aeea18a",
+          "preparation": "roomy transparent animation canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "6a0a1054-665a-4471-a0ae-df6d5ffa2c88",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/6a0a1054-665a-4471-a0ae-df6d5ffa2c88/image.png?v=1795910481479"
+        },
+        {
+          "index": 1,
+          "asset_id": "3307573c-0152-45ed-a296-d0975ec99278",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/3307573c-0152-45ed-a296-d0975ec99278/image.png?v=1795910480796"
+        }
+      ],
+      "recovered_from_assets": true,
+      "path": "res://assets/sprite_fusion/characters/hero_duelist_ronin_ready.png"
+    },
+    {
+      "name": "hero:duelist:ronin_quick_pose",
+      "request_id": "req_61380e31-0c46-4062-b0ba-edcacc3460d0",
+      "operation": "edit",
+      "prompt": "Hold the curved katana in both hands low across the waist, point forward-right, knees bent, torso coiled for one fast diagonal sword cut. Preserve this exact katana duelist identity, face, teal feathered hat and plume, purple and teal outfit, brass armor and boots, same right-facing three-quarter view and original scale. Keep the complete curved steel katana with dark red wrapped hilt and brass round guard structurally intact, one sword only, matching scabbard at left hip. Keep the whole body and sword visible with room around them. No effects, glows, trails, scenery or text.",
+      "inputs": [
+        {
+          "asset_id": "6a0a1054-665a-4471-a0ae-df6d5ffa2c88"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "d40a779e-5116-4738-a090-82c5005d8489",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/d40a779e-5116-4738-a090-82c5005d8489/image.png?v=1795910588274"
+        },
+        {
+          "index": 1,
+          "asset_id": "5c9164cf-a7b5-4750-827c-3b676713e18a",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/5c9164cf-a7b5-4750-827c-3b676713e18a/image.png?v=1795910588917"
+        }
+      ]
+    },
+    {
+      "name": "hero:duelist:ronin_flurry_pose",
+      "request_id": "req_ff9882b3-8362-4128-bc7d-d60f2f6b3960",
+      "operation": "edit",
+      "prompt": "Hold the katana in both hands drawn just behind the right shoulder, knees low and balanced, torso coiled to unleash a fast series of alternating diagonal sword cuts. Preserve this exact katana duelist identity, face, teal feathered hat and plume, purple and teal outfit, brass armor and boots, same right-facing three-quarter view and original scale. Keep the complete curved steel katana with dark red wrapped hilt and brass round guard structurally intact, one sword only, matching scabbard at left hip. Keep the whole body and sword visible with room around them. No effects, glows, trails, scenery or text.",
+      "inputs": [
+        {
+          "asset_id": "6a0a1054-665a-4471-a0ae-df6d5ffa2c88"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "ed600219-9f7c-4b53-a13c-b5a14659b3b4",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/ed600219-9f7c-4b53-a13c-b5a14659b3b4/image.png?v=1795910591046"
+        },
+        {
+          "index": 1,
+          "asset_id": "8d6b0b5c-c4cf-4e2b-8852-c8982d35a5de",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/8d6b0b5c-c4cf-4e2b-8852-c8982d35a5de/image.png?v=1795910591718"
+        }
+      ]
+    },
+    {
+      "name": "hero:duelist:ronin_heavy_pose",
+      "request_id": "req_5f356863-70df-424d-9a57-cae6241de25e",
+      "operation": "edit",
+      "prompt": "Raise the complete curved katana with both hands above and slightly behind the head, knees bent and both feet planted for a powerful downward overhead cleave. Preserve this exact katana duelist identity, face, teal feathered hat and plume, purple and teal outfit, brass armor and boots, same right-facing three-quarter view and original scale. Keep the complete curved steel katana with dark red wrapped hilt and brass round guard structurally intact, one sword only, matching scabbard at left hip. Keep the whole body and sword visible with room around them. No effects, glows, trails, scenery or text.",
+      "inputs": [
+        {
+          "asset_id": "6a0a1054-665a-4471-a0ae-df6d5ffa2c88"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "6b092d2c-86ba-43d7-8df2-58ac83960729",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/6b092d2c-86ba-43d7-8df2-58ac83960729/image.png?v=1795910587570"
+        },
+        {
+          "index": 1,
+          "asset_id": "7e235884-3cf8-41bb-93a6-45da551ace78",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/7e235884-3cf8-41bb-93a6-45da551ace78/image.png?v=1795910588273"
+        }
+      ]
+    },
+    {
+      "name": "hero:duelist:ronin_counter_pose",
+      "request_id": "req_cbfc51bd-ae9c-441e-b632-07c7d48ebce1",
+      "operation": "edit",
+      "prompt": "Hold the katana diagonally across the chest in both hands, point up-right and guard near the waist, with bent elbows and a compact planted stance ready to parry and countercut. Preserve this exact katana duelist identity, face, teal feathered hat and plume, purple and teal outfit, brass armor and boots, same right-facing three-quarter view and original scale. Keep the complete curved steel katana with dark red wrapped hilt and brass round guard structurally intact, one sword only, matching scabbard at left hip. Keep the whole body and sword visible with room around them. No effects, glows, trails, scenery or text.",
+      "inputs": [
+        {
+          "asset_id": "6a0a1054-665a-4471-a0ae-df6d5ffa2c88"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "cd19e4d7-a344-4f31-9773-3be6e0380362",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/cd19e4d7-a344-4f31-9773-3be6e0380362/image.png?v=1795910639198"
+        },
+        {
+          "index": 1,
+          "asset_id": "5127093b-ff0b-4a5e-a56e-d92ee2c72110",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/5127093b-ff0b-4a5e-a56e-d92ee2c72110/image.png?v=1795910639918"
+        }
+      ]
+    },
+    {
+      "name": "hero:duelist:ronin_draw_pose",
+      "request_id": "req_bd98f8ca-b69f-445b-9a14-44b0fa3f5a1b",
+      "operation": "edit",
+      "prompt": "Put the katana completely inside the dark red scabbard at the left hip. Grip the hilt with the right hand and hold the mouth of the scabbard with the left hand. Lower the knees, turn the waist slightly, face right and prepare a fast draw cut. There must be no exposed blade in this starting pose. Preserve this exact katana duelist identity, face, teal feathered hat and plume, purple and teal outfit, brass armor and boots, same right-facing three-quarter view and original scale. Keep the complete curved steel katana with dark red wrapped hilt and brass round guard structurally intact, one sword only, matching scabbard at left hip. Keep the whole body and sword visible with room around them. No effects, glows, trails, scenery or text.",
+      "inputs": [
+        {
+          "asset_id": "6a0a1054-665a-4471-a0ae-df6d5ffa2c88"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "a50b01be-b9ae-4055-a71e-043a6e5bf1fb",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/a50b01be-b9ae-4055-a71e-043a6e5bf1fb/image.png?v=1795910641561"
+        },
+        {
+          "index": 1,
+          "asset_id": "f7bc5b64-a74d-42da-a232-2b5e1faeadf7",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/f7bc5b64-a74d-42da-a232-2b5e1faeadf7/image.png?v=1795910642194"
+        }
+      ]
+    },
+    {
+      "name": "hero:duelist:ronin_quick",
+      "request_id": "req_177c2ecf-7923-424a-b796-d04c9905c30d",
+      "operation": "animate",
+      "prompt": "Make one very fast diagonal katana cut from this low ready stance. Coil the wrists and waist briefly, slice sharply forward-right, then recover the curved sword into the original two-handed guard. A compact cut, not a thrust. One complete action with preparation, strike and recovery; do not loop. Preserve this exact duelist face, teal feathered hat and plume, teal and purple outfit, brass armor, boots, sword and scabbard, right-facing direction and original pixel scale. Keep the character centered with a small planted step only. Keep the complete sword and body within the roomy canvas at every moment. No trails, magic effects, motion blur, scenery or text.",
+      "inputs": [
+        {
+          "source_sha256": "451207bdebc10cf75ae0f225b05111666fa5e22bd43376309fd835430889ba01",
+          "preparation": "roomy transparent animation canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "27472a61-86ff-49b7-a37b-7b1dd99da7fc",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/27472a61-86ff-49b7-a37b-7b1dd99da7fc/animation.webp?v=1795910773034"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_duelist_ronin_quick.png"
+    },
+    {
+      "name": "hero:duelist:ronin_flurry",
+      "request_id": "req_b5097e9f-0ccb-49c1-97fd-c1973a3fb339",
+      "operation": "animate",
+      "prompt": "Coil the hips and raise the katana briefly, then burst into four fast alternating diagonal sword slashes while planted in a low stance, and recover into the starting guard. Move both arms and shoulders with each cut; the blade remains attached and changes angle distinctly. No spinning whole-body pirouette. One complete action with preparation, strike and recovery; do not loop. Preserve this exact duelist face, teal feathered hat and plume, teal and purple outfit, brass armor, boots, sword and scabbard, right-facing direction and original pixel scale. Keep the character centered with a small planted step only. Keep the complete sword and body within the roomy canvas at every moment. No trails, magic effects, motion blur, scenery or text.",
+      "inputs": [
+        {
+          "source_sha256": "2edafbc64061976a508d1ac2ab1f6b3ca4d099bda41bc7b1e01dd22ef8727608",
+          "preparation": "roomy transparent animation canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "7128ef55-b0cd-4e6e-bd90-cd04660875ea",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/7128ef55-b0cd-4e6e-bd90-cd04660875ea/animation.webp?v=1795910783799"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_duelist_ronin_flurry.png"
+    },
+    {
+      "name": "hero:duelist:ronin_heavy",
+      "request_id": "req_49e3f102-e892-4455-97d0-acf4c463ff02",
+      "operation": "animate",
+      "prompt": "Hold the full katana high over the head, gather weight through bent knees and shoulders, then drive one powerful downward diagonal cleave to the front-right with a strong planted body follow-through, and recover to a two-handed sword guard. One complete action with preparation, strike and recovery; do not loop. Preserve this exact duelist face, teal feathered hat and plume, teal and purple outfit, brass armor, boots, sword and scabbard, right-facing direction and original pixel scale. Keep the character centered with a small planted step only. Keep the complete sword and body within the roomy canvas at every moment. No trails, magic effects, motion blur, scenery or text.",
+      "inputs": [
+        {
+          "source_sha256": "a905ba7a86e49d30809215a7918b68fe8714a6c3118db01f3e7bbf45dbede84e",
+          "preparation": "roomy transparent animation canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "9ce4e7d6-e07a-4b1e-bdb4-1b7a0f85a658",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/9ce4e7d6-e07a-4b1e-bdb4-1b7a0f85a658/animation.webp?v=1795910796273"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_duelist_ronin_heavy.png"
+    },
+    {
+      "name": "hero:duelist:ronin_counter",
+      "request_id": "req_eefc35fb-08e6-4f44-aa57-352ead051956",
+      "operation": "animate",
+      "prompt": "Raise the curved katana across the body for a crisp defensive parry, brace through the knees and shoulders, then answer with one short sharp diagonal countercut toward the right and recover into the same two-handed guard. One complete action with preparation, strike and recovery; do not loop. Preserve this exact duelist face, teal feathered hat and plume, teal and purple outfit, brass armor, boots, sword and scabbard, right-facing direction and original pixel scale. Keep the character centered with a small planted step only. Keep the complete sword and body within the roomy canvas at every moment. No trails, magic effects, motion blur, scenery or text.",
+      "inputs": [
+        {
+          "source_sha256": "7eaaaa97fbd9499eb4b2dc265c3da5f4586f0e243513202acf22cd45d9cb2e43",
+          "preparation": "roomy transparent animation canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "23e0de4d-d200-4215-9feb-66e7d6f30eca",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/23e0de4d-d200-4215-9feb-66e7d6f30eca/animation.webp?v=1795910828565"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_duelist_ronin_counter.png"
+    },
+    {
+      "name": "hero:duelist:ronin_draw_v2",
+      "request_id": "req_380d15fb-b127-4a33-82d4-04122e8e7648",
+      "operation": "animate",
+      "prompt": "One physical sword draw and one horizontal cut. Begin crouched with the steel katana inside the hip scabbard and right hand on its hilt. Keep the left hand on the scabbard. Draw the real curved steel blade out to the right using one strong waist turn and right arm sweep, then finish in a steady guard holding the drawn katana. Show the changing positions of the arms, shoulders and knees. Every frame contains exactly one solid physical sword and one scabbard. The steel has the same solid shaded gray appearance as the starting sprite. Preserve the exact same duelist face, teal feathered hat and plume, purple and teal outfit, brass armor, boots, original pixel scale and right-facing view. Keep the complete sword and body on the canvas. Plain body animation only, no magic, no energy blade, no trails, no afterimages, no background. One action then recovery; do not loop.",
+      "inputs": [
+        {
+          "source_sha256": "b74398e7e815add60d7dde5a709785073ab2c0a677d52a5a63301cf878ac4b31",
+          "preparation": "roomy transparent animation canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "ef72da41-7196-407e-89f6-f67b58de7299",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/ef72da41-7196-407e-89f6-f67b58de7299/animation.webp?v=1795910972225"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_duelist_ronin_draw.png"
     }
   ]
 }

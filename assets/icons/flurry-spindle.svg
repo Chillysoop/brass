@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffdda0"/><stop offset=".35" stop-color="#c99a54"/><stop offset=".6" stop-color="#765130"/><stop offset="1" stop-color="#e6b86c"/></linearGradient>
+    <linearGradient id="steel" x2=".7" y2="1"><stop stop-color="#fff7e9"/><stop offset=".4" stop-color="#b9cad8"/><stop offset=".7" stop-color="#577389"/><stop offset="1" stop-color="#e7edf2"/></linearGradient>
+    <linearGradient id="thread" x2="1" y2="0"><stop stop-color="#602e42"/><stop offset=".4" stop-color="#bf6572"/><stop offset=".7" stop-color="#e0a5a5"/><stop offset="1" stop-color="#8d3d51"/></linearGradient>
+  </defs>
+  <ellipse cx="65" cy="113" rx="29" ry="6" fill="#081219" opacity=".4"/>
+  <path d="M59 103 66 19 73 103Z" fill="#1d2b34" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M62 96 66 21 69 96Z" fill="url(#gold)"/>
+  <path d="M44 44Q65 35 88 44L84 94Q65 103 48 94Z" fill="#302a2b" stroke="#17212c" stroke-width="3"/>
+  <path d="M49 47Q66 42 83 47L79 91Q65 98 53 92Z" fill="url(#thread)"/>
+  <g fill="none" stroke="#e4a8a2" stroke-width="1.6" opacity=".6"><path d="M50 52Q65 60 82 51M50 58Q67 66 82 57M51 64Q66 72 81 64M52 71Q66 79 80 71M52 78Q66 86 79 78M53 85Q65 92 79 85"/></g>
+  <path d="M43 42Q65 33 89 42L87 49Q66 42 45 49Z" fill="url(#gold)" stroke="#503c2b" stroke-width="2"/>
+  <path d="M46 93Q65 100 85 92L85 101Q65 111 46 102Z" fill="url(#gold)" stroke="#503c2b" stroke-width="2"/>
+  <path d="M64 36Q38 28 28 8Q27 35 56 44Z" fill="url(#steel)" stroke="#263a49" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M67 34Q78 12 98 15Q84 22 76 42Z" fill="url(#steel)" stroke="#263a49" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M70 41Q98 39 111 58Q91 49 73 50Z" fill="url(#steel)" stroke="#263a49" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M31 14Q37 31 59 39M75 36Q83 20 93 18M77 45Q96 44 106 53" fill="none" stroke="#fff8e9" stroke-width="1.8"/>
+  <circle cx="67" cy="41" r="8" fill="url(#gold)" stroke="#4c3b29" stroke-width="2"/><circle cx="67" cy="41" r="3" fill="#b9d7da"/>
+  <path d="M80 83Q104 84 105 102Q107 112 119 108Q110 121 99 109Q90 100 96 95Q99 88 80 88" fill="url(#thread)" stroke="#5c3043" stroke-width="1.5"/>
+</svg>

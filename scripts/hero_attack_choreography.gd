@@ -7,6 +7,11 @@ const RONIN_STYLES := {
 	"reed_cut": "slash", "crossed_steel": "slash", "crescent_cut": "spin", "windstep_cut": "dash",
 	"counterdraw": "slash", "still_moon": "slash", "petal_storm": "spin", "moonfall": "slash",
 }
+const RONIN_ACTION_CLIPS := {
+	"reed_cut": "ronin_quick", "crossed_steel": "ronin_quick", "crescent_cut": "ronin_heavy",
+	"windstep_cut": "ronin_quick", "counterdraw": "ronin_counter", "still_moon": "ronin_draw",
+	"petal_storm": "ronin_flurry", "moonfall": "ronin_heavy",
+}
 const PALETTES := {
 	"slash": [Color("#eed9ad"), Color("#fff8df")],
 	"thrust": [Color("#e9dcaa"), Color("#fffbe8")],
@@ -133,6 +138,7 @@ static func profile(id: String, tile: Dictionary) -> Dictionary:
 		# This tag selects textured steel blade art instead of the shared blue slash
 		# or blunt impact foundation. It never schedules a combat hit.
 		result["ronin_root"] = base_id
+		result["action_clip"] = RONIN_ACTION_CLIPS[base_id]
 		result.tile_animation["ronin_root"] = base_id
 		result.tile_animation["ronin_hits"] = clampi(int(tile.get("slash_hits", 1)), 1, 6)
 	return result

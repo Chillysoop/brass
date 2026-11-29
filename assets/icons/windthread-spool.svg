@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffe3a8"/><stop offset=".4" stop-color="#c89a56"/><stop offset=".7" stop-color="#785333"/><stop offset="1" stop-color="#e3b569"/></linearGradient>
+    <linearGradient id="silk" x2="1" y2="1"><stop stop-color="#e7f3e9"/><stop offset=".45" stop-color="#93c7c5"/><stop offset=".7" stop-color="#44797e"/><stop offset="1" stop-color="#b9e0d8"/></linearGradient>
+    <linearGradient id="wood" x2="1" y2="0"><stop stop-color="#2d3438"/><stop offset=".5" stop-color="#735a43"/><stop offset="1" stop-color="#363338"/></linearGradient>
+  </defs>
+  <ellipse cx="60" cy="112" rx="34" ry="6" fill="#081219" opacity=".4"/>
+  <path d="M38 29 82 29 85 96 35 96Z" fill="url(#wood)" stroke="#22333c" stroke-width="3"/>
+  <path d="M42 33Q61 40 79 33L80 92Q60 101 40 92Z" fill="url(#silk)" stroke="#355f67" stroke-width="2"/>
+  <g stroke="#d3ece1" fill="none" stroke-width="1.5" opacity=".62"><path d="M42 40Q60 46 79 39M42 46Q60 52 79 45M42 52Q60 58 79 51M42 58Q60 64 79 57M42 64Q60 70 79 63M42 70Q60 76 79 69M42 76Q60 82 79 75M41 82Q60 88 79 81M41 88Q60 94 79 87"/></g>
+  <ellipse cx="60" cy="29" rx="30" ry="10" fill="url(#gold)" stroke="#594130" stroke-width="2.5"/>
+  <ellipse cx="60" cy="25" rx="23" ry="7" fill="#71513a" stroke="#e1b96d" stroke-width="1.8"/>
+  <ellipse cx="60" cy="23" rx="13" ry="4" fill="#ad895a"/><ellipse cx="60" cy="22" rx="5" ry="2.5" fill="#263c42"/>
+  <path d="M30 94Q60 106 90 94L90 104Q60 117 30 104Z" fill="url(#gold)" stroke="#594130" stroke-width="2.5"/>
+  <path d="M38 101Q60 109 82 101" fill="none" stroke="#ffe3a5" stroke-width="1.7"/>
+  <path d="M76 56Q107 46 104 66Q102 81 117 78Q112 100 96 85Q85 75 93 67Q100 58 77 64Z" fill="url(#silk)" stroke="#355f67" stroke-width="1.8"/>
+  <path d="M28 53Q9 47 14 33Q17 22 32 24M26 63Q4 62 8 45" fill="none" stroke="#b6ded4" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <path d="M39 96 43 102M51 99 54 105M65 100 68 106M78 97 81 103" stroke="#7e5834" stroke-width="2"/>
+</svg>

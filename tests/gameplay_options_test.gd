@@ -113,10 +113,10 @@ func _check_mastery_and_recruit(game: Control, hero_id: String) -> void:
 		return
 	await process_frame
 	var masteries := run.mastery_offers()
-	if not _check(run.data.phase == "relic" and run.data.hero == hero_id and masteries.size() == 2
+	if not _check(run.data.phase == "relic" and run.data.hero == hero_id and masteries.size() == (4 if hero_id == "duelist" else 2)
 		and masteries[0].id != masteries[1].id and run.selected_mastery().is_empty()
 		and game.frontier_screen.find_child("MasteryOption_" + str(masteries[0].id), true, false) != null,
-		"The mastered hero card selects the class and opens its two optional mastery choices."):
+		"The mastered hero card selects the class and opens its optional mastery choices."):
 		return
 	if not await _press(game.frontier_screen, "ContinueMasteryDraft"):
 		return
@@ -156,7 +156,7 @@ func _check_mastery_and_recruit(game: Control, hero_id: String) -> void:
 		return
 	await process_frame
 	var recruit_masteries := run.mastery_offers()
-	if not _check(run.data.phase == "recruit_starter" and recruit_masteries.size() == 2,
+	if not _check(run.data.phase == "recruit_starter" and recruit_masteries.size() == (4 if recruit == "duelist" else 2),
 		"The mastered recruit card opens mastery selection before loadouts."):
 		return
 	var recruit_mastery: String = recruit_masteries[0].id

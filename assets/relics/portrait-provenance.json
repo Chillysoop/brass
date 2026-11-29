@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-28",
+  "generator": "Built-in image_gen tool",
+  "mode": "Generate original relic illustrations from a style reference",
+  "style_reference": "res://assets/relic-portraits-first.png",
+  "transparent_background": true,
+  "postprocessing": "Copied original generated PNGs without repainting or alpha modification",
+  "shared_prompt": "Create one original high-quality inventory relic illustration for the brass-and-aether fantasy autobattler. Match the reference image's hand-painted high fantasy item art: warm worn golden brass, copper shadows, polished steel highlights, restrained teal magic, rich sculpted materials, playful lighter adventurous tone, crisp readable silhouette and meticulous painted detail. Single isolated item centered, fully visible, fills 78 percent of square canvas, three-quarter view with soft upper-left studio light. Actual transparent background, no background scene, no rectangle, no frame, no label, no lettering, no watermark, no floor or cast shadow. The supplied image is only a STYLE REFERENCE showing many existing relics; output ONLY the one new relic described here. Do not copy the grid or other items.",
+  "portraits": [
+    {
+      "path": "res://assets/relics/flurry-spindle.png",
+      "subject_prompt": "Flurry Spindle: a compact antique brass mechanical spindle with three offset curved silver-steel fins spiraling around its red silk-wrapped core, small turquoise central gem, energetic layered silhouette suggesting repeated sword contacts. A tangible magical clockwork relic, no motion blur."
+    },
+    {
+      "path": "res://assets/relics/broad-edge.png",
+      "subject_prompt": "Broad Edge: a single magnificent broad curved silver sword-blade fragment mounted in a small ornate antique brass tsuba collar, wide crescent-shaped polished steel cutting edge, crimson binding and small turquoise rivet. A compact tangible trophy relic, strong broad-blade silhouette."
+    },
+    {
+      "path": "res://assets/relics/windthread-spool.png",
+      "subject_prompt": "Windthread Spool: an ornate antique brass sewing bobbin wound with ivory and crimson silk, a single ribbon of silk curling upward around it like a small gust, tiny turquoise glass gem inset in its axle, graceful airy asymmetrical silhouette. A tangible clockwork fantasy relic."
+    },
+    {
+      "path": "res://assets/relics/riposte-charm.png",
+      "subject_prompt": "Riposte Charm: an ornate antique brass sword-guard talisman, round tsuba with a silver crossed blade insignia at center and turquoise inset jewel, hanging from a crimson braided cord with a short red tassel, compact protective silhouette. A tangible elegant fantasy relic."
+    }
+  ]
+}

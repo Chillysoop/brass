@@ -6,7 +6,8 @@ const FrontierRun = preload("res://scripts/frontier_run.gd")
 const ClassDecks = preload("res://scripts/class_decks.gd")
 const ClassRelics = preload("res://scripts/class_relics.gd")
 const GameIcons = preload("res://scripts/game_icons.gd")
-const SOLO_RELIC_IDS := ["afterimage", "barrage_rack", "siege_fuse", "switchback_lens", "longshot_prism"]
+const SOLO_RELIC_IDS := ["afterimage", "barrage_rack", "siege_fuse", "switchback_lens", "longshot_prism",
+	"flurry_spindle", "broad_edge", "windthread_spool", "riposte_charm"]
 const ROLES := ["Fits your build", "Pivot", "Wildcard"]
 
 var failures: Array[String] = []
@@ -40,7 +41,8 @@ func _check_seeded_draft() -> void:
 	var observed := {}
 	var same_seed: Array = []
 	# This route starts the post-elite battle with both enemies in the arena, so Siege Fuse can pull on beat four.
-	var comparison_seed := 32
+	# The expanded neutral pool keeps this matched draft on seed 174.
+	var comparison_seed := 174
 	for seed_value in range(1, comparison_seed + 1):
 		if not _start(run, seed_value):
 			return
@@ -58,7 +60,7 @@ func _check_seeded_draft() -> void:
 		for offer: Dictionary in draft:
 			_check(offer.id in SOLO_RELIC_IDS and not ids.has(offer.id),
 				"A solo draft must contain distinct solo-compatible relics.")
-			if offer.id in ["switchback_lens", "longshot_prism"]:
+			if offer.id in ["switchback_lens", "longshot_prism", "flurry_spindle", "broad_edge", "windthread_spool", "riposte_charm"]:
 				_check(offer.companion.is_empty(), "The new relics let the player choose their own tile pairings.")
 			ids[offer.id] = true
 			observed[offer.id] = true

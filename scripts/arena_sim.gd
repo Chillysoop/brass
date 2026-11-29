@@ -19,6 +19,7 @@ const ArtificeSpecialties = preload("res://scripts/artifice_specialties.gd")
 const BrassRepairmaster = preload("res://scripts/brass_repairmaster.gd")
 const BrassVanguardCannon = preload("res://scripts/brass_vanguard_cannon.gd")
 const ClassRelicEffects = preload("res://scripts/class_relic_effects.gd")
+const RoninDepthEffects = preload("res://scripts/ronin_depth_effects.gd")
 const PILOT_ENEMY_SCRIPTS := {
 	"brass": BrassVarietyEnemies, "glass": GlassPilotEnemies,
 	"crown": CrownVarietyEnemies, "moonwreck": MoonPilotEnemies,
@@ -1548,6 +1549,8 @@ func _mastery_hit(actor: Dictionary, target: Dictionary, tile_id: String) -> int
 	if actor.get("mastery_loop", -1) == _loop_index():
 		return 0
 	var mastery: Dictionary = actor.mastery
+	if mastery.trigger in ["same_target_third", "prepared_windup"]:
+		return RoninDepthEffects.mastery_bonus(self, actor, target, tile_id, mastery)
 	if not _matches_mastery_hit(mastery.trigger, actor, target, TILES[tile_id].width):
 		return 0
 	if mastery.effect == "damage":
@@ -3669,6 +3672,8 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 				if primary_tile and amount > 0 and (actor.has("class_relic") or actor.has("class_tonic")):
 					amount += ClassRelicEffects.primary_bonus(self, actor, target, tile_id)
 					trail_bonus = ClassRelicEffects.trail_bonus(self, actor)
+				if primary_tile and amount > 0:
+					amount += RoninDepthEffects.primary_bonus(self, actor, target, tile_id)
 				_apply_barrage_rack(actor, target, tile_id)
 			critical = amount > 0 and _roll_critical(actor, target, tile_id)
 			if critical:
@@ -3726,6 +3731,7 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 	target.guard -= blocked
 	if blocked > 0 and actor.side == "enemy" and target.side == "hero":
 		target["last_guard_block_tick"] = tick
+		RoninDepthEffects.on_guard_block(self, target, blocked)
 		if _has_relic(target, "bridgeplate") and int(target.get("bridgeplate_used_loop", -1)) != _loop_index():
 			target["bridgeplate_ready_loop"] = _loop_index()
 	var regular_damage := mini(amount - blocked, target.hp)
@@ -3842,6 +3848,10 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 		ClassRelicEffects.trail_wave(self, actor, target, tile_id)
 	if ember_bonus > 0:
 		ClassRelicEffects.burn_spark(self, actor, target, burn_tile)
+	if amount > 0:
+		RoninDepthEffects.on_contact(self, actor, target, tile_id, primary_tile, source_details)
+	if primary_tile:
+		RoninDepthEffects.finish_primary(self, actor, target, tile_id)
 
 
 func _prime_bastion_ward(actor: Dictionary, tile_id: String, tile: Dictionary) -> void:

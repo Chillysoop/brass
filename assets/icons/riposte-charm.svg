@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffe4a6"/><stop offset=".4" stop-color="#c89a54"/><stop offset=".7" stop-color="#745233"/><stop offset="1" stop-color="#e9ba6d"/></linearGradient>
+    <linearGradient id="steel" x2="1" y2="1"><stop stop-color="#ecf1e8"/><stop offset=".4" stop-color="#8aa9bb"/><stop offset=".7" stop-color="#3d5e72"/><stop offset="1" stop-color="#d4e2e4"/></linearGradient>
+    <radialGradient id="red"><stop stop-color="#ab576a"/><stop offset="1" stop-color="#512d40"/></radialGradient>
+  </defs>
+  <ellipse cx="64" cy="115" rx="34" ry="6" fill="#081219" opacity=".4"/>
+  <path d="M46 23Q45 7 64 7Q83 7 82 23" fill="none" stroke="#372e2d" stroke-width="9"/>
+  <path d="M46 23Q45 7 64 7Q83 7 82 23" fill="none" stroke="url(#gold)" stroke-width="5"/>
+  <path d="M57 22 71 22 72 35 56 35Z" fill="url(#gold)" stroke="#49392d" stroke-width="2"/>
+  <path d="M26 43 38 30 90 30 102 43 94 82Q85 104 64 116Q43 104 34 82Z" fill="url(#gold)" stroke="#263a43" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M35 45 43 39 85 39 93 45 85 79Q78 95 64 105Q50 95 43 79Z" fill="url(#red)" stroke="#f0cd86" stroke-width="2"/>
+  <path d="M42 55Q64 42 86 55L81 77Q76 88 64 96Q52 88 47 77Z" fill="url(#steel)" stroke="#273f4e" stroke-width="2.5"/>
+  <path d="M64 49 64 91Q54 82 50 72L47 58Z" fill="#b4cbd2" opacity=".6"/>
+  <path d="M38 91 81 44 88 38 86 50 45 98Z" fill="url(#steel)" stroke="#213845" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M43 86 49 92 42 100 36 94Z" fill="#9d5263" stroke="#402c39" stroke-width="1.8"/>
+  <path d="M33 88 45 100 49 95 37 83Z" fill="url(#gold)" stroke="#63472d" stroke-width="1.4"/>
+  <path d="M48 83 78 51" stroke="#fff9ea" stroke-width="1.4"/>
+  <path d="M72 64Q87 66 85 80Q84 87 76 88" fill="none" stroke="#f1cd84" stroke-width="4" stroke-linecap="round"/>
+  <path d="M76 82 72 90 83 90" fill="none" stroke="#f1cd84" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#ffe3a3" stroke="#7d5b36" stroke-width="1"><circle cx="37" cy="43" r="2.4"/><circle cx="91" cy="43" r="2.4"/><circle cx="43" cy="82" r="2.4"/><circle cx="85" cy="82" r="2.4"/><circle cx="64" cy="108" r="2.4"/></g>
+</svg>

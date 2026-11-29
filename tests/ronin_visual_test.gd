@@ -89,7 +89,9 @@ func _run() -> void:
 	_check_actual_cuts(view)
 	view.queue_free()
 	_check(forms.size() == 72 and emissions.size() == 72, "Eight Ronin roots and all64upgrades have distinct releases.")
-	_check(actions.has("attack") and actions.has("attack_heavy") and actions.has("attack_guard"), "Quick, sweeping and parry cuts use three native body actions.")
+	_check(["ronin_quick", "ronin_flurry", "ronin_heavy", "ronin_counter", "ronin_draw"].all(
+		func(action: String) -> bool: return actions.has(action)),
+		"Quick cuts, flurries, cleaves, counters and draw cuts use five dedicated native katana actions.")
 	_check(not Effects.handles(Choreography.profile("sweep", Sim.TILES.sweep).tile_animation), "Existing slashes keep their established rendering path.")
 	if DisplayServer.get_name() != "headless":
 		await _render_checks()

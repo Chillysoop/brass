@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-28",
+  "baseline_build": "8fd6021b2dca5fd29c3e9b4d8c24795d00fbbc25",
+  "status": "complete",
+  "scope": "Native Ronin katana poses, four shared relics, two additional Duelist masteries, and Medium/Hard party playtesting.",
+  "constraints": ["12-class roster retained", "Map environmental work paused", "Existing targeting retained without expansion", "No enemy tips or forced combo coaching", "Positive bonuses only", "Exact tile-end damage and movement retained"],
+  "implementation": {
+    "relics": {
+      "flurry_spindle": "Three actual direct contacts on one enemy in a loop grant 5 Guard; individual flurry cuts count, secondary effects do not. Once per hero per loop.",
+      "broad_edge": "The first primary hit from a tile at least 3 beats wide gains 4 damage and strikes one nearby enemy within 110 units for fixed 6 damage. Once per hero per loop.",
+      "windthread_spool": "A primary hit within 3 beats of an actual dash or teleport grants 6 Guard. Current-tile prehit movement can qualify. Once per hero per loop.",
+      "riposte_charm": "Actual enemy damage absorbed by Guard primes 6 extra primary-hit damage for 3 beats. Once per hero per loop."
+    },
+    "masteries": {
+      "flowing_steel": "The third primary tile hit on one enemy in a loop gains 8 damage, once per loop. Targets keep separate counts; a flurry counts as one attack.",
+      "measured_draw": "The first primary hit from a tile at least 4 beats wide against an enemy winding up gains 10 damage each loop.",
+      "legacy": "Opening Feint and Final Flourish remain available. One active mastery, same earned unlock, no new purchase."
+    },
+    "relic_art": "Four original painted transparent PNG portraits generated with built-in image_gen, plus four separate original SVG HUD icons. Native 1254x1254 RGBA portraits retain their generated alpha and use no Atlas brightness shader.",
+    "portrait_prompt_set": "assets/relics/portrait-provenance.json",
+    "native_art": {"provider": "Sprite Fusion", "credits_used": 180, "state": "imported and visually inspected", "new_motion_textures": 5, "frames_per_motion": 12, "additional_variants": ["7-frame shortened flurry", "1-frame katana-ready pose"], "reviewed_hand_and_blade_anchor_frames": 60, "root_visual_inspection": ["Five complete source-frame galleries", "Katana-ready pose", "Final in-game native action gallery"]}
+  },
+  "ui_method": {
+    "interface": "All live choices, timeline edits, rewards and battles are operated through visible Windows UI using the computer-use skill.",
+    "knowledge": "Informed implementation playtest, not a blind first-time-player test.",
+    "profile": "Medium uses a new isolated copy of the UI-earned Ronin Easy victory profile: 22 Marks, Medium unlocked, Duelist mastery earned, no stat meta upgrades. After the Medium defeat, Hard uses a separate isolated copy of the previously UI-earned 28 November Hard-clear profile (108 Marks, only three class unlocks, no stat meta). No unlocks were fabricated; Medium did not unlock Hard in this pass.",
+    "randomness": "No forced seeds, offers, stats, wins or advancement.",
+    "user_saves": "Untouched.",
+    "appdata": "C:/Users/conne/AppData/Local/Temp/brass-ronin-depth-ui-9b8cee659212436f84db1dbfed41fb82",
+    "hard_appdata": "C:/Users/conne/AppData/Local/Temp/brass-ronin-depth-hard-ui-c1fcc66c585043fb8b86598858355a38",
+    "separation": "Live attempts are separate from code-driven combat, seeded acquisition, layout, rendering and model audit fixtures."
+  },
+  "ui_attempts": [
+    {
+      "difficulty": "Medium", "region": "Brass Frontier", "seed": 3447383899,
+      "party": ["Duelist", "Warden"], "mastery": "Flowing Steel", "starter": "Reed Cut",
+      "result": "Defeat at final boss, Repairmaster", "marks_earned": 7, "marks_banked_after": 29,
+      "act1": {"route": ["Gate Trial", "Dust Patrol", "Roadside Shop", "Brass Vanguard", "Roadside Shop", "Ember Post", "Tollkeeper"], "result": "Victory", "hp": 3, "relics": ["Mercy Seal", "Siege Fuse", "Bastion Medal"], "sword_rewards": ["Crossed Steel", "Moonfall", "Crossed at Dusk", "Moonfall's Crossing"], "recruit": "Warden", "recruit_kit": "Shield Escort"},
+      "act2": {"route": ["Upper Gate Patrol", "Relay Auction", "Relay Market", "Wall Patrol", "Roadside Shop", "Lantern Camp", "Repairmaster"], "checkpoints": ["Duelist fell in Upper Gate Patrol; Warden won at 6 HP", "Shop recovery revived Duelist at 15 HP and healed Warden to 21", "Leading with legendary Moonfall stabilized Wall Patrol: 13/21 HP remaining", "Final boss entered at 58/66 HP after merchant and camp recovery", "Party defeated with both repair drones still alive"]},
+      "interactions_verified": ["Both old and both new Duelist mastery cards display full text", "Single-click Ronin reward equips and advances", "Native quick/heavy katana body poses and ready stance visible", "Same-width five-cell storage swap preserves both Moonfall forms", "Dragging heavy tile to the opening slides other tiles without loss", "Third Snap Shot reward opens combine path and leaves one upgraded timeline tile", "Both heroes receive reward choices including the fallen hero", "Purchased shop tiles stay dimmed and labeled", "Riposte Charm appears naturally in post-elite shop, but was not affordable", "No new enemy tips or targeting controls"],
+      "notes": ["This was a loss, not a release-blocking software failure", "Low early damage and little defense caused substantial Act I attrition", "Focused the boss while repair drones survived; existing targeting choices were left at nearest", "Only quick and heavy native sword families were equipped in this attempt; other clips have separate GPU fixture coverage"],
+      "runtime_log_errors": 0, "blocking_bugs_found": []
+    },
+    {
+      "difficulty": "Hard", "region": "Brass Frontier", "seed": 2696608049,
+      "party": ["Duelist", "Bulwark"], "mastery": "Measured Draw", "starter": "Shot",
+      "result": "Defeat at Act II boss, Repairmaster", "marks_earned": 9, "marks_banked_after": 117,
+      "act1": {"route": ["Gate Trial", "Class Cache", "Roadside Shop", "Tempered Guard", "Gate Watch", "Ember Post", "Tollkeeper"], "result": "Victory", "hp": 53, "relics": ["Mercy Seal", "Flurry Spindle", "Bastion Medal"], "sword_rewards": ["Still Moon", "Needle Point", "Passing Cut", "Still Moon Returning"], "forge": "Still Moon upgraded directly to Still Moon's Shelter", "recruit": "Bulwark", "recruit_kit": "Interceptor"},
+      "act2": {"route": ["Upper Gate Patrol", "Loaded Beacon", "Relay Market", "Brass Vanguard", "Relay Market", "Lantern Camp", "Repairmaster"], "checkpoints": ["Upper Gate Patrol won at 61/93 HP", "Disarmed Loaded Beacon for 6 gold", "Bought Windthread Spool naturally for 30 gold and recovered to 76/100 HP", "Brass Vanguard won at 84/56 HP; claimed Flanking Standard", "Added Piercing Rhythm and Escort Signal", "Shop and camp recovery reached 100/100 HP before boss", "Existing Lowest HP targeting selected for both heroes", "Both repair drones defeated; party fell with Repairmaster still alive"]},
+      "interactions_verified": ["Measured Draw selected through the real mastery menu", "Flurry Spindle naturally offered and claimed from an elite", "Windthread Spool naturally stocked and purchased after first elite", "New painted portraits and HUD icons visible in their actual acquisition contexts", "Native draw preparation and katana-ready stance visible", "Rest-site forge opens an empty arena and upgrades one owned tile without three copies", "Forge retains 1-2-2-2-2 choices", "Reward drag replaces a matching-width tile and preserves displaced tile in storage", "Two-hero rewards resolve separately", "Full legendary text visible in reward and timeline hover"],
+      "notes": ["No stat meta upgrades or fabricated unlocks; separate copied progression earned in an earlier UI test", "Flurry Spindle counted ordinary direct attacks; a dedicated multi-cut tile was not acquired", "Petal Storm appeared naturally in the second shop but was unaffordable", "Three-hero live play was not reached in this attempt; separate three-hero GPU layout and party mechanics fixtures passed", "This defensive build survived Act I better than the Medium attempt but still lacked enough damage against Repairmaster; no balance rules were altered to turn the loss into a win"],
+      "runtime_log_errors": 0, "blocking_bugs_found": []
+    }
+  ],
+  "release_validation": {
+    "regression_suites": {"total": 76, "passed": 76, "timeouts": 0, "method": "Initial broad run passed 75 suites. The real compact shop service counter overflow was fixed in product layout, then the complete affected shop-layout suite and depth-integration suite passed again with original assertions retained.", "engine_errors": 0, "note": "Five existing headless rendering paths explicitly require GPU evidence; GPU checks are recorded separately."},
+    "gpu": {"native_frames": 60, "ronin_forms": 72, "endpoint_speeds": [1, 3], "all_tile_contact_and_miss_cases": 961, "actor_sizes": [26, 55], "checks": ["No contact during preparation", "Exact right-edge release including beat 12", "Five physical katana actions and hand/blade anchors", "Early-kill body variants", "Ready stance retains movement and reaction priority", "Full text at compact mastery and relic layouts", "Normal and wrapped save-failure shop counters fit 856x535"], "stderr": "empty"},
+    "packed_runtime": {"pack_bytes": 55521648, "isolated_working_directory": true, "source_fallback": false, "tiles": 961, "authored_visual_roots": 153, "ronin_forms": 72, "ronin_endpoint_cases": 144, "actors": 104, "animated_manifest_states": 99, "distinct_native_motion_textures": 98, "legacy_extra_hero_actions": 18, "hero_reactions": 24, "particle_frames": 144, "new_relic_portraits": 4, "new_relic_svg_icons": 4, "duelist_masteries": 4, "new_relic_endpoint_checks": 4, "title_startup": "passed", "stderr": "empty", "warnings": 0}
+  },
+  "targeted_validation": {
+    "mechanics": {"suites_passed": 6, "stderr": "empty", "checks": ["No early effects and beat-12 endpoint", "Real contacts, Guard absorption, misses and early kills", "Fixed noncritical secondary cuts and nonrecursive relic splash", "Actual movement and inclusive three-beat block windows", "Primary-only mastery counts including interleaved targets and loop reset", "Independent party caps", "In-loop deep-copied state continuation, distinct from game save/reload"]},
+    "integration": {"suites_passed": 6, "method": "Five initial suites plus the full shop-layout suite after its real overflow fix; depth integration was also rerun.", "stderr": "empty", "checks": ["Natural seeded elite acquisition and first-elite shop gate", "Owned relic exclusions and save/reload", "Old and new mastery IDs, earned gating and recruit kit persistence", "Real fourth-mastery UI button", "Complete descriptions within two-column compact layout", "All four native PNG portraits and SVG icons imported", "Compact merchant service counter including wrapped save failure"]},
+    "ui_gpu_fixtures": {"viewports": ["1280x800", "856x565", "856x535"], "root_visual_inspection": ["856x535 four-mastery page", "856x535 painted relic portrait page", "856x535 actual three-hero elite relic overlay"], "note": "Portrait-only fixture uses a starter caption for visual review; actual elite acquisition is verified separately. Actual battle overlay fixtures cover one and three heroes."}
+  },
+  "model_audits": {
+    "attempts": 64,
+    "classes": ["duelist", "warden", "starshot", "apothecary"],
+    "seeds": [1, 2, 3, 4],
+    "policies_per_class": 2,
+    "upgrades": true,
+    "meta_stats": false,
+    "masteries_selected": false,
+    "medium_through_final_boss": {"wins": 26, "total": 32, "by_class": {"duelist": [5, 8], "warden": [7, 8], "starshot": [7, 8], "apothecary": [7, 8]}, "paired_policy_comparisons": 16, "different_final_families": 16},
+    "hard_through_final_boss": {"wins": 11, "total": 32, "by_class": {"duelist": [1, 8], "warden": [4, 8], "starshot": [3, 8], "apothecary": [3, 8]}, "paired_policy_comparisons": 16, "different_final_families": 16},
+    "incomplete": 0,
+    "errors": 0,
+    "stderr": "empty",
+    "natural_new_relic_acquisitions": {"hard_runs_with_broad_edge": 3, "hard_runs_with_windthread_spool": 5},
+    "ronin_tile_picks": {"medium": 15, "medium_runs": 3, "hard": 19, "hard_runs": 6},
+    "limitations": "Existing heuristic bot prioritizes old relics and scores primary damage. It selects no masteries. These are stability and natural-acquisition audits, not human playtests or isolated balance evidence for the new masteries. No game rules or draft weights were changed to improve bot wins."
+  },
+  "observations": {
+    "fixed": "The broad suite exposed a real compact shop counter overflow with Broad Edge. A horizontal relic heading and tighter spacing at short heights fixed it while preserving full text and the original assertions.",
+    "live_bugs": "No blocking bugs or runtime errors observed in either attempt.",
+    "next_balance_question": "Compare damage and survivability across more human runs against Repairmaster. Both observed builds lost there; two attempts cannot distinguish weak drafting from a broader difficulty problem.",
+    "limits": "Not a blind onboarding evaluation or a three-hero live victory. Native flurry/counter families and independent three-hero relic caps have separate targeted/GPU coverage. No balance adjustments were made solely to produce a win."
+  },
+  "evidence": {
+    "mechanics": "C:/Users/conne/AppData/Local/Temp/brass-ronin-depth-targeted-68a20ebd7e5f4727a734066aeb8889a0",
+    "ui_gpu": "C:/Users/conne/AppData/Local/Temp/brass-ronin-depth-ui-8c6d15e5bd8c450e90ef77097aa69b46",
+    "models": "C:/Users/conne/AppData/Local/Temp/brass-ronin-depth-models-0fdeca50215147e09e62287b94e13eaa",
+    "native_source": "C:/Users/conne/AppData/Local/Temp/brass-ronin-native-20261128",
+    "broad_results": "C:/Users/conne/AppData/Local/Temp/brass-ui-integration-a7fda74d85864dc09bf70e0bfa943275/results.json",
+    "shop_fix": "C:/Users/conne/AppData/Local/Temp/brass-ronin-depth-shop-12638eda5dd044ea9c5f416b8886e903",
+    "packed_final": "C:/Users/conne/AppData/Local/Temp/brass-ronin-depth-candidate-8334e8ee53b44e1baf5d23581a98207a"
+  }
+}

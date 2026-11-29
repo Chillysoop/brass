@@ -17,7 +17,8 @@ const CLASS_UNLOCKS := {"bulwark": 6, "breaker": 6, "lancer": 8, "cantor": 8,
 const BASE_TILES := ["bash", "shot", "slam", "pull", "guard", "blink"]
 const STARTER_RELICS := ["pocket_bell", "copper_compass", "quartermasters_coin"]
 const BUILD_RELICS := ["towline_knot", "bridgeplate", "brass_metronome", "overflow_chalice", "stepped_gear", "mercy_seal"]
-const ELITE_RELICS := ["afterimage", "barrage_rack", "siege_fuse", "switchback_lens", "longshot_prism", "twin_bell"]
+const ELITE_RELICS := ["afterimage", "barrage_rack", "siege_fuse", "switchback_lens", "longshot_prism", "twin_bell",
+	"flurry_spindle", "broad_edge", "windthread_spool", "riposte_charm"]
 const PARTY_ELITE_RELICS := ["twin_bell", "guard_relay", "flanking_standard"]
 const BOSS_RELICS := {
 	"tollkeeper": ["tollkeeper_signet", "bastion_medal", "guild_ledger", "tollkeeper_repair_kit"],
@@ -57,6 +58,10 @@ const SHARED_RELICS := {
 	"switchback_lens": {"label": "Switchback Lens", "description": "Hit a different main target with your next landed attack tile for +10 damage. Once per hero per loop."},
 	"longshot_prism": {"label": "Longshot Prism", "description": "The first direct tile hit from 180 units away or farther deals +11 damage each loop."},
 	"twin_bell": {"label": "Twin Bell", "description": "Two heroes hit the same foe on the same beat. The second hit deals +12 damage once per loop."},
+	"flurry_spindle": {"label": "Flurry Spindle", "description": "Land three direct tile contacts on the same enemy in one loop to gain 5 Guard. Separate cuts from a flurry count; splash and bonus effects do not. Once per hero per loop."},
+	"broad_edge": {"label": "Broad Edge", "description": "Each hero's first landed attack from a tile at least 3 beats wide each loop deals 4 extra damage on its first hit and hits the nearest other enemy within 110 units for 6 damage, if one is there."},
+	"windthread_spool": {"label": "Windthread Spool", "description": "Each hero gains 6 Guard on their first direct tile hit within 3 beats of an actual dash or teleport each loop. The current tile's dash can qualify."},
+	"riposte_charm": {"label": "Riposte Charm", "description": "After Guard absorbs an enemy hit, your next direct tile hit within 3 beats deals 6 extra damage on its first hit. Once per hero per loop."},
 	"guard_relay": {"label": "Guard Relay", "description": "Once per loop, when a hero's tile gives an ally Guard, both gain 4 more."},
 	"flanking_standard": {"label": "Flanking Standard", "description": "Two heroes hit the same foe from opposite sides within 2 beats. The second hit deals +10 damage once per loop."},
 	"tollkeeper_signet": {"label": "Tollkeeper's Signet", "description": "Damage tiles that finish on beats 1–4 deal +3 damage."},
@@ -1191,6 +1196,23 @@ func _elite_relic_offer(id: String, equipped := []) -> Dictionary:
 					break
 				for beat: int in attack_beats:
 					finishing_beats[beat] = true
+		"flurry_spindle":
+			# Repeated single hits can activate this too; flurries are one possible route.
+			var flurry := func(tile: String): return int(ArenaSim.TILES[tile].get("slash_hits", 1)) >= 3
+			fit = 2 if _count_matching_tiles(equipped, flurry) > 0 else int(_count_matching_tiles(owned, flurry) > 0)
+		"broad_edge":
+			var wide := func(tile: String): return ArenaSim.TILES[tile].damage > 0 and ArenaSim.TILES[tile].width >= 3
+			fit = 2 if _count_matching_tiles(equipped, wide) > 0 else int(_count_matching_tiles(owned, wide) > 0)
+		"windthread_spool":
+			var mobile := func(tile: String):
+				var spec: Dictionary = ArenaSim.TILES[tile]
+				return ArenaSim.is_blink_tile(tile) or bool(spec.get("charge", false)) or float(spec.get("retreat", 0.0)) > 0.0
+			fit = 2 if _count_matching_tiles(equipped, mobile) > 0 else int(_count_matching_tiles(owned, mobile) > 0)
+		"riposte_charm":
+			var guarded := func(tile: String):
+				var spec: Dictionary = ArenaSim.TILES[tile]
+				return int(spec.get("guard", 0)) > 0 or int(spec.get("ally_guard", 0)) > 0
+			fit = 2 if _count_matching_tiles(equipped, guarded) > 0 else int(_count_matching_tiles(owned, guarded) > 0)
 	var tile: String = "" if candidates.is_empty() else _sample(candidates, 1, int(data.seed), _node_salt(182 + ELITE_RELICS.find(id)))[0]
 	return {"id": id, "fit": fit, "companion": tile}
 

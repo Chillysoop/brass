@@ -2,7 +2,10 @@ extends RefCounted
 
 const MANIFEST := "res://assets/sprite_fusion/manifest.json"
 const STATES := ["idle", "run", "backpedal", "strafe", "sprint", "dash", "recover", "attack", "attack_quick",
-	"attack_heavy", "attack_ranged", "attack_cast", "attack_guard", "attack_mobility", "block", "hit", "death"]
+	"attack_heavy", "attack_ranged", "attack_cast", "attack_guard", "attack_mobility", "block", "hit", "death",
+	"ronin_quick", "ronin_flurry", "ronin_flurry_short", "ronin_heavy", "ronin_counter", "ronin_draw", "ronin_ready"]
+const RONIN_ACTION_CLIPS := ["ronin_quick", "ronin_flurry", "ronin_flurry_short", "ronin_heavy", "ronin_counter", "ronin_draw"]
+const RONIN_ROOTS := ["reed_cut", "crossed_steel", "crescent_cut", "windstep_cut", "counterdraw", "still_moon", "petal_storm", "moonfall"]
 const SOCKETS := ["hand", "blade", "muzzle", "cast", "feet"]
 const CLASS_ACTION_DEFAULTS := {
 	"warden": "attack_guard", "bulwark": "attack_guard", "breaker": "attack_heavy",
@@ -143,6 +146,18 @@ static func action_family(profile: Dictionary, identity := "") -> String:
 
 
 func action_for(profile: Dictionary, identity := "") -> String:
+	# A sword-school tile may select a reviewed native katana clip without
+	# replacing the Duelist's ordinary rapier actions or another hero's body art.
+	var specific: String = profile.get("action_clip", "")
+	if identity == "duelist" and profile.get("ronin_root", "") in RONIN_ROOTS \
+			and specific in RONIN_ACTION_CLIPS and is_animated(specific):
+		if specific == "ronin_flurry":
+			var cuts := int(profile.get("tile_animation", {}).get("ronin_hits", 4))
+			if cuts <= 1 and is_animated("ronin_quick"):
+				return "ronin_quick"
+			if cuts <= 3 and is_animated("ronin_flurry_short"):
+				return "ronin_flurry_short"
+		return specific
 	var family := action_family(profile, identity)
 	if is_animated(family):
 		return family

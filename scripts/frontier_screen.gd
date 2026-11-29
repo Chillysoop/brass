@@ -75,6 +75,8 @@ const MAP_ART := {
 const RELIC_DRAFT_TONES := {
 	"afterimage": Color("#c8b7ec"), "barrage_rack": Color("#efbe8a"), "siege_fuse": Color("#9ddbd1"),
 	"twin_bell": Color("#f1cc79"), "switchback_lens": Color("#9dcce7"), "longshot_prism": Color("#d7bcee"),
+	"flurry_spindle": Color("#e3a7b5"), "broad_edge": Color("#dce1e9"),
+	"windthread_spool": Color("#b0d8d4"), "riposte_charm": Color("#e6c287"),
 	"guard_relay": Color("#9ddbd1"), "flanking_standard": Color("#efae81"),
 	"tollkeeper_signet": Color("#f2c185"), "bastion_medal": Color("#9ddbd1"), "guild_ledger": Color("#d3bded"),
 	"tollkeeper_repair_kit": Color("#b5d5a0"), "bellmaker_clapper": Color("#f2b68b"),
@@ -438,15 +440,47 @@ func _add_recruit_loadouts(cards: HBoxContainer, offers: Array) -> void:
 func _masteries_page(compact: bool) -> void:
 	var class_id: String = _run.data.get("pending_recruit", _run.data.hero)
 	_page_title(_hero_name(class_id) + " mastery", "Choose an optional bonus to your class passive for this expedition.", compact)
-	var cards := _cards_row()
+	var cards := GridContainer.new()
+	cards.name = "MasteryGrid"
+	cards.columns = 2
+	cards.add_theme_constant_override("h_separation", 10 if compact else 15)
+	cards.add_theme_constant_override("v_separation", 10 if compact else 15)
+	cards.size_flags_horizontal = SIZE_EXPAND_FILL
+	cards.size_flags_vertical = SIZE_SHRINK_CENTER
+	_layout.add_child(cards)
 	var active: String = _run.selected_mastery()
 	for mastery: Dictionary in _run.mastery_offers():
-		var card := _choice(cards, mastery.label, mastery.description, "Equipped" if mastery.id == active else "Equip mastery",
-			func(): _pick_mastery(mastery.id))
-		var choice := card.get_child(card.get_child_count() - 1) as Button
+		var card := _panel_stack(cards, Vector2.ZERO, true)
+		var panel := card.get_parent() as PanelContainer
+		panel.name = "MasteryCard_" + mastery.id
+		panel.add_theme_stylebox_override("panel", _box(PANEL, GOLD if mastery.id == active else EDGE, 9, 10 if compact else 15))
+		card.add_theme_constant_override("separation", 5 if compact else 9)
+		var heading := HBoxContainer.new()
+		heading.add_theme_constant_override("separation", 8)
+		var art := GameIcons.icon(mastery.get("icon", "elite"))
+		if art != null:
+			heading.add_child(_icon_view(art, 32 if compact else 48))
+		var title := _label(mastery.label, 19 if compact else 24, CREAM, true)
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		title.size_flags_horizontal = SIZE_EXPAND_FILL
+		title.size_flags_vertical = SIZE_SHRINK_CENTER
+		heading.add_child(title)
+		card.add_child(heading)
+		var details := TileKeywords.description(mastery.description, 14 if compact else 16, MUTED, TILE_DESCRIPTION_EXCLUSIONS)
+		details.name = "MasteryDetails"
+		details.fit_content = true
+		details.scroll_active = false
+		card.add_child(details)
+		var choice := _button("Equipped" if mastery.id == active else "Equip mastery", func(): _pick_mastery(mastery.id), true, compact)
 		choice.name = "MasteryOption_" + mastery.id
-		card.get_parent().size_flags_vertical = SIZE_SHRINK_CENTER
-		_add_card_icon(card, mastery.get("icon", "elite"))
+		card.add_child(choice)
+	var fit_cards := func():
+		var margin := _layout.get_parent() as MarginContainer
+		var available := size.x - margin.get_theme_constant("margin_left") - margin.get_theme_constant("margin_right")
+		var share := maxf(0, floorf((available - cards.get_theme_constant("h_separation")) / 2.0))
+		for panel: Control in cards.get_children():
+			panel.custom_minimum_size.x = share
+	_responsive(fit_cards, cards)
 	var footer := _footer_actions()
 	if not active.is_empty():
 		var remove := _button("Remove mastery", func(): _pick_mastery(""))
@@ -1349,7 +1383,8 @@ func _shop() -> void:
 	services.get_parent().name = "ShopServices"
 	services.get_parent().size_flags_horizontal = SIZE_SHRINK_END
 	services.get_parent().add_theme_stylebox_override("panel", _box(Color("#352b25"), Color("#b39460"), 7, 10))
-	services.add_theme_constant_override("separation", 8)
+	var compact_services := size.y < 650
+	services.add_theme_constant_override("separation", 4 if compact_services else 8)
 	services.add_child(_label("SERVICES", 17, GOLD, true))
 	var recovery := HBoxContainer.new()
 	recovery.name = "ShopRecovery"
@@ -1373,10 +1408,16 @@ func _shop() -> void:
 	var relic_id: String = _run.data.get("shop_relic", "")
 	if FrontierRun.RELICS.has(relic_id):
 		var relic: Dictionary = FrontierRun.RELICS[relic_id]
-		services.add_child(_icon_view(GameIcons.relic_art(relic_id), 45))
+		var relic_identity: Container = HBoxContainer.new() if compact_services else VBoxContainer.new()
+		relic_identity.name = "ShopRelicIdentity"
+		relic_identity.add_theme_constant_override("separation", 7 if compact_services else 8)
+		relic_identity.add_child(_icon_view(GameIcons.relic_art(relic_id), 45))
 		var relic_name := _label(relic.label, 17, CREAM, true)
 		relic_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		services.add_child(relic_name)
+		relic_name.size_flags_horizontal = SIZE_EXPAND_FILL
+		relic_name.size_flags_vertical = SIZE_SHRINK_CENTER
+		relic_identity.add_child(relic_name)
+		services.add_child(relic_identity)
 		var relic_copy := TileKeywords.description(relic.description, 13 if size.y < 650 else 14, MUTED)
 		relic_copy.name = "ShopRelicDescription"
 		services.add_child(relic_copy)
