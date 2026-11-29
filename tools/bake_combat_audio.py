@@ -108,6 +108,62 @@ def synth(name: str, duration: float, recipe: str, seed: int) -> dict:
                 value += .06 * math.sin(TAU * 900 * t) * (1 - q) * envelope(t, duration, .001, 12)
         elif recipe == "burn":
             value = (.5 * low + .20 * mid) * envelope(t, duration, .007, 6)
+        elif recipe in ("seismic", "fracture"):
+            value = .32 * mid * envelope(t, duration, .002, 12)
+            value += .42 * math.sin(TAU * (54 * t + .9 * (1 - math.exp(-t * 32)))) * envelope(t, duration, .003, 5)
+            if recipe == "seismic":
+                value += .27 * low * math.sin(math.pi * q) ** .6 * end
+                value += .10 * math.sin(TAU * 143 * t) * envelope(t, duration, .008, 4)
+            else:
+                for frequency, scale in [(601, .13), (997, .09), (1733, .05)]:
+                    value += scale * math.sin(TAU * frequency * t) * envelope(t, duration, .001, 8)
+                value += .18 * air * envelope(t, duration, .001, 24)
+        elif recipe in ("gravity", "orbit"):
+            phase += TAU * (155 + 680 * (1 - q) ** 2) / RATE
+            value = .24 * math.sin(phase) * math.sin(math.pi * q) * end
+            value += .16 * mid * math.sin(math.pi * q) ** 1.3 * end
+            value += .14 * math.sin(TAU * 113 * t) * envelope(t, duration, .004, 4)
+            if recipe == "orbit":
+                value += .17 * math.sin(TAU * (965 * t + 2 * math.sin(TAU * 6 * t))) * envelope(t, duration, .002, 7)
+        elif recipe in ("veil_cut", "veil_wisp"):
+            phase += TAU * (420 + 1650 * q * (1 - q)) / RATE
+            value = (.32 * mid + .1 * air) * math.sin(math.pi * q) ** 1.8 * end
+            value += .10 * math.sin(phase) * math.sin(math.pi * q) * end
+            if recipe == "veil_cut":
+                value += .18 * math.sin(TAU * 1379 * t) * envelope(t, duration, .001, 11)
+                value += .11 * air * envelope(t, duration, .001, 18)
+            else:
+                value += .14 * math.sin(TAU * 698.46 * t) * envelope(t, duration, .015, 4)
+        elif recipe in ("brass", "choral"):
+            notes = [261.63, 392.0, 523.25] if recipe == "brass" else [349.23, 440.0, 523.25]
+            value = 0.0
+            for index, frequency in enumerate(notes):
+                s = max(0, t - index * .018)
+                fundamental = math.sin(TAU * frequency * s)
+                overtone = .18 * math.sin(TAU * frequency * 2 * s) if recipe == "brass" else .08 * math.sin(TAU * frequency * 3 * s)
+                value += (.2 / (1 + index * .5)) * (fundamental + overtone) * envelope(s, duration - index * .018, .012, 4)
+            value += .04 * mid * envelope(t, duration, .005, 8)
+        elif recipe in ("tonic", "siphon", "bloom"):
+            value = .10 * mid * envelope(t, duration, .002, 13)
+            for index, frequency in enumerate([659.25, 880.0, 1318.5]):
+                s = t - index * (.025 if recipe == "tonic" else .01)
+                if s >= 0:
+                    value += (.2 / (1 + index * .5)) * math.sin(TAU * frequency * s) * envelope(s, duration - index * .025, .003, 6)
+            if recipe == "siphon":
+                phase += TAU * (180 + 700 * q) / RATE
+                value += (.22 * math.sin(phase) + .16 * low) * math.sin(math.pi * q) * end
+            elif recipe == "bloom":
+                value += (.24 * air + .18 * mid) * envelope(t, duration, .001, 14)
+                value += .11 * math.sin(TAU * 196 * t) * envelope(t, duration, .003, 6)
+        elif recipe in ("rune", "sigil"):
+            value = .13 * mid * envelope(t, duration, .001, 15)
+            for frequency, scale in [(293.66, .23), (587.33, .16), (1174.66, .09)]:
+                value += scale * math.sin(TAU * frequency * t) * envelope(t, duration, .002, 5)
+            if recipe == "rune":
+                value += .25 * math.sin(TAU * 73.42 * t) * envelope(t, duration, .001, 7)
+                value += .13 * air * envelope(t, duration, .001, 20)
+            else:
+                value += .10 * math.sin(TAU * (1760 * t + 360 * t * t)) * envelope(t, duration, .003, 7)
         else:
             raise ValueError(recipe)
         values.append(math.tanh(value * 1.3))
@@ -141,7 +197,14 @@ def main() -> None:
               ("teleport", .38, "teleport"), ("dash", .25, "dash"),
               ("tether", .36, "tether"), ("heal", .48, "heal"),
               ("charge_metal", .60, "charge_metal"), ("charge_magic", .72, "charge_magic"),
-              ("burn_tick", .18, "burn")]
+              ("burn_tick", .18, "burn"),
+              ("seismic_swing", .46, "seismic"), ("fracture_crack", .30, "fracture"),
+              ("gravity_weave", .48, "gravity"), ("orbit_chime", .36, "orbit"),
+              ("veil_cut", .26, "veil_cut"), ("veil_wisp", .40, "veil_wisp"),
+              ("brass_crescendo", .58, "brass"), ("choral_note", .52, "choral"),
+              ("tonic_chime", .38, "tonic"), ("siphon_draw", .42, "siphon"),
+              ("flask_bloom", .33, "bloom"), ("rune_hammer", .37, "rune"),
+              ("sigil_spark", .28, "sigil")]
     records = [synth(name, duration, recipe, 723110 + index * 101) for index, (name, duration, recipe) in enumerate(sounds)]
     provenance = {"authoring": "Original deterministic procedural synthesis; no recordings or external samples.",
                   "generator": "tools/bake_combat_audio.py", "sample_rate": RATE, "channels": 1, "pcm_bits": 16,

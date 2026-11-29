@@ -4,10 +4,49 @@ const MANIFEST := "res://assets/sprite_fusion/manifest.json"
 const STATES := ["idle", "run", "backpedal", "strafe", "sprint", "dash", "recover", "attack", "attack_quick",
 	"attack_heavy", "attack_ranged", "attack_cast", "attack_guard", "attack_mobility", "block", "hit", "death",
 	"ronin_quick", "ronin_flurry", "ronin_flurry_short", "ronin_heavy", "ronin_counter", "ronin_draw", "ronin_ready",
-	"stellar_volley", "stellar_volley_short", "stellar_aim", "cinder_advance", "cinder_orb"]
+	"stellar_volley", "stellar_volley_short", "stellar_aim", "cinder_advance", "cinder_orb",
+	"six_cleave", "six_drive", "six_link", "six_exchange", "six_return", "six_procession", "six_crescendo", "six_sustain", "six_dart", "six_bloom", "six_inscribe", "six_keystone"]
 const STELLAR_CINDER_NATIVE := {
 	"starshot": {"slipstream_volley": "stellar_volley", "killshot": "stellar_aim"},
 	"cinder_mage": {"cinder_dash": "cinder_advance", "furnace_orb": "cinder_orb", "pyreheart": "cinder_orb"},
+}
+const SIX_CLASS_NATIVE := {
+	"breaker": {
+		"fault_cleaver": "six_cleave",
+		"fracture_driver": "six_drive",
+		"thunder_roll": "six_drive",
+		"avalanche_maul": "six_cleave"
+	},
+	"hexwright": {
+		"twin_hex": "six_link",
+		"orbit_lance": "six_exchange",
+		"gravity_exchange": "six_exchange",
+		"tether_shear": "six_link"
+	},
+	"wayfarer": {
+		"ghost_return": "six_return",
+		"horizon_skip": "six_return",
+		"phase_needle": "six_procession",
+		"mirror_procession": "six_procession"
+	},
+	"cantor": {
+		"brass_crescendo": "six_crescendo",
+		"sustaining_note": "six_sustain",
+		"resonance_bell": "six_crescendo",
+		"marching_anthem": "six_sustain"
+	},
+	"apothecary": {
+		"renewal_dart": "six_dart",
+		"vital_siphon": "six_dart",
+		"prism_tonic": "six_bloom",
+		"bloom_flask": "six_bloom"
+	},
+	"rune_smith": {
+		"runic_repeater": "six_inscribe",
+		"orbiting_sigil": "six_inscribe",
+		"keystone_blow": "six_keystone",
+		"lattice_bolt": "six_inscribe"
+	}
 }
 const RONIN_ACTION_CLIPS := ["ronin_quick", "ronin_flurry", "ronin_flurry_short", "ronin_heavy", "ronin_counter", "ronin_draw"]
 const RONIN_ROOTS := ["reed_cut", "crossed_steel", "crescent_cut", "windstep_cut", "counterdraw", "still_moon", "petal_storm", "moonfall"]
@@ -151,6 +190,10 @@ static func action_family(profile: Dictionary, identity := "") -> String:
 
 
 func action_for(profile: Dictionary, identity := "") -> String:
+	var six_map: Dictionary = SIX_CLASS_NATIVE.get(identity, {})
+	var six_clip: String = six_map.get(profile.get("six_class_root", ""), "")
+	if not six_clip.is_empty() and profile.get("action_clip", "") == six_clip and is_animated(six_clip):
+		return six_clip
 	var native_map: Dictionary = STELLAR_CINDER_NATIVE.get(identity, {})
 	var native: String = native_map.get(profile.get("stellar_cinder_root", ""), "")
 	if not native.is_empty() and profile.get("action_clip", "") == native and is_animated(native):

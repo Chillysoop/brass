@@ -5,6 +5,7 @@ const ArenaSim := preload("res://scripts/arena_sim.gd")
 const FrontierRun := preload("res://scripts/frontier_run.gd")
 const ClassDecks := preload("res://scripts/class_decks.gd")
 const ClassExpansionTiles := preload("res://scripts/class_expansion_tiles.gd")
+const SixClassTiles := preload("res://scripts/six_class_tiles.gd")
 const TilePacking := preload("res://scripts/tile_packing.gd")
 const ORIGINAL_STARTERS := {
 	"warden": "shield_tap", "bulwark": "pike_thrust", "breaker": "breaker_maul", "hexwright": "grapple",
@@ -117,8 +118,10 @@ func _check_class_decks() -> void:
 			"%s should list only its own signature." % class_id)
 		var specialties := ClassDecks.specialties(class_id)
 		var shared_specialties := 1 if class_id == "lancer" else 2
-		_check(specialties.size() == shared_specialties + exclusive.size() and exclusive.all(func(id: String):
-			return id in specialties), "%s should have its own specialty list." % class_id)
+		var six_class_specialties: Array = SixClassTiles.BY_CLASS.get(class_id, [])
+		_check(specialties.size() == shared_specialties + exclusive.size() + six_class_specialties.size()
+			and (exclusive + six_class_specialties).all(func(id: String): return id in specialties),
+			"%s should preserve its original specialties beside its exclusive new families." % class_id)
 		for id: String in specialties:
 			var tier_sizes := TilePacking.forge_tiers(id).map(func(tier: Array): return tier.size())
 			var family: String = ArenaSim.TILES.get(id, {}).get("family", "")
@@ -365,8 +368,8 @@ func _check_recruit_specialty_drafts(recruit: String, loadout_choice: String) ->
 		run.abandon_run()
 		return
 
-	# Keep two specialties eligible while testing ownership of a Common and an upgraded family.
-	# Larger decks and rotating kits still use legal storage positions for every held family.
+	# Test ownership of an equipped Common, an upgraded family, and a starter pair.
+	# A single shared storage copy is not assigned to this recruit by reward inventory rules.
 	var specialties := ClassDecks.specialties(recruit)
 	var upgrade: String = TilePacking.next_options(specialties[3])[0]
 	var lane: Array = run.loadout.lanes[1]
@@ -384,7 +387,7 @@ func _check_recruit_specialty_drafts(recruit: String, loadout_choice: String) ->
 	while starter_copies < 2:
 		_check(_store_fixture_tile(run, starter), "The recruit's owned starter pair must fit in real storage.")
 		starter_copies += 1
-	var eligible := specialties.slice(0, 2)
+	var eligible := specialties.filter(func(id: String): return not _owns_recruit_family(run, id))
 	var reached_gate := run.choose_node("7-1") and run.finish_combat(true, [100, 100]) and run.reward("skip")
 	_check(reached_gate and run.reward_lane() == 1, "A Medium Upper Gate win must open %s's recruit draft." % recruit)
 	if not reached_gate:
@@ -414,8 +417,10 @@ func _check_recruit_specialty_drafts(recruit: String, loadout_choice: String) ->
 		run.abandon_run()
 		return
 	var second := _reserved_specialty(run, recruit)
-	_check(second in eligible and second != first and second in run.data.offers,
-		"The second battle reserves a different unowned specialty even after the first one was skipped.")
+	_check(second in eligible and second != first and not _owns_recruit_family(run, second)
+		and run.data.offers.any(func(id: String): return ArenaSim.TILES[id].get("family", id) == second),
+		"The second battle reserves a different unowned specialty after the first was skipped: %s first=%s second=%s eligible=%s offers=%s owned=%s."
+		% [recruit, first, second, eligible, run.data.offers, _owns_recruit_family(run, second)])
 	_check(starter in run.data.offers and run.reward_hint(starter) == "Third copy",
 		"The second battle also preserves an owned pair's upgrade opportunity.")
 	var reached_third := run.reward("skip") and run.choose_node("11-0") and run.finish_combat(true, [100, 100]) \

@@ -113,7 +113,7 @@ func _check_mastery_and_recruit(game: Control, hero_id: String) -> void:
 		return
 	await process_frame
 	var masteries := run.mastery_offers()
-	if not _check(run.data.phase == "relic" and run.data.hero == hero_id and masteries.size() == (4 if hero_id in ["duelist", "starshot", "cinder_mage"] else 2)
+	if not _check(run.data.phase == "relic" and run.data.hero == hero_id and masteries.size() == (2 if hero_id in ["warden", "bulwark", "lancer"] else 4)
 		and masteries[0].id != masteries[1].id and run.selected_mastery().is_empty()
 		and game.frontier_screen.find_child("MasteryOption_" + str(masteries[0].id), true, false) != null,
 		"The mastered hero card selects the class and opens its optional mastery choices."):
@@ -156,7 +156,7 @@ func _check_mastery_and_recruit(game: Control, hero_id: String) -> void:
 		return
 	await process_frame
 	var recruit_masteries := run.mastery_offers()
-	if not _check(run.data.phase == "recruit_starter" and recruit_masteries.size() == (4 if recruit in ["duelist", "starshot", "cinder_mage"] else 2),
+	if not _check(run.data.phase == "recruit_starter" and recruit_masteries.size() == (2 if recruit in ["warden", "bulwark", "lancer"] else 4),
 		"The mastered recruit card opens mastery selection before loadouts."):
 		return
 	var recruit_mastery: String = recruit_masteries[0].id
@@ -182,7 +182,8 @@ func _check_mastery_and_recruit(game: Control, hero_id: String) -> void:
 		"The recruit loadout draft and optional mastery survive restart."):
 		return
 	var unoffered := RecruitLoadouts.choices(recruit).filter(func(kit: Dictionary): return kit not in kits)
-	_check(unoffered.size() == 1 and not run.choose_recruit_loadout(unoffered[0].id) \
+	_check(unoffered.size() == RecruitLoadouts.choices(recruit).size() - kits.size() \
+		and unoffered.all(func(kit: Dictionary): return not run.choose_recruit_loadout(kit.id)) \
 		and run.recruit_loadout_offers() == kits and run.loadout.lanes.size() == 1,
 		"A known kit outside the saved pair cannot change the draft or roster.")
 	var lead: Array = run.loadout.lanes[0].duplicate(true)
@@ -232,7 +233,7 @@ func _check_compact_mastery_choices(game: Control, choose_prefix: String) -> voi
 			var button := game.frontier_screen.find_child(prefix + id, true, false) as Button
 			var area := button.get_global_rect() if button != null else Rect2()
 			_check(button != null and button.is_visible_in_tree() and root.get_visible_rect().encloses(area),
-				"%s fits inside the compact draft with all three masteries available (%s in %s)." % [prefix + id, area, root.get_visible_rect()])
+				"%s fits inside the compact draft with mastery choices available (%s in %s)." % [prefix + id, area, root.get_visible_rect()])
 	run.profile.mastered_classes = mastered
 	root.size = original_size
 	root.content_scale_mode = original_scale
@@ -249,6 +250,9 @@ func _check_recruit_kit_catalog() -> void:
 			expected_ids.append("starfall")
 		elif hero == "cinder_mage":
 			expected_ids.append("firebrand")
+		elif hero in ["breaker", "hexwright", "wayfarer", "cantor", "apothecary", "rune_smith"]:
+			expected_ids.append({"breaker": "earthshaker", "hexwright": "threadweaver", "wayfarer": "veilrunner",
+				"cantor": "resonant", "apothecary": "physician", "rune_smith": "glyphwright"}[hero])
 		_check(options.map(func(kit: Dictionary): return kit.id) == expected_ids,
 			"Each kit has a stable ID for %s." % hero)
 		var timelines := {}
@@ -272,6 +276,14 @@ func _check_seeded_recruit_kits() -> void:
 	run.profile.medium_unlocked = true
 	run.profile.hard_unlocked = true
 	var variants := [{}, {}]
+	var legal_pairs := {}
+	for hero: String in FrontierRun.HEROES:
+		var choices := RecruitLoadouts.choices(hero)
+		for first in range(choices.size()):
+			for second in range(first + 1, choices.size()):
+				var pair: Array = [choices[first].id, choices[second].id]
+				pair.sort()
+				legal_pairs[str(pair)] = true
 	var original: Array = []
 	for seed in range(1, 17):
 		var drafts := _draft_seeded_kits(run, seed, "brass")
@@ -281,8 +293,9 @@ func _check_seeded_recruit_kits() -> void:
 			var pair: Array = drafts[act].kits.duplicate()
 			pair.sort()
 			variants[act][str(pair)] = true
-	_check(variants[0].size() >= 3 and variants[0].size() <= 6 and variants[1].size() >= 3 and variants[1].size() <= 6,
-		"Both recruit checkpoints vary legal kit pairs, including the Duelist's fourth kit when offered.")
+	_check(variants.all(func(choices: Dictionary): return choices.size() >= 3 \
+		and choices.keys().all(func(pair: String): return legal_pairs.has(pair))),
+		"Both recruit checkpoints vary legal kit pairs, including each expanded class's fourth kit.")
 	_check(_draft_seeded_kits(run, 1, "brass") == original and original.size() == 2,
 		"The same seed repeats both recruited classes and their ordered kit pairs.")
 	for region: String in ["glass", "crown", "moonwreck"]:

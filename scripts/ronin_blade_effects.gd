@@ -186,6 +186,17 @@ static func anticipation_stamps(recipe: Dictionary, at: Vector2, facing: float,
 		var near_hilt := hand + Vector2(-facing * unit * 0.12, unit * 0.08)
 		_add(result, "crystal", near_hilt, p * 0.8, unit * (0.14 + gather * 0.1),
 			-float(facing) * 0.5, Color(0.95, 0.25, 0.35, 0.18 + poised * 0.5), Vector2(1.5, 0.5))
+	if beats >= 4.0:
+		# Long sword techniques gather separated steel glints into the live blade.
+		# Keep every mote by the gripping hand: the cut itself still waits for release.
+		var focus := smoothstep(0.18, 0.92, p)
+		for index in range(3):
+			var fraction := float(index + 1) / 4.0
+			var origin := hand + Vector2(-facing * unit * (0.35 + fraction * 0.7), -unit * (0.15 + fraction * 0.6))
+			var mote := origin.lerp(blade, focus)
+			_add(result, "crystal" if index % 2 == 0 else "spark", mote,
+				0.05 + fposmod(p * 0.23 + fraction * 0.2, 0.43), unit * (0.17 + poised * 0.11),
+				hand.direction_to(blade).angle(), _steel(0.35 + focus * 0.3), Vector2(1.5, 0.65))
 	return result
 
 

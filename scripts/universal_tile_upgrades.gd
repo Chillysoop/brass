@@ -6,6 +6,7 @@ const ShieldIdentityTiles = preload("res://scripts/shield_identity_tiles.gd")
 const MobileIdentityTiles = preload("res://scripts/mobile_identity_tiles.gd")
 const RoninTiles = preload("res://scripts/ronin_tiles.gd")
 const StellarCinderTiles = preload("res://scripts/stellar_cinder_tiles.gd")
+const SixClassTiles = preload("res://scripts/six_class_tiles.gd")
 const ForgeUpgradeStages = preload("res://scripts/forge_upgrade_stages.gd")
 const RARITIES := ["common", "uncommon", "rare", "epic", "legendary"]
 const CORE_PULL_FORCE := {"pull": 735.0, "gravity_hook": 935.0}
@@ -229,7 +230,7 @@ const AUTHORED_SIGNATURES := {
 }
 
 static var _specialty_paths: Dictionary = MartialSpecialtyUpgrades.PATHS.merged(ArcaneSpecialtyUpgrades.PATHS).merged(
-	ShieldIdentityTiles.PATHS).merged(MobileIdentityTiles.PATHS).merged(RoninTiles.PATHS).merged(StellarCinderTiles.PATHS)
+	ShieldIdentityTiles.PATHS).merged(MobileIdentityTiles.PATHS).merged(RoninTiles.PATHS).merged(StellarCinderTiles.PATHS).merged(SixClassTiles.PATHS)
 
 
 static func build(base_tiles: Dictionary) -> Dictionary:
@@ -508,4 +509,5 @@ static func _describe_upgrade(tile: Dictionary) -> String:
 	if tile.has("heal_party_guard"):
 		lines.append("When this tile restores HP, each living hero gains %d Guard once." % tile.heal_party_guard)
 	lines.append_array(StellarCinderTiles.description_lines(tile))
+	lines.append_array(SixClassTiles.description_lines(tile))
 	return " ".join(lines)

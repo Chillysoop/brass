@@ -1,0 +1,2138 @@
+{
+  "date": "2026-11-28",
+  "baseline_build": "a9bf3073d89f41cc1094ee3f2d665334c14319ba",
+  "status": "validated",
+  "scope": "Six class identity expansions: 24 exclusive tile families with 216 forms, 12 masteries, six recruit kits, native actions and anchored effects, original audio, clearer triple-speed feedback, and multi-seed pacing and UI validation.",
+  "constraints": [
+    "Map environmental work remains paused.",
+    "The existing 12-class roster and targeting controls are retained.",
+    "No enemy tips, previews, prescribed recipes or forced named-tile combos were added.",
+    "New mechanics give positive bonuses; no friendly Guard spending, health costs, Burn consumption or added penalties.",
+    "Primary and fixed secondary contacts resolve at the triggering tile endpoint, including beat 12.",
+    "Old owned tile IDs, saves, kit IDs and mastery IDs remain supported."
+  ],
+  "implementation": {
+    "families": {
+      "breaker": [
+        "fault_cleaver",
+        "fracture_driver",
+        "thunder_roll",
+        "avalanche_maul"
+      ],
+      "hexwright": [
+        "twin_hex",
+        "orbit_lance",
+        "gravity_exchange",
+        "tether_shear"
+      ],
+      "wayfarer": [
+        "ghost_return",
+        "horizon_skip",
+        "phase_needle",
+        "mirror_procession"
+      ],
+      "cantor": [
+        "brass_crescendo",
+        "sustaining_note",
+        "resonance_bell",
+        "marching_anthem"
+      ],
+      "apothecary": [
+        "renewal_dart",
+        "vital_siphon",
+        "prism_tonic",
+        "bloom_flask"
+      ],
+      "rune_smith": [
+        "runic_repeater",
+        "orbiting_sigil",
+        "keystone_blow",
+        "lattice_bolt"
+      ]
+    },
+    "forms": 216,
+    "new_upgrade_choices": 192,
+    "forge_shape": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "class_themes": {
+      "breaker": "Measured displacement, swept cleaves, bounded enemy-Guard fracture banks, and edge pressure.",
+      "hexwright": "Finite direct-hit damage links, sideways orbiting, legal enemy transpositions and tether-path hits.",
+      "wayfarer": "Return-point strikes, real-distance blink primers, opposite-angle attacks and bounded multi-target processions.",
+      "cantor": "Earlier hero participation, finite healing notes, real Guard-absorption banks and temporary party reach.",
+      "apothecary": "Actual healing and unused healing budget, HP-damage siphons, finite party triage and local restorative splash.",
+      "rune_smith": "Earlier non-repeater primary hits, finite secondary sigils, earlier completed tile widths and wide-hit inscriptions."
+    },
+    "common_decks": "Four shared Common roots are replaced per expanded class, keeping 20 Commons and the original starter. All old roots remain registered for existing owned tiles and saves. The new exclusive families enter specialty drafts.",
+    "masteries_added": 12,
+    "mastery_rule": "Two new options per expanded class. Every new trigger has a real effect and a once-per-loop gate; old mastery IDs and order remain intact.",
+    "kits_added": {
+      "breaker": "earthshaker",
+      "hexwright": "threadweaver",
+      "wayfarer": "veilrunner",
+      "cantor": "resonant",
+      "apothecary": "physician",
+      "rune_smith": "glyphwright"
+    },
+    "starter_options": "Each expanded class has four distinct alternate damaging Common starters, including two new-family choices. Saved recruit drafts retain their old IDs and order.",
+    "icons": {
+      "added": 24,
+      "style": "Original outlined SVG illustrations with a reproducible native vector baker."
+    },
+    "native_actions": {
+      "new_selected_body_action_sheets": 12,
+      "classes": 6,
+      "sheets_per_class": 2,
+      "runtime_frames_with_anchors": 138,
+      "starting_pose_alternatives_reviewed": 24,
+      "raw_animation_frames_reviewed": 168,
+      "source_frames_in_selected_sheets": 144,
+      "frames_removed_before_runtime": 6,
+      "notes": "Two rejected animation retries account for 24 additional reviewed raw frames. Live hand, casting-hand and blade anchors follow the actual primary hit origin after post-hit movement."
+    },
+    "audio": {
+      "new_original_instruments": 13,
+      "total_instruments": 36,
+      "old_instruments_preserved": 23,
+      "notes": "Original synthesized instruments retain the old recipes and seeds. Stored-effect contacts do not restart body actions or duplicate weapon-release audio."
+    },
+    "feedback": "At 3x, brief bounded per-recipient merges combine positive Guard and healing feedback. Damage, criticals and Guard absorption remain separate. Normal feedback clears sooner; simulation and damage-meter totals are unchanged.",
+    "support_bounds": "Links, notes, sigils, reach bonuses and banks have finite charges, caps or expiry. Only real primary contacts trigger stored damage; fixed contacts do not recursively crit or trigger primary relic, mastery or link effects."
+  },
+  "validation": {
+    "status": "automated_passed",
+    "headless": {
+      "suites": 86,
+      "passed": 86,
+      "failed": 0,
+      "all_final_stderr_empty": true,
+      "final_timeouts": 0,
+      "aggregate": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-broad-87b71af3557e449e95ddaa0491f33ef7\\aggregate.json"
+    },
+    "required_rendering_and_mixer_controls": {
+      "suites": 8,
+      "passed": 8,
+      "failed": 0,
+      "proofs": {
+        "attack_signature_view_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\attack_signature_view_test-12c0bc87e4714100a184366aa826c8ed",
+        "combat_audio_runtime_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\combat_audio_runtime_test-249aeb1969a7427bae950ee14713b831",
+        "ronin_native_actions_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\ronin_native_actions_test-2fff3b2fd27e496f9d71aeda4b7bf293",
+        "six_class_visual_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\six_class_visual_test-110c577ab69c4f88b2dbf335c9637222",
+        "sprite_fusion_miss_view_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\sprite_fusion_miss_view_test-08202f11637f43fb9c3e8b8f4c3306ca",
+        "stellar_cinder_visual_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\stellar_cinder_visual_test-d7fc21c51498480e8f83b4e9c6115595",
+        "tile_animation_identity_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\tile_animation_identity_test-b581d915f0c446efab36300fcea8517a",
+        "tile_particle_contact_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\tile_particle_contact_test-2fc38395329e40bc83b1dc4308b1172a"
+      }
+    },
+    "additional_gpu_controls": {
+      "suites": 3,
+      "passed": 3,
+      "failed": 0,
+      "proofs": {
+        "game_window_scale_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\game_window_scale_test-2cd49d6a42054e9cb9a3b8f4fb71684f",
+        "reward_shop_layout_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\reward_shop_layout_test-4a68c46bd2fd4d41a8c9f5db9595f1c7",
+        "six_class_integration_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\six_class_integration_test-efd24b9f7ed54a0baf8ae8265b449bcd"
+      }
+    },
+    "mechanics": {
+      "forms_checked": 216,
+      "roots_checked": 24,
+      "mastery_triggers_checked": 12,
+      "cases": [
+        "Normal and final-slot activation at 1x and 3x stepping.",
+        "No early hits, healing or movement; direct effects resolve at the exact right edge.",
+        "Dead targets, blocked attacks, actual HP/Guard amounts and overkill limits.",
+        "Wall and body clipping, displacement resistance, diagonal rays and legal exchanges.",
+        "Finite note/link/sigil charges, expiry and state reset between fights and loops.",
+        "Original source credit on same-root recasts and weaker refreshes.",
+        "Lowest-HP note carriers, carrier-only trigger consumption, and fixed Ensemble mastery window.",
+        "Primary-only mastery guards against legacy area-hit neighbors.",
+        "Actual primary origin and dedicated historical weapon-socket metadata after movement."
+      ],
+      "proof": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\six_class_combat_test-de7ac77a323d423e924098792676c7ea"
+    },
+    "rendered_visuals": {
+      "new_forms_checked": 216,
+      "historical_anchor_cases": 108,
+      "historical_anchor_forms": 27,
+      "historical_anchor_sockets": [
+        "hand",
+        "cast",
+        "blade"
+      ],
+      "historical_anchor_notes": "Ghost Return, Horizon Skip and Mirror Procession forms retain the actual primary origin at normal/final slots and 1x/3x. The dedicated socket flag preserves the real native body instead of invoking the old echo-body behavior.",
+      "whole_catalog_unique_release_checks": 1249,
+      "wide_preparations_checked": 237,
+      "identity_proof": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\tile_animation_identity_test-b581d915f0c446efab36300fcea8517a"
+    },
+    "combat_audio_mixer": {
+      "actual_new_casts_checked": 24,
+      "party_groups": 4,
+      "heroes_per_group": 3,
+      "maximum_voices": 10,
+      "captured_frames": 556544,
+      "peak": 0.392374575,
+      "rms": 0.033415196,
+      "lost_samples": 0,
+      "densest_stress_coverage_percent": 100,
+      "proof": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\combat_audio_runtime_test-249aeb1969a7427bae950ee14713b831"
+    },
+    "compact_layout": {
+      "minimum_complete_text_font_pixels": 13,
+      "minimum_viewport_checked": [
+        856,
+        535
+      ],
+      "notes": "Complete long descriptions and Skip/Reroll actions remain inside the compact reward overlay without scrolling or reducing copy below 13 pixels. Actual selectable text has a three-pixel inset.",
+      "reward_gpu_proof": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\reward_shop_layout_test-4a68c46bd2fd4d41a8c9f5db9595f1c7",
+      "window_gpu_proof": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\game_window_scale_test-2cd49d6a42054e9cb9a3b8f4fb71684f"
+    },
+    "integration": {
+      "notes": "Catalog, reward/rest upgrade paths, save compatibility, kit and mastery offers, icons and audio are covered by the final integration fixtures.",
+      "gpu_proof": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\six_class_integration_test-efd24b9f7ed54a0baf8ae8265b449bcd",
+      "headless_proof": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\six_class_integration_test-a138a55e7a7f435fbe0cfca19b4e95af"
+    },
+    "feedback_density": {
+      "notes": "Deterministic feedback tests cover the bounded 3x positive-support aggregation and unchanged legacy totals.",
+      "headless_proof": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\combat_feedback_density_test-2bdf3f7f8e074a77b1f7e32aba9e7978"
+    },
+    "packed_runtime": {
+      "status": "passed",
+      "proof": "C:/Users/conne/AppData/Local/Temp/brass-six-packed-20261128-a17d4b/result.json",
+      "bytes": 57584512,
+      "sha256": "70F23C2DD27B3B3A8C4B3160A1EE411419DF9FF5BBA70CDAF44B4BCB8C51B50D",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "source_fallback": false,
+      "tests_excluded": true,
+      "layout_frozen": true,
+      "counts": {
+        "tiles": 1249,
+        "authored_roots": 185,
+        "motion_clips": 116,
+        "motion_textures": 114,
+        "extra_hero_actions": 30,
+        "audio_instruments": 36,
+        "new_forms": 216,
+        "new_endpoint_checks": 864,
+        "new_icons": 24,
+        "new_native_actions": 12,
+        "new_native_anchored_frames": 138,
+        "new_masteries": 12,
+        "new_recruit_kits": 6
+      },
+      "notes": "The final PCK passed isolated GPU verification from a fresh working directory and APPDATA without source fallback. Historical sockets and native bodies were checked; the title screenshot was visually reviewed."
+    },
+    "attempt_history": "The aggregate retains transient in-flight parse errors, corrected stale fixtures and the failing-before/fixed-after wall-ray case. Final results above determine pass status; headless rendering notices have separate GPU proofs."
+  },
+  "fixes_verified": [
+    {
+      "system": "Healing notes",
+      "fix": "The lowest-HP living hero receives the finite notes. Only that carrier spends charges on later primary hits; the originating Cantor and tile retain credit."
+    },
+    {
+      "system": "Masteries",
+      "fix": "Ensemble uses its own fixed three-beat window. Primary-only damage masteries cannot spend on a secondary area-hit neighbor."
+    },
+    {
+      "system": "Stored-effect attribution",
+      "fix": "Source activation order prevents double credit when recasting the same root. A weaker refresh cannot claim a stronger stored payload or existing resonance bank."
+    },
+    {
+      "system": "Measured geometry",
+      "fix": "Displacement uses actual clipped travel and resistance. Diagonal Fault Cleaver rays stop at the first wall along their original direction rather than rotating toward an axis-clamped point."
+    },
+    {
+      "system": "Weapon anchors",
+      "fix": "Post-hit mobility retains the actual primary hit origin and historical hand/cast/blade sockets through a dedicated flag, preserving native release bodies without an extra echo sprite."
+    },
+    {
+      "system": "Compact rewards",
+      "fix": "Long upgraded descriptions remain fully visible at 13 pixels or larger. Reward actions stay inside the overlay, with a small actual text inset."
+    },
+    {
+      "system": "Legacy long preparations",
+      "fix": "Nine old Common/Uncommon Ronin preparation-development failures were corrected with narrow long-preparation glints. All 237 wide-tile preparations now pass without timing or target changes."
+    },
+    {
+      "system": "Regression fixtures",
+      "fix": "Expected kit, starter, specialty and mastery counts now include the six expanded classes while retaining old IDs, order, legal ownership and saved-draft checks."
+    }
+  ],
+  "model_audits": {
+    "status": "complete_on_final_simulation",
+    "unique_version_difficulty_seed_policy_cases": 448,
+    "additional_final_candidate_verification_executions": 224,
+    "total_model_executions": 672,
+    "runs_per_version_difficulty": 112,
+    "runs_per_class_difficulty_version": 16,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "policies_per_class": 2,
+    "classes": [
+      "breaker",
+      "hexwright",
+      "wayfarer",
+      "cantor",
+      "apothecary",
+      "rune_smith",
+      "warden"
+    ],
+    "method": "Baseline a9bf307 and candidate use the same normalized heuristic source, route policies and eight paired seeds on Medium and Hard through the final boss. Legal rewards, combines, camp forges, shops and rerolls are used. The roster is unlocked; no stat meta or new selected masteries are applied.",
+    "final_rerun": {
+      "medium_seconds": 47.4,
+      "hard_seconds": 59.96,
+      "runs_per_difficulty": 112,
+      "all_stderr_empty": true,
+      "incomplete_runs": 0,
+      "byte_identical_to_previous_candidate_json": true,
+      "notes": "Both candidate audits were repeated after stored-source attribution and diagonal-ray fixes. Later historical-socket changes affect visual metadata only."
+    },
+    "comparison": {
+      "medium": {
+        "per_class": {
+          "breaker": {
+            "name": "Breaker",
+            "baseline": {
+              "runs": 16,
+              "wins": 7,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 11,
+              "act2_reached": 11,
+              "act3_reached": 0,
+              "mean_fights": 8.75,
+              "final_family_jaccard": 0.20833333333333331,
+              "final_branch_jaccard": 0.07291666666666666,
+              "policy_pairs_with_different_final_families": 7,
+              "policy_pairs": 8,
+              "unique_final_families_count": 10,
+              "unique_final_family_builds": 11,
+              "policy_outcomes": {
+                "heavy": {
+                  "wins": 5,
+                  "runs": 8
+                },
+                "knockback": {
+                  "wins": 2,
+                  "runs": 8
+                }
+              }
+            },
+            "candidate": {
+              "runs": 16,
+              "wins": 6,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 8,
+              "act2_reached": 8,
+              "act3_reached": 0,
+              "mean_fights": 7.875,
+              "final_family_jaccard": 0.1875,
+              "final_branch_jaccard": 0.0625,
+              "policy_pairs_with_different_final_families": 7,
+              "policy_pairs": 8,
+              "unique_final_families_count": 11,
+              "unique_final_family_builds": 10,
+              "policy_outcomes": {
+                "heavy": {
+                  "wins": 3,
+                  "runs": 8
+                },
+                "knockback": {
+                  "wins": 3,
+                  "runs": 8
+                }
+              }
+            }
+          },
+          "hexwright": {
+            "name": "Hexwright",
+            "baseline": {
+              "runs": 16,
+              "wins": 9,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 12,
+              "act2_reached": 12,
+              "act3_reached": 0,
+              "mean_fights": 9.4375,
+              "final_family_jaccard": 0.23541666666666666,
+              "final_branch_jaccard": 0.12410714285714286,
+              "policy_pairs_with_different_final_families": 8,
+              "policy_pairs": 8,
+              "unique_final_families_count": 10,
+              "unique_final_family_builds": 12,
+              "policy_outcomes": {
+                "cluster": {
+                  "wins": 1,
+                  "runs": 8
+                },
+                "isolate": {
+                  "wins": 8,
+                  "runs": 8
+                }
+              }
+            },
+            "candidate": {
+              "runs": 16,
+              "wins": 4,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 6,
+              "act2_reached": 6,
+              "act3_reached": 0,
+              "mean_fights": 7.1875,
+              "final_family_jaccard": 0.27708333333333335,
+              "final_branch_jaccard": 0.24642857142857144,
+              "policy_pairs_with_different_final_families": 7,
+              "policy_pairs": 8,
+              "unique_final_families_count": 15,
+              "unique_final_family_builds": 15,
+              "policy_outcomes": {
+                "cluster": {
+                  "wins": 1,
+                  "runs": 8
+                },
+                "isolate": {
+                  "wins": 3,
+                  "runs": 8
+                }
+              }
+            }
+          },
+          "wayfarer": {
+            "name": "Wayfarer",
+            "baseline": {
+              "runs": 16,
+              "wins": 9,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 11,
+              "act2_reached": 11,
+              "act3_reached": 0,
+              "mean_fights": 9.0625,
+              "final_family_jaccard": 0.32708333333333334,
+              "final_branch_jaccard": 0.19583333333333333,
+              "policy_pairs_with_different_final_families": 7,
+              "policy_pairs": 8,
+              "unique_final_families_count": 12,
+              "unique_final_family_builds": 15,
+              "policy_outcomes": {
+                "blink": {
+                  "wins": 5,
+                  "runs": 8
+                },
+                "retreat": {
+                  "wins": 4,
+                  "runs": 8
+                }
+              }
+            },
+            "candidate": {
+              "runs": 16,
+              "wins": 8,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 9,
+              "act2_reached": 9,
+              "act3_reached": 0,
+              "mean_fights": 8.375,
+              "final_family_jaccard": 0.24166666666666667,
+              "final_branch_jaccard": 0.14583333333333334,
+              "policy_pairs_with_different_final_families": 7,
+              "policy_pairs": 8,
+              "unique_final_families_count": 17,
+              "unique_final_family_builds": 15,
+              "policy_outcomes": {
+                "blink": {
+                  "wins": 4,
+                  "runs": 8
+                },
+                "retreat": {
+                  "wins": 4,
+                  "runs": 8
+                }
+              }
+            }
+          },
+          "cantor": {
+            "name": "Cantor",
+            "baseline": {
+              "runs": 16,
+              "wins": 16,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 16,
+              "act2_reached": 16,
+              "act3_reached": 0,
+              "mean_fights": 11,
+              "final_family_jaccard": 0.3958333333333333,
+              "final_branch_jaccard": 0.2583333333333333,
+              "policy_pairs_with_different_final_families": 6,
+              "policy_pairs": 8,
+              "unique_final_families_count": 10,
+              "unique_final_family_builds": 12,
+              "policy_outcomes": {
+                "mark": {
+                  "wins": 8,
+                  "runs": 8
+                },
+                "shelter": {
+                  "wins": 8,
+                  "runs": 8
+                }
+              }
+            },
+            "candidate": {
+              "runs": 16,
+              "wins": 16,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 16,
+              "act2_reached": 16,
+              "act3_reached": 0,
+              "mean_fights": 11,
+              "final_family_jaccard": 0.28125,
+              "final_branch_jaccard": 0.17083333333333334,
+              "policy_pairs_with_different_final_families": 6,
+              "policy_pairs": 8,
+              "unique_final_families_count": 8,
+              "unique_final_family_builds": 11,
+              "policy_outcomes": {
+                "mark": {
+                  "wins": 8,
+                  "runs": 8
+                },
+                "shelter": {
+                  "wins": 8,
+                  "runs": 8
+                }
+              }
+            }
+          },
+          "apothecary": {
+            "name": "Apothecary",
+            "baseline": {
+              "runs": 16,
+              "wins": 14,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 14,
+              "act2_reached": 14,
+              "act3_reached": 0,
+              "mean_fights": 10.3125,
+              "final_family_jaccard": 0.09375,
+              "final_branch_jaccard": 0.05952380952380952,
+              "policy_pairs_with_different_final_families": 8,
+              "policy_pairs": 8,
+              "unique_final_families_count": 12,
+              "unique_final_family_builds": 14,
+              "policy_outcomes": {
+                "sustain": {
+                  "wins": 7,
+                  "runs": 8
+                },
+                "tempo": {
+                  "wins": 7,
+                  "runs": 8
+                }
+              }
+            },
+            "candidate": {
+              "runs": 16,
+              "wins": 15,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 15,
+              "act2_reached": 15,
+              "act3_reached": 0,
+              "mean_fights": 10.6875,
+              "final_family_jaccard": 0.11458333333333333,
+              "final_branch_jaccard": 0.11875,
+              "policy_pairs_with_different_final_families": 8,
+              "policy_pairs": 8,
+              "unique_final_families_count": 13,
+              "unique_final_family_builds": 13,
+              "policy_outcomes": {
+                "sustain": {
+                  "wins": 7,
+                  "runs": 8
+                },
+                "tempo": {
+                  "wins": 8,
+                  "runs": 8
+                }
+              }
+            }
+          },
+          "rune_smith": {
+            "name": "Rune Smith",
+            "baseline": {
+              "runs": 16,
+              "wins": 5,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 11,
+              "act2_reached": 11,
+              "act3_reached": 0,
+              "mean_fights": 8.75,
+              "final_family_jaccard": 0.45416666666666666,
+              "final_branch_jaccard": 0.38452380952380955,
+              "policy_pairs_with_different_final_families": 6,
+              "policy_pairs": 8,
+              "unique_final_families_count": 15,
+              "unique_final_family_builds": 13,
+              "policy_outcomes": {
+                "charged": {
+                  "wins": 2,
+                  "runs": 8
+                },
+                "tempo": {
+                  "wins": 3,
+                  "runs": 8
+                }
+              }
+            },
+            "candidate": {
+              "runs": 16,
+              "wins": 5,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 11,
+              "act2_reached": 11,
+              "act3_reached": 0,
+              "mean_fights": 8.75,
+              "final_family_jaccard": 0.4270833333333333,
+              "final_branch_jaccard": 0.359375,
+              "policy_pairs_with_different_final_families": 6,
+              "policy_pairs": 8,
+              "unique_final_families_count": 17,
+              "unique_final_family_builds": 14,
+              "policy_outcomes": {
+                "charged": {
+                  "wins": 2,
+                  "runs": 8
+                },
+                "tempo": {
+                  "wins": 3,
+                  "runs": 8
+                }
+              }
+            }
+          },
+          "warden": {
+            "name": "Warden",
+            "baseline": {
+              "runs": 16,
+              "wins": 15,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 15,
+              "act2_reached": 15,
+              "act3_reached": 0,
+              "mean_fights": 10.625,
+              "final_family_jaccard": 0.2625,
+              "final_branch_jaccard": 0.1261904761904762,
+              "policy_pairs_with_different_final_families": 8,
+              "policy_pairs": 8,
+              "unique_final_families_count": 14,
+              "unique_final_family_builds": 14,
+              "policy_outcomes": {
+                "guard": {
+                  "wins": 8,
+                  "runs": 8
+                },
+                "knockback": {
+                  "wins": 7,
+                  "runs": 8
+                }
+              }
+            },
+            "candidate": {
+              "runs": 16,
+              "wins": 15,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 15,
+              "act2_reached": 15,
+              "act3_reached": 0,
+              "mean_fights": 10.625,
+              "final_family_jaccard": 0.2375,
+              "final_branch_jaccard": 0.10833333333333334,
+              "policy_pairs_with_different_final_families": 8,
+              "policy_pairs": 8,
+              "unique_final_families_count": 14,
+              "unique_final_family_builds": 14,
+              "policy_outcomes": {
+                "guard": {
+                  "wins": 8,
+                  "runs": 8
+                },
+                "knockback": {
+                  "wins": 7,
+                  "runs": 8
+                }
+              }
+            }
+          }
+        },
+        "expanded_six_totals": {
+          "baseline": {
+            "runs": 96,
+            "wins": 60,
+            "first_boss_reached": 96,
+            "first_boss_wins": 75,
+            "act2_reached": 75,
+            "act3_reached": 0,
+            "mean_policy_family_overlap": 0.2857638888888889,
+            "mean_policy_branch_overlap": 0.18253968253968253,
+            "policy_pairs_with_different_final_families": 42,
+            "policy_pairs": 48
+          },
+          "candidate": {
+            "runs": 96,
+            "wins": 54,
+            "first_boss_reached": 96,
+            "first_boss_wins": 65,
+            "act2_reached": 65,
+            "act3_reached": 0,
+            "mean_policy_family_overlap": 0.2548611111111111,
+            "mean_policy_branch_overlap": 0.18395337301587303,
+            "policy_pairs_with_different_final_families": 41,
+            "policy_pairs": 48
+          }
+        },
+        "all_seven_totals": {
+          "baseline": {
+            "runs": 112,
+            "wins": 75,
+            "first_boss_reached": 112,
+            "first_boss_wins": 90,
+            "act2_reached": 90,
+            "act3_reached": 0,
+            "mean_policy_family_overlap": 0.2824404761904762,
+            "mean_policy_branch_overlap": 0.17448979591836733,
+            "policy_pairs_with_different_final_families": 50,
+            "policy_pairs": 56
+          },
+          "candidate": {
+            "runs": 112,
+            "wins": 69,
+            "first_boss_reached": 112,
+            "first_boss_wins": 80,
+            "act2_reached": 80,
+            "act3_reached": 0,
+            "mean_policy_family_overlap": 0.2523809523809524,
+            "mean_policy_branch_overlap": 0.17315051020408165,
+            "policy_pairs_with_different_final_families": 49,
+            "policy_pairs": 56
+          }
+        },
+        "new_family_exposure": {
+          "breaker": {
+            "roots": {
+              "avalanche_maul": {
+                "offer_appearances": 12,
+                "offers_reward": 12,
+                "picks": 4,
+                "picks_reward": 4,
+                "combat_activations": 18,
+                "final_equipped_copies": 1,
+                "runs_offered": 6,
+                "runs_picked": 2
+              },
+              "fault_cleaver": {
+                "offer_appearances": 12,
+                "offers_starter": 6,
+                "offers_reward": 6,
+                "runs_offered": 10,
+                "runs_picked": 0
+              },
+              "fracture_driver": {
+                "offer_appearances": 9,
+                "offers_reward": 9,
+                "runs_offered": 7,
+                "runs_picked": 0
+              },
+              "thunder_roll": {
+                "offer_appearances": 10,
+                "offers_reward": 8,
+                "offers_starter": 2,
+                "runs_offered": 8,
+                "runs_picked": 0
+              }
+            },
+            "families_offered": 4,
+            "families_picked": 1,
+            "families_activated": 1,
+            "runs_with_new_offer": 16,
+            "runs_with_new_pick": 2
+          },
+          "hexwright": {
+            "roots": {
+              "gravity_exchange": {
+                "offer_appearances": 13,
+                "offers_reward": 11,
+                "offers_starter": 2,
+                "picks": 3,
+                "picks_starter": 1,
+                "picks_reward": 2,
+                "final_equipped_copies": 1,
+                "combat_activations": 11,
+                "runs_offered": 10,
+                "runs_picked": 2
+              },
+              "orbit_lance": {
+                "offer_appearances": 8,
+                "offers_reward": 8,
+                "picks": 1,
+                "picks_reward": 1,
+                "combat_activations": 7,
+                "runs_offered": 6,
+                "runs_picked": 1
+              },
+              "tether_shear": {
+                "offer_appearances": 14,
+                "offers_reward": 14,
+                "picks": 2,
+                "picks_reward": 2,
+                "combat_activations": 14,
+                "runs_offered": 8,
+                "runs_picked": 1
+              },
+              "twin_hex": {
+                "offer_appearances": 17,
+                "offers_starter": 6,
+                "offers_reward": 11,
+                "runs_offered": 12,
+                "runs_picked": 0
+              }
+            },
+            "families_offered": 4,
+            "families_picked": 3,
+            "families_activated": 3,
+            "runs_with_new_offer": 16,
+            "runs_with_new_pick": 3
+          },
+          "wayfarer": {
+            "roots": {
+              "ghost_return": {
+                "offer_appearances": 18,
+                "offers_starter": 6,
+                "picks": 9,
+                "picks_starter": 3,
+                "offers_reward": 12,
+                "picks_reward": 6,
+                "final_equipped_copies": 9,
+                "combat_activations": 93,
+                "runs_offered": 11,
+                "runs_picked": 4
+              },
+              "horizon_skip": {
+                "offer_appearances": 10,
+                "offers_reward": 8,
+                "offers_starter": 2,
+                "picks": 1,
+                "picks_reward": 1,
+                "combat_activations": 17,
+                "runs_offered": 8,
+                "runs_picked": 1
+              },
+              "mirror_procession": {
+                "offer_appearances": 11,
+                "offers_reward": 11,
+                "picks": 2,
+                "picks_reward": 2,
+                "upgrades": 1,
+                "final_equipped_copies": 1,
+                "combat_activations": 17,
+                "runs_offered": 8,
+                "runs_picked": 1
+              },
+              "phase_needle": {
+                "offer_appearances": 8,
+                "offers_reward": 8,
+                "picks": 1,
+                "picks_reward": 1,
+                "upgrades": 1,
+                "final_equipped_copies": 1,
+                "combat_activations": 4,
+                "runs_offered": 7,
+                "runs_picked": 1
+              }
+            },
+            "families_offered": 4,
+            "families_picked": 4,
+            "families_activated": 4,
+            "runs_with_new_offer": 16,
+            "runs_with_new_pick": 6
+          },
+          "cantor": {
+            "roots": {
+              "brass_crescendo": {
+                "offer_appearances": 41,
+                "offers_starter": 6,
+                "picks": 24,
+                "picks_starter": 3,
+                "offers_reward": 35,
+                "picks_reward": 21,
+                "upgrades": 10,
+                "final_equipped_copies": 7,
+                "combat_activations": 185,
+                "runs_offered": 8,
+                "runs_picked": 4
+              },
+              "marching_anthem": {
+                "offer_appearances": 13,
+                "offers_reward": 13,
+                "runs_offered": 10,
+                "runs_picked": 0
+              },
+              "resonance_bell": {
+                "offer_appearances": 34,
+                "offers_reward": 32,
+                "picks": 11,
+                "picks_reward": 10,
+                "upgrades": 2,
+                "combat_activations": 115,
+                "offers_starter": 2,
+                "picks_starter": 1,
+                "runs_offered": 14,
+                "runs_picked": 4
+              },
+              "sustaining_note": {
+                "offer_appearances": 8,
+                "offers_reward": 8,
+                "runs_offered": 8,
+                "runs_picked": 0
+              }
+            },
+            "families_offered": 4,
+            "families_picked": 2,
+            "families_activated": 2,
+            "runs_with_new_offer": 16,
+            "runs_with_new_pick": 7
+          },
+          "apothecary": {
+            "roots": {
+              "bloom_flask": {
+                "offer_appearances": 29,
+                "offers_reward": 27,
+                "picks": 14,
+                "picks_reward": 13,
+                "combat_activations": 138,
+                "upgrades": 2,
+                "final_equipped_copies": 1,
+                "offers_starter": 2,
+                "picks_starter": 1,
+                "runs_offered": 9,
+                "runs_picked": 4
+              },
+              "prism_tonic": {
+                "offer_appearances": 14,
+                "offers_reward": 14,
+                "runs_offered": 11,
+                "runs_picked": 0
+              },
+              "renewal_dart": {
+                "offer_appearances": 11,
+                "offers_starter": 6,
+                "offers_reward": 5,
+                "runs_offered": 8,
+                "runs_picked": 0
+              },
+              "vital_siphon": {
+                "offer_appearances": 24,
+                "offers_reward": 24,
+                "picks": 11,
+                "picks_reward": 11,
+                "upgrades": 5,
+                "final_equipped_copies": 4,
+                "combat_activations": 136,
+                "runs_offered": 7,
+                "runs_picked": 3
+              }
+            },
+            "families_offered": 4,
+            "families_picked": 2,
+            "families_activated": 2,
+            "runs_with_new_offer": 15,
+            "runs_with_new_pick": 7
+          },
+          "rune_smith": {
+            "roots": {
+              "keystone_blow": {
+                "offer_appearances": 8,
+                "offers_reward": 6,
+                "offers_starter": 2,
+                "picks": 1,
+                "picks_starter": 1,
+                "final_equipped_copies": 1,
+                "combat_activations": 12,
+                "runs_offered": 5,
+                "runs_picked": 1
+              },
+              "lattice_bolt": {
+                "offer_appearances": 11,
+                "offers_reward": 11,
+                "picks": 6,
+                "picks_reward": 6,
+                "final_equipped_copies": 3,
+                "combat_activations": 15,
+                "runs_offered": 5,
+                "runs_picked": 4
+              },
+              "orbiting_sigil": {
+                "offer_appearances": 8,
+                "offers_reward": 8,
+                "runs_offered": 7,
+                "runs_picked": 0
+              },
+              "runic_repeater": {
+                "offer_appearances": 13,
+                "offers_starter": 6,
+                "offers_reward": 7,
+                "runs_offered": 10,
+                "runs_picked": 0
+              }
+            },
+            "families_offered": 4,
+            "families_picked": 2,
+            "families_activated": 2,
+            "runs_with_new_offer": 15,
+            "runs_with_new_pick": 4
+          }
+        },
+        "warden_first_act_control": {
+          "runs": 16,
+          "all_first_act_fights_identical": true,
+          "all_first_act_drafts_identical": true,
+          "all_first_boss_snapshots_identical": true,
+          "differing_pairs": [],
+          "comparisons": [
+            {
+              "seed": 1,
+              "policy": "guard",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 1,
+              "policy": "knockback",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 2,
+              "policy": "guard",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 2,
+              "policy": "knockback",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 3,
+              "policy": "guard",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 3,
+              "policy": "knockback",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 4,
+              "policy": "guard",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 4,
+              "policy": "knockback",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 5,
+              "policy": "guard",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 5,
+              "policy": "knockback",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 6,
+              "policy": "guard",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 6,
+              "policy": "knockback",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 7,
+              "policy": "guard",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 7,
+              "policy": "knockback",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 8,
+              "policy": "guard",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 8,
+              "policy": "knockback",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            }
+          ]
+        }
+      },
+      "hard": {
+        "per_class": {
+          "breaker": {
+            "name": "Breaker",
+            "baseline": {
+              "runs": 16,
+              "wins": 4,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 12,
+              "act2_reached": 12,
+              "act3_reached": 7,
+              "mean_fights": 11.25,
+              "final_family_jaccard": 0.29166666666666663,
+              "final_branch_jaccard": 0.125,
+              "policy_pairs_with_different_final_families": 7,
+              "policy_pairs": 8,
+              "unique_final_families_count": 11,
+              "unique_final_family_builds": 13,
+              "policy_outcomes": {
+                "heavy": {
+                  "wins": 2,
+                  "runs": 8
+                },
+                "knockback": {
+                  "wins": 2,
+                  "runs": 8
+                }
+              }
+            },
+            "candidate": {
+              "runs": 16,
+              "wins": 2,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 8,
+              "act2_reached": 8,
+              "act3_reached": 3,
+              "mean_fights": 8.8125,
+              "final_family_jaccard": 0.13541666666666666,
+              "final_branch_jaccard": 0.03125,
+              "policy_pairs_with_different_final_families": 8,
+              "policy_pairs": 8,
+              "unique_final_families_count": 12,
+              "unique_final_family_builds": 14,
+              "policy_outcomes": {
+                "heavy": {
+                  "wins": 1,
+                  "runs": 8
+                },
+                "knockback": {
+                  "wins": 1,
+                  "runs": 8
+                }
+              }
+            }
+          },
+          "hexwright": {
+            "name": "Hexwright",
+            "baseline": {
+              "runs": 16,
+              "wins": 3,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 9,
+              "act2_reached": 9,
+              "act3_reached": 3,
+              "mean_fights": 9.625,
+              "final_family_jaccard": 0.22916666666666666,
+              "final_branch_jaccard": 0.17083333333333334,
+              "policy_pairs_with_different_final_families": 7,
+              "policy_pairs": 8,
+              "unique_final_families_count": 13,
+              "unique_final_family_builds": 11,
+              "policy_outcomes": {
+                "cluster": {
+                  "wins": 0,
+                  "runs": 8
+                },
+                "isolate": {
+                  "wins": 3,
+                  "runs": 8
+                }
+              }
+            },
+            "candidate": {
+              "runs": 16,
+              "wins": 1,
+              "incomplete": 0,
+              "first_boss_reached": 15,
+              "first_boss_wins": 5,
+              "act2_reached": 5,
+              "act3_reached": 2,
+              "mean_fights": 7.625,
+              "final_family_jaccard": 0.2895833333333333,
+              "final_branch_jaccard": 0.29583333333333334,
+              "policy_pairs_with_different_final_families": 7,
+              "policy_pairs": 8,
+              "unique_final_families_count": 14,
+              "unique_final_family_builds": 14,
+              "policy_outcomes": {
+                "cluster": {
+                  "wins": 0,
+                  "runs": 8
+                },
+                "isolate": {
+                  "wins": 1,
+                  "runs": 8
+                }
+              }
+            }
+          },
+          "wayfarer": {
+            "name": "Wayfarer",
+            "baseline": {
+              "runs": 16,
+              "wins": 1,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 8,
+              "act2_reached": 8,
+              "act3_reached": 3,
+              "mean_fights": 9.0625,
+              "final_family_jaccard": 0.2636904761904762,
+              "final_branch_jaccard": 0.11577380952380953,
+              "policy_pairs_with_different_final_families": 8,
+              "policy_pairs": 8,
+              "unique_final_families_count": 14,
+              "unique_final_family_builds": 15,
+              "policy_outcomes": {
+                "blink": {
+                  "wins": 1,
+                  "runs": 8
+                },
+                "retreat": {
+                  "wins": 0,
+                  "runs": 8
+                }
+              }
+            },
+            "candidate": {
+              "runs": 16,
+              "wins": 2,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 5,
+              "act2_reached": 5,
+              "act3_reached": 3,
+              "mean_fights": 8,
+              "final_family_jaccard": 0.17708333333333331,
+              "final_branch_jaccard": 0.11180555555555555,
+              "policy_pairs_with_different_final_families": 8,
+              "policy_pairs": 8,
+              "unique_final_families_count": 15,
+              "unique_final_family_builds": 15,
+              "policy_outcomes": {
+                "blink": {
+                  "wins": 2,
+                  "runs": 8
+                },
+                "retreat": {
+                  "wins": 0,
+                  "runs": 8
+                }
+              }
+            }
+          },
+          "cantor": {
+            "name": "Cantor",
+            "baseline": {
+              "runs": 16,
+              "wins": 11,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 16,
+              "act2_reached": 16,
+              "act3_reached": 14,
+              "mean_fights": 15.8125,
+              "final_family_jaccard": 0.36875,
+              "final_branch_jaccard": 0.275,
+              "policy_pairs_with_different_final_families": 7,
+              "policy_pairs": 8,
+              "unique_final_families_count": 11,
+              "unique_final_family_builds": 11,
+              "policy_outcomes": {
+                "mark": {
+                  "wins": 4,
+                  "runs": 8
+                },
+                "shelter": {
+                  "wins": 7,
+                  "runs": 8
+                }
+              }
+            },
+            "candidate": {
+              "runs": 16,
+              "wins": 9,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 16,
+              "act2_reached": 16,
+              "act3_reached": 12,
+              "mean_fights": 15.1875,
+              "final_family_jaccard": 0.25,
+              "final_branch_jaccard": 0.16666666666666666,
+              "policy_pairs_with_different_final_families": 7,
+              "policy_pairs": 8,
+              "unique_final_families_count": 10,
+              "unique_final_family_builds": 13,
+              "policy_outcomes": {
+                "mark": {
+                  "wins": 3,
+                  "runs": 8
+                },
+                "shelter": {
+                  "wins": 6,
+                  "runs": 8
+                }
+              }
+            }
+          },
+          "apothecary": {
+            "name": "Apothecary",
+            "baseline": {
+              "runs": 16,
+              "wins": 5,
+              "incomplete": 0,
+              "first_boss_reached": 15,
+              "first_boss_wins": 10,
+              "act2_reached": 10,
+              "act3_reached": 5,
+              "mean_fights": 10.4375,
+              "final_family_jaccard": 0.10535714285714286,
+              "final_branch_jaccard": 0.03645833333333333,
+              "policy_pairs_with_different_final_families": 8,
+              "policy_pairs": 8,
+              "unique_final_families_count": 15,
+              "unique_final_family_builds": 13,
+              "policy_outcomes": {
+                "sustain": {
+                  "wins": 4,
+                  "runs": 8
+                },
+                "tempo": {
+                  "wins": 1,
+                  "runs": 8
+                }
+              }
+            },
+            "candidate": {
+              "runs": 16,
+              "wins": 5,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 14,
+              "act2_reached": 14,
+              "act3_reached": 5,
+              "mean_fights": 12.0625,
+              "final_family_jaccard": 0.15625,
+              "final_branch_jaccard": 0.09166666666666667,
+              "policy_pairs_with_different_final_families": 8,
+              "policy_pairs": 8,
+              "unique_final_families_count": 16,
+              "unique_final_family_builds": 12,
+              "policy_outcomes": {
+                "sustain": {
+                  "wins": 3,
+                  "runs": 8
+                },
+                "tempo": {
+                  "wins": 2,
+                  "runs": 8
+                }
+              }
+            }
+          },
+          "rune_smith": {
+            "name": "Rune Smith",
+            "baseline": {
+              "runs": 16,
+              "wins": 0,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 8,
+              "act2_reached": 8,
+              "act3_reached": 1,
+              "mean_fights": 8.1875,
+              "final_family_jaccard": 0.34791666666666665,
+              "final_branch_jaccard": 0.24583333333333332,
+              "policy_pairs_with_different_final_families": 7,
+              "policy_pairs": 8,
+              "unique_final_families_count": 16,
+              "unique_final_family_builds": 15,
+              "policy_outcomes": {
+                "charged": {
+                  "wins": 0,
+                  "runs": 8
+                },
+                "tempo": {
+                  "wins": 0,
+                  "runs": 8
+                }
+              }
+            },
+            "candidate": {
+              "runs": 16,
+              "wins": 0,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 7,
+              "act2_reached": 7,
+              "act3_reached": 1,
+              "mean_fights": 8.125,
+              "final_family_jaccard": 0.3345238095238095,
+              "final_branch_jaccard": 0.2011904761904762,
+              "policy_pairs_with_different_final_families": 7,
+              "policy_pairs": 8,
+              "unique_final_families_count": 13,
+              "unique_final_family_builds": 14,
+              "policy_outcomes": {
+                "charged": {
+                  "wins": 0,
+                  "runs": 8
+                },
+                "tempo": {
+                  "wins": 0,
+                  "runs": 8
+                }
+              }
+            }
+          },
+          "warden": {
+            "name": "Warden",
+            "baseline": {
+              "runs": 16,
+              "wins": 8,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 16,
+              "act2_reached": 16,
+              "act3_reached": 12,
+              "mean_fights": 14.5,
+              "final_family_jaccard": 0.3729166666666667,
+              "final_branch_jaccard": 0.16121031746031744,
+              "policy_pairs_with_different_final_families": 7,
+              "policy_pairs": 8,
+              "unique_final_families_count": 12,
+              "unique_final_family_builds": 12,
+              "policy_outcomes": {
+                "guard": {
+                  "wins": 7,
+                  "runs": 8
+                },
+                "knockback": {
+                  "wins": 1,
+                  "runs": 8
+                }
+              }
+            },
+            "candidate": {
+              "runs": 16,
+              "wins": 10,
+              "incomplete": 0,
+              "first_boss_reached": 16,
+              "first_boss_wins": 16,
+              "act2_reached": 16,
+              "act3_reached": 12,
+              "mean_fights": 14.5,
+              "final_family_jaccard": 0.3958333333333333,
+              "final_branch_jaccard": 0.16121031746031744,
+              "policy_pairs_with_different_final_families": 7,
+              "policy_pairs": 8,
+              "unique_final_families_count": 12,
+              "unique_final_family_builds": 12,
+              "policy_outcomes": {
+                "guard": {
+                  "wins": 7,
+                  "runs": 8
+                },
+                "knockback": {
+                  "wins": 3,
+                  "runs": 8
+                }
+              }
+            }
+          }
+        },
+        "expanded_six_totals": {
+          "baseline": {
+            "runs": 96,
+            "wins": 24,
+            "first_boss_reached": 95,
+            "first_boss_wins": 63,
+            "act2_reached": 63,
+            "act3_reached": 33,
+            "mean_policy_family_overlap": 0.2677579365079365,
+            "mean_policy_branch_overlap": 0.16148313492063493,
+            "policy_pairs_with_different_final_families": 44,
+            "policy_pairs": 48
+          },
+          "candidate": {
+            "runs": 96,
+            "wins": 19,
+            "first_boss_reached": 95,
+            "first_boss_wins": 55,
+            "act2_reached": 55,
+            "act3_reached": 26,
+            "mean_policy_family_overlap": 0.2238095238095238,
+            "mean_policy_branch_overlap": 0.14973544973544972,
+            "policy_pairs_with_different_final_families": 45,
+            "policy_pairs": 48
+          }
+        },
+        "all_seven_totals": {
+          "baseline": {
+            "runs": 112,
+            "wins": 32,
+            "first_boss_reached": 111,
+            "first_boss_wins": 79,
+            "act2_reached": 79,
+            "act3_reached": 45,
+            "mean_policy_family_overlap": 0.282780612244898,
+            "mean_policy_branch_overlap": 0.16144416099773243,
+            "policy_pairs_with_different_final_families": 51,
+            "policy_pairs": 56
+          },
+          "candidate": {
+            "runs": 112,
+            "wins": 29,
+            "first_boss_reached": 111,
+            "first_boss_wins": 71,
+            "act2_reached": 71,
+            "act3_reached": 38,
+            "mean_policy_family_overlap": 0.2483843537414966,
+            "mean_policy_branch_overlap": 0.151374716553288,
+            "policy_pairs_with_different_final_families": 52,
+            "policy_pairs": 56
+          }
+        },
+        "new_family_exposure": {
+          "breaker": {
+            "roots": {
+              "avalanche_maul": {
+                "offer_appearances": 11,
+                "offers_reward": 11,
+                "picks": 3,
+                "picks_reward": 3,
+                "combat_activations": 19,
+                "final_equipped_copies": 1,
+                "runs_offered": 6,
+                "runs_picked": 2
+              },
+              "fault_cleaver": {
+                "offer_appearances": 9,
+                "offers_starter": 6,
+                "offers_reward": 3,
+                "runs_offered": 9,
+                "runs_picked": 0
+              },
+              "fracture_driver": {
+                "offer_appearances": 9,
+                "offers_reward": 9,
+                "runs_offered": 6,
+                "runs_picked": 0
+              },
+              "thunder_roll": {
+                "offer_appearances": 12,
+                "offers_reward": 10,
+                "offers_starter": 2,
+                "runs_offered": 9,
+                "runs_picked": 0
+              }
+            },
+            "families_offered": 4,
+            "families_picked": 1,
+            "families_activated": 1,
+            "runs_with_new_offer": 15,
+            "runs_with_new_pick": 2
+          },
+          "hexwright": {
+            "roots": {
+              "gravity_exchange": {
+                "offer_appearances": 17,
+                "offers_reward": 15,
+                "picks": 4,
+                "picks_reward": 3,
+                "upgrades": 1,
+                "final_equipped_copies": 1,
+                "combat_activations": 31,
+                "offers_starter": 2,
+                "picks_starter": 1,
+                "runs_offered": 9,
+                "runs_picked": 2
+              },
+              "orbit_lance": {
+                "offer_appearances": 6,
+                "offers_reward": 6,
+                "runs_offered": 4,
+                "runs_picked": 0
+              },
+              "tether_shear": {
+                "offer_appearances": 7,
+                "offers_reward": 7,
+                "runs_offered": 6,
+                "runs_picked": 0
+              },
+              "twin_hex": {
+                "offer_appearances": 14,
+                "offers_starter": 6,
+                "offers_reward": 8,
+                "runs_offered": 10,
+                "runs_picked": 0
+              }
+            },
+            "families_offered": 4,
+            "families_picked": 1,
+            "families_activated": 1,
+            "runs_with_new_offer": 14,
+            "runs_with_new_pick": 2
+          },
+          "wayfarer": {
+            "roots": {
+              "ghost_return": {
+                "offer_appearances": 26,
+                "offers_starter": 6,
+                "picks": 10,
+                "picks_starter": 3,
+                "final_equipped_copies": 9,
+                "combat_activations": 98,
+                "offers_reward": 20,
+                "picks_reward": 7,
+                "runs_offered": 12,
+                "runs_picked": 6
+              },
+              "horizon_skip": {
+                "offer_appearances": 10,
+                "offers_reward": 8,
+                "offers_starter": 2,
+                "picks": 1,
+                "picks_reward": 1,
+                "final_equipped_copies": 1,
+                "combat_activations": 14,
+                "runs_offered": 8,
+                "runs_picked": 1
+              },
+              "mirror_procession": {
+                "offer_appearances": 19,
+                "offers_reward": 19,
+                "picks": 9,
+                "picks_reward": 9,
+                "upgrades": 2,
+                "final_equipped_copies": 4,
+                "combat_activations": 48,
+                "runs_offered": 9,
+                "runs_picked": 4
+              },
+              "phase_needle": {
+                "offer_appearances": 8,
+                "offers_reward": 8,
+                "runs_offered": 8,
+                "runs_picked": 0
+              }
+            },
+            "families_offered": 4,
+            "families_picked": 3,
+            "families_activated": 3,
+            "runs_with_new_offer": 16,
+            "runs_with_new_pick": 9
+          },
+          "cantor": {
+            "roots": {
+              "brass_crescendo": {
+                "offer_appearances": 50,
+                "offers_starter": 6,
+                "offers_reward": 44,
+                "picks": 27,
+                "picks_starter": 3,
+                "picks_reward": 24,
+                "upgrades": 10,
+                "final_equipped_copies": 6,
+                "combat_activations": 268,
+                "runs_offered": 13,
+                "runs_picked": 4
+              },
+              "marching_anthem": {
+                "offer_appearances": 15,
+                "offers_reward": 15,
+                "runs_offered": 9,
+                "runs_picked": 0
+              },
+              "resonance_bell": {
+                "offer_appearances": 28,
+                "offers_reward": 26,
+                "picks": 8,
+                "picks_reward": 7,
+                "upgrades": 2,
+                "combat_activations": 76,
+                "offers_starter": 2,
+                "picks_starter": 1,
+                "runs_offered": 14,
+                "runs_picked": 4
+              },
+              "sustaining_note": {
+                "offer_appearances": 14,
+                "offers_reward": 14,
+                "runs_offered": 10,
+                "runs_picked": 0
+              }
+            },
+            "families_offered": 4,
+            "families_picked": 2,
+            "families_activated": 2,
+            "runs_with_new_offer": 16,
+            "runs_with_new_pick": 7
+          },
+          "apothecary": {
+            "roots": {
+              "bloom_flask": {
+                "offer_appearances": 45,
+                "offers_reward": 43,
+                "picks": 26,
+                "picks_reward": 25,
+                "upgrades": 7,
+                "final_equipped_copies": 4,
+                "combat_activations": 177,
+                "offers_starter": 2,
+                "picks_starter": 1,
+                "runs_offered": 11,
+                "runs_picked": 6
+              },
+              "prism_tonic": {
+                "offer_appearances": 14,
+                "offers_reward": 14,
+                "runs_offered": 9,
+                "runs_picked": 0
+              },
+              "renewal_dart": {
+                "offer_appearances": 11,
+                "offers_starter": 6,
+                "offers_reward": 5,
+                "runs_offered": 10,
+                "runs_picked": 0
+              },
+              "vital_siphon": {
+                "offer_appearances": 12,
+                "offers_reward": 12,
+                "picks": 7,
+                "picks_reward": 7,
+                "upgrades": 1,
+                "final_equipped_copies": 3,
+                "combat_activations": 116,
+                "runs_offered": 3,
+                "runs_picked": 2
+              }
+            },
+            "families_offered": 4,
+            "families_picked": 2,
+            "families_activated": 2,
+            "runs_with_new_offer": 15,
+            "runs_with_new_pick": 8
+          },
+          "rune_smith": {
+            "roots": {
+              "keystone_blow": {
+                "offer_appearances": 12,
+                "offers_reward": 10,
+                "offers_starter": 2,
+                "picks": 3,
+                "picks_starter": 1,
+                "picks_reward": 2,
+                "upgrades": 1,
+                "final_equipped_copies": 1,
+                "combat_activations": 14,
+                "runs_offered": 5,
+                "runs_picked": 1
+              },
+              "lattice_bolt": {
+                "offer_appearances": 5,
+                "offers_reward": 5,
+                "runs_offered": 5,
+                "runs_picked": 0
+              },
+              "orbiting_sigil": {
+                "offer_appearances": 11,
+                "offers_reward": 11,
+                "runs_offered": 9,
+                "runs_picked": 0
+              },
+              "runic_repeater": {
+                "offer_appearances": 14,
+                "offers_starter": 6,
+                "offers_reward": 8,
+                "picks": 2,
+                "picks_reward": 2,
+                "final_equipped_copies": 1,
+                "combat_activations": 4,
+                "runs_offered": 12,
+                "runs_picked": 1
+              }
+            },
+            "families_offered": 4,
+            "families_picked": 2,
+            "families_activated": 2,
+            "runs_with_new_offer": 15,
+            "runs_with_new_pick": 2
+          }
+        },
+        "warden_first_act_control": {
+          "runs": 16,
+          "all_first_act_fights_identical": true,
+          "all_first_act_drafts_identical": true,
+          "all_first_boss_snapshots_identical": true,
+          "differing_pairs": [],
+          "comparisons": [
+            {
+              "seed": 1,
+              "policy": "guard",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 1,
+              "policy": "knockback",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 2,
+              "policy": "guard",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 2,
+              "policy": "knockback",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 3,
+              "policy": "guard",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 3,
+              "policy": "knockback",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 4,
+              "policy": "guard",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 4,
+              "policy": "knockback",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 5,
+              "policy": "guard",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 5,
+              "policy": "knockback",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 6,
+              "policy": "guard",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 6,
+              "policy": "knockback",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 7,
+              "policy": "guard",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 7,
+              "policy": "knockback",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 8,
+              "policy": "guard",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            },
+            {
+              "seed": 8,
+              "policy": "knockback",
+              "first_act_fights_identical": true,
+              "first_act_drafts_identical": true,
+              "first_boss_snapshot_identical": true
+            }
+          ]
+        }
+      }
+    },
+    "new_family_coverage": {
+      "offered_on_each_difficulty": 24,
+      "total_new_families": 24,
+      "selected_medium": 14,
+      "selected_hard": 11,
+      "selected_across_both": 15,
+      "selected_families_with_real_combat_activations": 15,
+      "never_selected_by_old_scorer": [
+        "fault_cleaver",
+        "fracture_driver",
+        "marching_anthem",
+        "orbiting_sigil",
+        "prism_tonic",
+        "renewal_dart",
+        "sustaining_note",
+        "thunder_roll",
+        "twin_hex"
+      ],
+      "notes": "This coverage counts the lead class starter/reward drafts, not shop stock, rejected rerolls or another hero's cards. All selected new families recorded real combat activations."
+    },
+    "interpretation": [
+      "The expanded six won 54/96 Medium runs versus 60/96 baseline, and 19/96 Hard runs versus 24/96 baseline. These tests do not demonstrate improved difficulty balance.",
+      "Mean paired-policy family overlap fell from 0.286 to 0.255 on Medium and 0.268 to 0.224 on Hard. Hexwright and Apothecary overlap increased on both difficulties, so diversity signals are mixed.",
+      "Warden first-act fights, drafts and first-boss snapshots are exactly unchanged across all 32 paired version comparisons. Its full-run results can change after recruiting expanded heroes.",
+      "Breaker and Hexwright first-act clears fell under the old scorer. Rune Smith remained 0/16 on Hard in both versions. These are targeted human-playtest priorities, not grounds for automatic broad buffs."
+    ],
+    "limits": [
+      "Only eight paired seeds per class per difficulty; no inference of human balance or statistical significance.",
+      "Old unchanged heuristics score existing direct damage/Guard/mark/range fields and do not understand new six_* persistent, geometry, triage, crossing or width mechanics. Low picks are policy blind spots as well as possible balance signals.",
+      "The audit starts with the full roster unlocked and evaluates lead classes, not fresh onboarding or naturally offered recruit kits/masteries.",
+      "Build diversity metrics include runs ending at different points, so lower overlap alone does not prove better viable late-game diversity.",
+      "Warden is a first-act negative control: subsequent recruited heroes and reward pools can legitimately differ, so full-run Warden wins are not an unchanged-system control.",
+      "Candidate audits were rerun on the final runtime after the stored-source retention and diagonal-ray geometry fixes; rendering and compact layout are verified separately."
+    ],
+    "scorer_limit": "The unchanged heuristic scores old direct damage, Guard, mark and range fields. It does not value the new six_* persistent, geometry, triage, crossing or width rules well; nine new families were never selected. Lower overlap also reflects different loss depths and does not by itself prove more viable late-game builds.",
+    "evidence": {
+      "comparison": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-model-d10d443ba04a49b6a9f581a5dcc21d99\\comparison.json",
+      "interpretation": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-model-d10d443ba04a49b6a9f581a5dcc21d99\\comparison-interpretation.txt",
+      "final_rerun_hashes": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-model-d10d443ba04a49b6a9f581a5dcc21d99\\final-geometry-comparison.json",
+      "reproducer": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-model-d10d443ba04a49b6a9f581a5dcc21d99\\compare_models.py"
+    }
+  },
+  "ui_method": {
+    "knowledge": "Informed implementation checks, not a blind first-time player report.",
+    "user_saves": "Separate isolated profile copies; user progression is untouched.",
+    "live_profile": "C:/Users/conne/AppData/Local/Temp/brass-six-live-7dae66edd86b4759941f4aa954df3539",
+    "interaction": "Live game controls only for these attempts; no forced live offers, wins or advancement.",
+    "coverage_limit": "Two informed live attempts are documented: a Hard Breaker loss and a complete Medium Cantor/Rune Smith victory. Only naturally acquired abilities were exercised live; all 216 forms and three-hero coverage have separate automated evidence. The final save resume, arrangement, boss and trophy drafts ran in the final exported package, without source fallback."
+  },
+  "ui_attempts": [
+    {
+      "hero": "Breaker",
+      "difficulty": "hard",
+      "seed": 2588309419,
+      "status": "defeat",
+      "result": "Cleared the first elite, healed at rest, then lost to the Tollkeeper.",
+      "stat_meta_or_masteries": "None.",
+      "observed_health": {
+        "after_elite": 61,
+        "after_rest_heal": 91,
+        "at_defeat": 0
+      },
+      "new_families_acquired": [
+        "Fault Cleaver",
+        "Thunder Roll",
+        "Fracture Driver"
+      ],
+      "observed_upgrade": "Fault Cleaver became Rivet Fault.",
+      "other_tile_noted": "Shoulder Check",
+      "relics": [
+        "Copper Compass",
+        "Broad Edge",
+        "Stepped Gear"
+      ],
+      "interpretation": "This is a real loss with a new displacement/Guard-fracture build. It supports testing and discoverability evidence, not a claim that the build is balanced or that Hard was beaten."
+    },
+    {
+      "hero": "Cantor",
+      "difficulty": "medium",
+      "seed": 3168835989,
+      "status": "victory",
+      "result": "Cleared both Medium acts: Bellmaker followed by Repairmaster. Recruited Rune Smith with the naturally offered Glyphwright kit; unlocked both heroes' masteries and earned 33 Marks.",
+      "stat_meta_or_masteries": "None.",
+      "observed_health": {
+        "after_first_boss": 79,
+        "before_final_boss_cantor": 97,
+        "before_final_boss_rune_smith": 93,
+        "victory_cantor": 97,
+        "victory_rune_smith": 93
+      },
+      "new_families_used": [
+        "Resonance Bell",
+        "Marching Anthem",
+        "Brass Crescendo",
+        "Keystone Blow",
+        "Runic Repeater"
+      ],
+      "observed_upgrades": [
+        "Resonance Bell became Iron Resonance at the smith.",
+        "A Rare Interrupting Anthem reward was upgraded to Epic Twilight Anthem at rest.",
+        "A third Epic reward combined into Legendary Anthem of the Horizon.",
+        "The Legendary Resonant Cathedral boss reward was dragged into the build.",
+        "Three Common Keystone Blows, including a reward, combined into Iron Keystone.",
+        "A Rare Twilight Repeater replaced the original Runic Repeater.",
+        "Iron Crescendo was equipped for the final boss; its four-slot placement slid neighboring tiles and stored Iron Resonance."
+      ],
+      "interaction_checks": [
+        "3x combat",
+        "Storage movement",
+        "Sequence nudge and rearrangement",
+        "Rest-site single-tile upgrade",
+        "Reward-driven three-copy combine",
+        "Dragged Legendary reward",
+        "Recruiting the new Glyphwright kit",
+        "Same-width swap moved Keystone Blow to the final five slots, firing at the loop endpoint",
+        "Paid rerolls charged 5 then 10 gold and displayed the next 20-gold price",
+        "A 4-slot crescendo displaced a 3-slot tile into storage and slid the other sequence tiles",
+        "Final package resumed the source-run checkpoint with 97/93 HP, 103 gold, relics and tile layouts intact",
+        "Final-package Legendary trophy drafts retained full text and advanced after each choice",
+        "Victory recap recorded Inscribed Brass Finale and Repeater Inscription and unlocked Cantor/Rune Smith masteries"
+      ],
+      "stored_not_fired": ["Lattice Bolt"],
+      "final_relics": ["Brass Metronome", "Longshot Prism", "Resonant Plate", "Guard Relay"],
+      "final_cantor_sequence": ["Echo Chime", "Resonant Cathedral", "Anthem of the Horizon", "Iron Crescendo"],
+      "final_rune_smith_sequence": ["Spark Anvil", "Twilight Repeater", "Iron Keystone"],
+      "interpretation": "This live victory demonstrates a viable support/heavy-strike pairing and useful order changes on one natural seed. It does not establish general class balance or substitute for blind onboarding tests."
+    }
+  ],
+  "findings": [
+    {
+      "status": "fixed",
+      "finding": "The automated pass caught source-credit, carrier, geometry, historical-anchor, compact-copy and legacy preparation issues; final focused and broad proofs now pass."
+    },
+    {
+      "status": "open_playtest_priority",
+      "finding": "Manually evaluate early Breaker and Hexwright survival and Rune Smith pacing. The unchanged heuristic underuses defining new mechanics, so its lower win rates are signals with important limits."
+    },
+    {
+      "status": "validated",
+      "finding": "The live Cantor/Rune Smith attempt cleared Medium at 97/93 HP after resuming in the isolated final export. Source and packed UI logs were empty; the Hard Breaker loss remains documented separately."
+    }
+  ],
+  "evidence": {
+    "feedback_headless": "C:/Users/conne/AppData/Local/Temp/brass-six-feedback-2948e46a336d461b9b7fabdcd8c1ffff",
+    "catalog": "C:/Users/conne/AppData/Local/Temp/brass-six-class-catalog-final-dab741b9f7434f0887dc7896817bcf18",
+    "native_work": "C:/Users/conne/AppData/Local/Temp/brass-six-native-3b463e0477d34b0a9e437b893d567a8d",
+    "model_comparison": "C:/Users/conne/AppData/Local/Temp/brass-six-model-d10d443ba04a49b6a9f581a5dcc21d99",
+    "broad_regression": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-broad-87b71af3557e449e95ddaa0491f33ef7",
+    "final_aggregate": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-broad-87b71af3557e449e95ddaa0491f33ef7\\aggregate.json",
+    "required_gpu_controls": {
+      "attack_signature_view_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\attack_signature_view_test-12c0bc87e4714100a184366aa826c8ed",
+      "combat_audio_runtime_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\combat_audio_runtime_test-249aeb1969a7427bae950ee14713b831",
+      "ronin_native_actions_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\ronin_native_actions_test-2fff3b2fd27e496f9d71aeda4b7bf293",
+      "six_class_visual_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\six_class_visual_test-110c577ab69c4f88b2dbf335c9637222",
+      "sprite_fusion_miss_view_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\sprite_fusion_miss_view_test-08202f11637f43fb9c3e8b8f4c3306ca",
+      "stellar_cinder_visual_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\stellar_cinder_visual_test-d7fc21c51498480e8f83b4e9c6115595",
+      "tile_animation_identity_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\tile_animation_identity_test-b581d915f0c446efab36300fcea8517a",
+      "tile_particle_contact_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\tile_particle_contact_test-2fc38395329e40bc83b1dc4308b1172a"
+    },
+    "compact_and_integration_gpu": {
+      "game_window_scale_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\game_window_scale_test-2cd49d6a42054e9cb9a3b8f4fb71684f",
+      "reward_shop_layout_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\reward_shop_layout_test-4a68c46bd2fd4d41a8c9f5db9595f1c7",
+      "six_class_integration_test": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-six-checks-e614794b2d424f74b04550279c4ba441\\six_class_integration_test-efd24b9f7ed54a0baf8ae8265b449bcd"
+    },
+    "live_profile": "C:/Users/conne/AppData/Local/Temp/brass-six-live-7dae66edd86b4759941f4aa954df3539"
+  }
+}

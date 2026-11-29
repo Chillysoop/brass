@@ -417,6 +417,8 @@ func _fit_battle_layout() -> void:
 	var content_height := size.y - arena_screen.get_theme_constant("margin_top") - arena_screen.get_theme_constant("margin_bottom")
 	var available := maxf(0.0, content_height - chrome)
 	var stage_minimum := maxf(160.0, combat_sidebar.get_combined_minimum_size().y if combat_sidebar.visible else 0.0)
+	if is_instance_valid(frontier_screen):
+		stage_minimum = maxf(stage_minimum, frontier_screen.tile_reward_minimum_height())
 	if storage_screen.visible and not storage_screen._docked:
 		var storage_chrome: float = storage_screen._frame.get_combined_minimum_size().y - storage_screen._grid.get_combined_minimum_size().y
 		stage_minimum = maxf(stage_minimum, storage_chrome + storage_screen._tile_row_size.y + 4.0)

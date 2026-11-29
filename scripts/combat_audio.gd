@@ -11,7 +11,17 @@ const DEFAULT_VOLUME := 55
 const SETTINGS_PATH := "user://combat-audio.cfg"
 const SOUNDS := ["blade_swish", "blade_heavy", "rifle_shot", "volley_shot", "flame_whoosh", "flame_burst",
 	"metal_impact", "body_impact", "heavy_impact", "shield_block", "ward_gain", "critical", "teleport",
-	"dash", "tether", "heal", "charge_metal", "charge_magic", "burn_tick", "double_shot", "volley_four", "volley_five", "volley_six"]
+	"dash", "tether", "heal", "charge_metal", "charge_magic", "burn_tick", "double_shot", "volley_four", "volley_five", "volley_six",
+	"seismic_swing", "fracture_crack", "gravity_weave", "orbit_chime", "veil_cut", "veil_wisp",
+	"brass_crescendo", "choral_note", "tonic_chime", "siphon_draw", "flask_bloom", "rune_hammer", "sigil_spark"]
+const CLASS_RELEASES := {
+	"fault_cleaver": "seismic_swing", "fracture_driver": "fracture_crack", "thunder_roll": "seismic_swing", "avalanche_maul": "fracture_crack",
+	"twin_hex": "gravity_weave", "orbit_lance": "orbit_chime", "gravity_exchange": "gravity_weave", "tether_shear": "orbit_chime",
+	"ghost_return": "veil_cut", "horizon_skip": "veil_wisp", "phase_needle": "veil_cut", "mirror_procession": "veil_wisp",
+	"brass_crescendo": "brass_crescendo", "sustaining_note": "choral_note", "resonance_bell": "choral_note", "marching_anthem": "brass_crescendo",
+	"renewal_dart": "tonic_chime", "vital_siphon": "siphon_draw", "prism_tonic": "tonic_chime", "bloom_flask": "flask_bloom",
+	"runic_repeater": "sigil_spark", "orbiting_sigil": "sigil_spark", "keystone_blow": "rune_hammer", "lattice_bolt": "sigil_spark",
+}
 const FIRE_ROOTS := ["cinder_dash", "ember_chain", "furnace_orb", "pyreheart", "cinder_brand", "wildfire_globe", "sear",
 	"furnace_burst", "cinder_wave", "watchfire", "short_fuse"]
 const VOLLEY_ROOTS := ["slipstream_volley", "scattershot", "crossfire", "meteor_volley", "ghost_volley"]
@@ -149,6 +159,10 @@ func present(units: Array, events: Array, cues: Array, tick: int, clips: Array =
 				_preparations[str(unit.id)] = key
 				_append(planned, preparation.sound, str(unit.id), tick, 1, -12.0, true)
 	for cue: Dictionary in cues:
+		# A persistent link or sigil can answer another attack without its
+		# original hero swinging or cancelling a newly preparing ability.
+		if cue.get("six_supplemental", false):
+			continue
 		_stop_preparation(str(cue.actor))
 		var profile := _profile(cue)
 		var sound := _release_sound(str(cue.tile), profile, int(cue.get("volley_hits_landed", -1)))
@@ -221,6 +235,8 @@ func _release_sound(tile_id: String, profile: Dictionary, landed_shots := -1) ->
 	var base: String = spec.get("base_tile", tile_id)
 	var style: String = profile.get("style", "slash")
 	var width := int(spec.get("width", 2))
+	if CLASS_RELEASES.has(base):
+		return CLASS_RELEASES[base]
 	if base in FIRE_ROOTS or int(spec.get("ember_damage", 0)) > 0 or int(spec.get("burn", 0)) > 0:
 		return "flame_burst" if width >= 4 else "flame_whoosh"
 	if base in VOLLEY_ROOTS or int(spec.get("volley_hits", 1)) > 1:

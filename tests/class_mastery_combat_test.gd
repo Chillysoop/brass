@@ -10,7 +10,7 @@ func _initialize() -> void:
 	var ids := {}
 	for hero_id: String in ArenaSim.HERO_CLASSES:
 		var options := ClassMasteries.options(hero_id)
-		_check(options.size() == (4 if hero_id in ["duelist", "starshot", "cinder_mage"] else 2), "%s has the expected mastery choices." % hero_id)
+		_check(options.size() == (2 if hero_id in ["warden", "bulwark", "lancer"] else 4), "%s has the expected mastery choices." % hero_id)
 		for option: Dictionary in options:
 			_check(not ids.has(option.id) and ClassMasteries.belongs_to(hero_id, option.id),
 				"%s has a unique ID belonging to %s." % [option.label, hero_id])

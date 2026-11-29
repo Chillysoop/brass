@@ -2533,6 +2533,583 @@
         }
       ],
       "path": "res://assets/sprite_fusion/animations/hero_cinder_mage_cinder_orb.png"
+    },
+    {
+      "name": "hero:breaker:six_drive_pose",
+      "request_id": "req_47da860f-f950-4dca-9dc4-5861a1781b87",
+      "operation": "edit",
+      "prompt": "Change only the pose. Lower into a compact forward-driving boxing stance, one brass gauntlet close to the cheek and the other drawn back at the waist. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "d52cf51b314b433c4beb393778f505f760928a071d4b525f36b35fe2c377b315",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "d3e3c81e-85b8-4562-9d56-64f5175e6a7b",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/d3e3c81e-85b8-4562-9d56-64f5175e6a7b/image.png?v=1795920352655"
+        },
+        {
+          "index": 1,
+          "asset_id": "0785eae1-4ae2-4436-9e85-bcb671f4ae8f",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/0785eae1-4ae2-4436-9e85-bcb671f4ae8f/image.png?v=1795920353163"
+        }
+      ]
+    },
+    {
+      "name": "hero:breaker:six_cleave_pose",
+      "request_id": "req_e8cedabe-b659-4d2d-9593-6a87753d8490",
+      "operation": "edit",
+      "prompt": "Change only the pose. Plant the feet wide and coil the torso with both enormous brass gauntlets held to the rear shoulder, ready for a broad horizontal two-arm sweeping punch. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "d52cf51b314b433c4beb393778f505f760928a071d4b525f36b35fe2c377b315",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "30e044f9-637f-4159-930f-b4034d39a176",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/30e044f9-637f-4159-930f-b4034d39a176/image.png?v=1795920347886"
+        },
+        {
+          "index": 1,
+          "asset_id": "81dc330e-3ef1-444f-a3c2-2cb60b345832",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/81dc330e-3ef1-444f-a3c2-2cb60b345832/image.png?v=1795920348594"
+        }
+      ]
+    },
+    {
+      "name": "hero:hexwright:six_link_pose",
+      "request_id": "req_7fa7500a-93ad-4341-9db3-c7beee79c162",
+      "operation": "edit",
+      "prompt": "Change only the pose. Hold the staff securely in one hand, extend the free hand forward with two spread fingers and a bent elbow, ready to bind two distant targets. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "c53da1f82fd834988e5fe1392df125a40460e3e5925ba4f170c83047ce37922e",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "956ad885-ca95-46cb-a15a-b0cb2db8c0be",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/956ad885-ca95-46cb-a15a-b0cb2db8c0be/image.png?v=1795920351174"
+        },
+        {
+          "index": 1,
+          "asset_id": "6bd14518-f314-4f8f-8576-d52da856adb7",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/6bd14518-f314-4f8f-8576-d52da856adb7/image.png?v=1795920351703"
+        }
+      ]
+    },
+    {
+      "name": "hero:hexwright:six_exchange_pose",
+      "request_id": "req_5aecc633-7457-4590-bad5-cc451b40077c",
+      "operation": "edit",
+      "prompt": "Change only the pose. Plant the staff vertically beside the body and hold the free palm across the chest, ready for a forceful sideways casting sweep. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "c53da1f82fd834988e5fe1392df125a40460e3e5925ba4f170c83047ce37922e",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "b5d40199-2334-403e-bfeb-a74fb942a477",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/b5d40199-2334-403e-bfeb-a74fb942a477/image.png?v=1795920434480"
+        },
+        {
+          "index": 1,
+          "asset_id": "8f76c569-f5d4-4379-a294-77160f20ddaa",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/8f76c569-f5d4-4379-a294-77160f20ddaa/image.png?v=1795920435039"
+        }
+      ]
+    },
+    {
+      "name": "hero:wayfarer:six_procession_pose",
+      "request_id": "req_7f52e8d3-effd-4bd0-99db-0d753f1c8084",
+      "operation": "edit",
+      "prompt": "Change only the pose. Hold the brass lantern low and forward, lift the free palm beside the face, bend the knees in a light ready-to-blink stance. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "c3ae3b3f38a6b39ff99588a3a97617db82d8c253f53618c1d5b20441d8d69708",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "18015d27-7ae9-4965-8eb5-41cf57a18ff3",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/18015d27-7ae9-4965-8eb5-41cf57a18ff3/image.png?v=1795920433182"
+        },
+        {
+          "index": 1,
+          "asset_id": "191b945e-c8c5-4dd4-b684-369555d0c4e6",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/191b945e-c8c5-4dd4-b684-369555d0c4e6/image.png?v=1795920433783"
+        }
+      ]
+    },
+    {
+      "name": "hero:wayfarer:six_return_pose",
+      "request_id": "req_d4478cef-33c6-4a75-b5a6-1f5d11ecb9b1",
+      "operation": "edit",
+      "prompt": "Change only the pose. Keep the brass lantern in one hand, lower into a poised sideways stance with the free palm drawn near the shoulder, ready for a nimble phase strike. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "c3ae3b3f38a6b39ff99588a3a97617db82d8c253f53618c1d5b20441d8d69708",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "8102e3b0-be27-491d-886d-65f544e65bab",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/8102e3b0-be27-491d-886d-65f544e65bab/image.png?v=1795920435192"
+        },
+        {
+          "index": 1,
+          "asset_id": "0753ad0c-1b31-47e0-9dcf-9c9b7ad81819",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/0753ad0c-1b31-47e0-9dcf-9c9b7ad81819/image.png?v=1795920435852"
+        }
+      ]
+    },
+    {
+      "name": "hero:cantor:six_crescendo_pose",
+      "request_id": "req_270cdadb-867a-47de-abf9-4ce1a39eb8be",
+      "operation": "edit",
+      "prompt": "Change only the pose. Lift both brass handbells near the shoulders and bend the elbows, ready for a powerful ringing gesture. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "73af2766525b95b14639fe5a00fccb89968594d3fb03aa7eca2dde0c46fe770c",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "bb5daef6-0573-404c-bad0-5cf7bb02f699",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/bb5daef6-0573-404c-bad0-5cf7bb02f699/image.png?v=1795920482247"
+        },
+        {
+          "index": 1,
+          "asset_id": "882b54b5-37da-4c1e-98b4-6d345c7dd1c7",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/882b54b5-37da-4c1e-98b4-6d345c7dd1c7/image.png?v=1795920482931"
+        }
+      ]
+    },
+    {
+      "name": "hero:cantor:six_sustain_pose",
+      "request_id": "req_7d50bc0f-0609-4498-9421-cd57b621eed0",
+      "operation": "edit",
+      "prompt": "Change only the pose. Hold one brass bell raised above the shoulder and the second near the chest, with a steady upright conducting stance. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "73af2766525b95b14639fe5a00fccb89968594d3fb03aa7eca2dde0c46fe770c",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "e419c47b-840c-45f1-a223-19e99a01f1be",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/e419c47b-840c-45f1-a223-19e99a01f1be/image.png?v=1795920478722"
+        },
+        {
+          "index": 1,
+          "asset_id": "346ff278-1f5e-4887-b622-529b1ecc1696",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/346ff278-1f5e-4887-b622-529b1ecc1696/image.png?v=1795920479341"
+        }
+      ]
+    },
+    {
+      "name": "hero:apothecary:six_dart_pose",
+      "request_id": "req_9e50e48b-23b4-4312-a4af-238b47a45d11",
+      "operation": "edit",
+      "prompt": "Change only the pose. Keep the staff and hanging lantern held securely in one hand, hold a tiny brass medical dart between the fingers of the free hand beside the shoulder, poised to throw. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "42857c76dd2aecf539031cc12250661b6ce62de62e7d2535176eff61b1263890",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "216c1275-03b2-4712-8f96-fc90e64621a5",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/216c1275-03b2-4712-8f96-fc90e64621a5/image.png?v=1795920483808"
+        },
+        {
+          "index": 1,
+          "asset_id": "87cf8701-ea5a-4174-918d-88cffc666d20",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/87cf8701-ea5a-4174-918d-88cffc666d20/image.png?v=1795920484402"
+        }
+      ]
+    },
+    {
+      "name": "hero:apothecary:six_bloom_pose",
+      "request_id": "req_7b873219-96b8-4890-9f12-c995f14b0323",
+      "operation": "edit",
+      "prompt": "Change only the pose. Keep the staff and lantern in one hand, raise a small round potion flask in the free hand above the shoulder, ready to toss it underhand. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "42857c76dd2aecf539031cc12250661b6ce62de62e7d2535176eff61b1263890",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "16dd8ac6-3e5e-40ca-b132-982fa689e39b",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/16dd8ac6-3e5e-40ca-b132-982fa689e39b/image.png?v=1795920526668"
+        },
+        {
+          "index": 1,
+          "asset_id": "e8d24ded-c497-4700-b5a4-89d8f2d45589",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/e8d24ded-c497-4700-b5a4-89d8f2d45589/image.png?v=1795920527279"
+        }
+      ]
+    },
+    {
+      "name": "hero:rune_smith:six_inscribe_pose",
+      "request_id": "req_bb56a94b-03b2-4247-a898-1c14b64d64a4",
+      "operation": "edit",
+      "prompt": "Change only the pose. Brace the golden runic hammer horizontally at chest height and hold the free fingers near its face, ready to inscribe it. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "06ad663843f891c2f7e98220c33c1bd4a5adbc8164f78abb4ce02525703e3a28",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "1994b710-714e-4c35-b87c-9d146ea15df1",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/1994b710-714e-4c35-b87c-9d146ea15df1/image.png?v=1795920533948"
+        },
+        {
+          "index": 1,
+          "asset_id": "2b50badb-83a0-437d-8027-96ed055b7b50",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/2b50badb-83a0-437d-8027-96ed055b7b50/image.png?v=1795920534578"
+        }
+      ]
+    },
+    {
+      "name": "hero:rune_smith:six_keystone_pose",
+      "request_id": "req_00d0dbe0-ec62-4787-aac7-02ebb9906f27",
+      "operation": "edit",
+      "prompt": "Change only the pose. Raise the golden runic hammer beside the head, extend the free hand forward to balance and plant both armored feet in a wide smithing stance. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "06ad663843f891c2f7e98220c33c1bd4a5adbc8164f78abb4ce02525703e3a28",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "73f5dbe0-4a61-43ba-a1a3-1444c0dedcb6",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/73f5dbe0-4a61-43ba-a1a3-1444c0dedcb6/image.png?v=1795920530736"
+        },
+        {
+          "index": 1,
+          "asset_id": "8b3931fb-4a27-41cf-ad63-9a4fcb1cfa51",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/8b3931fb-4a27-41cf-ad63-9a4fcb1cfa51/image.png?v=1795920531335"
+        }
+      ]
+    },
+    {
+      "name": "hero:breaker:six_cleave",
+      "request_id": "req_84d31f72-c67d-44ef-a8b9-df1e4058c6fc",
+      "operation": "animate",
+      "prompt": "Uncoil into one enormous horizontal sweeping gauntlet strike from the torso, with a planted pivot and both arms following through, then recover. This is a broad cleaving swing, not an overhead ground punch. One complete action, followed by recovery; do not loop. No camera movement. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "af04e0a027c48ed17a567f64f8a8c9c0862cffd7262608bc3797fadbd892ce37",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "cc3f38c8-cf95-49b2-bdd6-b152d85038a0",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/cc3f38c8-cf95-49b2-bdd6-b152d85038a0/animation.webp?v=1795920699532"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_breaker_six_cleave.png"
+    },
+    {
+      "name": "hero:breaker:six_drive",
+      "request_id": "req_71c73cc6-8f75-48b8-86fa-33b211dc9902",
+      "operation": "animate",
+      "prompt": "Compress both knees, thrust the rear brass gauntlet straight forward with a powerful short driving step, then retract the fist and settle into the same stance. One heavy mechanical body punch with visible recoil. One complete action, followed by recovery; do not loop. No camera movement. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "1f49359642dd4487680f25d5548c75ce30d288342ea4b00cf9aed4baaba6160f",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "6a202a11-a171-4163-9fbb-ccdd0a2cbb4e",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/6a202a11-a171-4163-9fbb-ccdd0a2cbb4e/animation.webp?v=1795920710487"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_breaker_six_drive.png"
+    },
+    {
+      "name": "hero:hexwright:six_link",
+      "request_id": "req_b60fbad7-51dc-427d-ad62-01199e735b15",
+      "operation": "animate",
+      "prompt": "Extend two fingers of the free hand, draw a small horizontal figure-eight gesture across the body, then close the fingers into a precise binding gesture and recover. Keep the staff in the other hand. The body and casting fingers carry the action. One complete action, followed by recovery; do not loop. No camera movement. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "8726ad6969e0cc9f85e58eb6e4f05928103a35870e93434e78f1f12d5ec7efa7",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "8d42557b-f36b-45d7-8b8f-549a98535aba",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/8d42557b-f36b-45d7-8b8f-549a98535aba/animation.webp?v=1795920722245"
+        }
+      ],
+      "selection": "Not installed; quality retry replaced subtle binding gesture or unsolicited overhead swing."
+    },
+    {
+      "name": "hero:hexwright:six_exchange",
+      "request_id": "req_bd024342-891a-4c10-b7e9-26d881b59f66",
+      "operation": "animate",
+      "prompt": "Pivot at the hips, sweep the staff and open palm sideways across the body, then snap the palm back toward the chest and recover. One lateral gravity-transposition casting action with a clear planted stance. One complete action, followed by recovery; do not loop. No camera movement. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "061daf6c69b5fcfc03fed07193b969d6f01fb592c631fedf181a29eaddc6007d",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "56e612f2-92a4-46ee-81a4-15780bc15d0f",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/56e612f2-92a4-46ee-81a4-15780bc15d0f/animation.webp?v=1795920751619"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_hexwright_six_exchange.png"
+    },
+    {
+      "name": "hero:wayfarer:six_return",
+      "request_id": "req_cd566c25-71bb-4fe5-9612-8b7981ccefbd",
+      "operation": "animate",
+      "prompt": "Make one nimble planted side step and sharp open-palm phase strike, pivot back across the original stance, then recover facing the same direction. Keep the lantern attached and cloak movement visible. No disappearance or actual travel across the canvas. One complete action, followed by recovery; do not loop. No camera movement. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "a7f3ddcc96034da30f379ae17bc76593c9aa1a733db90fc69cdf5feab062b833",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "6fb692b7-b1d1-4161-a334-b1e9977a4b40",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/6fb692b7-b1d1-4161-a334-b1e9977a4b40/animation.webp?v=1795920762341"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_wayfarer_six_return.png"
+    },
+    {
+      "name": "hero:wayfarer:six_procession",
+      "request_id": "req_6e85d3bc-a319-4c63-a30b-73d1ec4960c8",
+      "operation": "animate",
+      "prompt": "Draw the lantern hand back, perform one quick forward-leaning palm thrust with a flowing cloak turn, then settle into an alert arrival pose and recover. Smooth arms and planted footwork; no disappearance or translated position. One complete action, followed by recovery; do not loop. No camera movement. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "4c8d68e0f2988b7cbe238bde59d25c1a698380f3188c347061d6e03c02d7362f",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "ab30082a-ec49-446f-bc95-9c81585af7dc",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/ab30082a-ec49-446f-bc95-9c81585af7dc/animation.webp?v=1795920750969"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_wayfarer_six_procession.png"
+    },
+    {
+      "name": "hero:cantor:six_crescendo",
+      "request_id": "req_52190f3d-0ef5-49e0-89af-a1583d7d315c",
+      "operation": "animate",
+      "prompt": "Drive both bells forward together in a forceful accented ringing gesture, lean the torso with the bells, then pull them back and recover. A distinct offensive ringing movement, with visible wrist and sleeve motion. One complete action, followed by recovery; do not loop. No camera movement. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "3f66713374bb433a4efa1aa9575884decbc918e193c20e8e33fe4ef0d344d0b3",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "f5969088-8f19-4eb6-b38c-fd17815a3ad0",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/f5969088-8f19-4eb6-b38c-fd17815a3ad0/animation.webp?v=1795920776520"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_cantor_six_crescendo.png"
+    },
+    {
+      "name": "hero:cantor:six_sustain",
+      "request_id": "req_39491832-eec4-4df4-9ff1-a8b7e5f498d8",
+      "operation": "animate",
+      "prompt": "Raise the higher bell in a graceful arc, guide the other bell across the chest as though conducting a sustained hymn, then return both arms to the prepared stance. A deliberate flowing supportive gesture with clear robes and arm motion. One complete action, followed by recovery; do not loop. No camera movement. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "a2c81b041d3e7fdfc8a97d33ab2182d2a1818bc88601132556088af375db136f",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "6514baa1-fe3b-410c-94b6-a878ce31a3e6",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/6514baa1-fe3b-410c-94b6-a878ce31a3e6/animation.webp?v=1795920781318"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_cantor_six_sustain.png"
+    },
+    {
+      "name": "hero:apothecary:six_dart",
+      "request_id": "req_0ea927a1-9127-41d9-ba46-4783fb303f03",
+      "operation": "animate",
+      "prompt": "Draw the free dart hand back, flick one small dart forward from the fingers with a crisp elbow extension, then return the hand to the belt and recover. Keep the staff, lantern and green traveling clothes intact. One precise dart throw. One complete action, followed by recovery; do not loop. No camera movement. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "e071c173d1483b3b639a98fdeadd58e6b7e4de222c42e3d1af5cd9c895d5a6d7",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "58875b20-735a-49ba-b700-d6ed911d8082",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/58875b20-735a-49ba-b700-d6ed911d8082/animation.webp?v=1795920786164"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_apothecary_six_dart.png"
+    },
+    {
+      "name": "hero:apothecary:six_bloom",
+      "request_id": "req_3ba17895-fae7-4a0a-85cf-8c8fbc1bd8cc",
+      "operation": "animate",
+      "prompt": "Lower the flask hand through a small winding arc, toss the single potion flask forward with a deliberate underhand swing, then catch the balance and recover. Keep the staff steady and show a readable release palm. One flask toss only. One complete action, followed by recovery; do not loop. No camera movement. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "cb44ea408163a2d5b16c03c0fca19ffd35b4daa52c24285e97e454c255aea9c7",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "6d91021c-f04e-4368-8829-1ae99170859c",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/6d91021c-f04e-4368-8829-1ae99170859c/animation.webp?v=1795920805194"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_apothecary_six_bloom.png"
+    },
+    {
+      "name": "hero:rune_smith:six_inscribe",
+      "request_id": "req_d7238db7-d070-4b22-ac11-8b386448cd7b",
+      "operation": "animate",
+      "prompt": "Trace a small circular inscription on the hammer face with the free fingers, roll the hammer wrist forward to present its face, then draw the hammer back and recover. A precise smithing cast, not an overhead strike. One complete action, followed by recovery; do not loop. No camera movement. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "e8bd3f80d351b44409a6a5f266e7b0939a6ea2254f857c9466326d47fb6bd2ad",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "7167b0ab-7607-458f-92d6-fdc8a76f6969",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/7167b0ab-7607-458f-92d6-fdc8a76f6969/animation.webp?v=1795920805110"
+        }
+      ],
+      "selection": "Not installed; quality retry replaced subtle binding gesture or unsolicited overhead swing."
+    },
+    {
+      "name": "hero:rune_smith:six_keystone",
+      "request_id": "req_5afca1b7-5277-41ea-bdd6-095157bc7f15",
+      "operation": "animate",
+      "prompt": "Draw the runic hammer behind the shoulder, rotate the hips into one heavy diagonal downward hammer strike, plant the hammer momentarily low in front, then lift it back and recover. Distinct shoulder, elbow and torso motion with both feet grounded. One complete action, followed by recovery; do not loop. No camera movement. Preserve the exact original hero, recognizable face, clothes, equipment, pixel grid, palette and right-facing direction. Genuine crisp pixel art. Transparent background, no text, no scenic objects, no large spell effects or energy trails. Keep the complete body and equipment inside the roomy 128 by 128 canvas with feet near the bottom.",
+      "inputs": [
+        {
+          "source_sha256": "dd198d2b4676f87b58b9d6e30e1f5831dbd8f36e4e2f379856e1d6a4ad74d964",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "8ffc6980-fc61-4310-bda4-e293765af679",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/8ffc6980-fc61-4310-bda4-e293765af679/animation.webp?v=1795920818249"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_rune_smith_six_keystone.png"
+    },
+    {
+      "name": "hero:hexwright:six_link_v2",
+      "request_id": "req_cf01d1f4-ac84-417e-8cd7-418eea917ef0",
+      "operation": "animate",
+      "prompt": "One deliberate large two-phase binding cast. Start in the pictured pose, visibly lean and twist the torso back as the free forearm sweeps in toward the chest, then extend that arm powerfully forward with two fingers spread and recover. Keep the staff planted in the other hand. Visible shoulder, elbow, torso and robe movement; a whole physical gesture rather than only finger motion. Only one cast, no loop, no beam, no projectiles, no geometric glow rings. Preserve the exact character, clothes, palette and right-facing direction. Complete body inside the transparent128pixelcanvas; no travel across frame.",
+      "inputs": [
+        {
+          "source_sha256": "8726ad6969e0cc9f85e58eb6e4f05928103a35870e93434e78f1f12d5ec7efa7",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "6287fff0-e894-405d-b0f3-05da3deacb0b",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/6287fff0-e894-405d-b0f3-05da3deacb0b/animation.webp?v=1795920908080"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_hexwright_six_link.png"
+    },
+    {
+      "name": "hero:rune_smith:six_inscribe_v2",
+      "request_id": "req_fa39f325-acad-41a4-8d19-886a142c893c",
+      "operation": "animate",
+      "prompt": "One physical inscription gesture, NOT an attack swing. Keep the runic hammer horizontal in front throughout. Use the free fingertips to trace a wide circle directly over the hammer face, rotate the shoulders and lean back, then thrust the horizontal hammer face forward a short distance and recover. Both arms and wrists visibly move. Never lift the hammer overhead, never swing it, never hit the ground. No spark projectiles, slash trails, arcs or large magic effects. One complete gesture followed by recovery, not a loop. Preserve the exact character, palette, right-facing direction and every attached part. Complete body in transparent128pixelcanvas.",
+      "inputs": [
+        {
+          "source_sha256": "e8bd3f80d351b44409a6a5f266e7b0939a6ea2254f857c9466326d47fb6bd2ad",
+          "preparation": "reviewed native pose padded on transparent128canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "0a98cde7-59b2-44d5-a6f8-7b7be06bc242",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/0a98cde7-59b2-44d5-a6f8-7b7be06bc242/animation.webp?v=1795920916173"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_rune_smith_six_inscribe.png"
     }
-  ]
+  ],
+  "six_class_expansion_2026_11_28": {
+    "credits_used": 390,
+    "remaining_credits": 3018,
+    "new_native_sheets": 12,
+    "source_frames_reviewed": 168,
+    "runtime_frames": 138,
+    "quality_retries": 2,
+    "frame_selection": "Three actions exclude airborne or unsolicited swing frames so preparation and contact stay exact."
+  }
 }

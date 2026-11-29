@@ -83,12 +83,14 @@ static func _beat_stat(beats: int, extent: int) -> HBoxContainer:
 
 static func tile_corner_stat(spec: Dictionary) -> Dictionary:
 	var amounts := {"attack": tile_attack_damage(spec), "guard": _tile_guard(spec),
-		"heal": int(spec.get("heal", 0)), "burn": int(spec.get("ember_burn_damage", 0))}
+		"heal": int(tile_heal_info(spec).get("amount", 0)), "burn": int(spec.get("ember_burn_damage", 0))}
 	for id: String in amounts:
 		if amounts[id] > 0:
 			var metric := {"id": id, "amount": amounts[id]}
 			if id == "attack":
 				metric["detail"] = tile_attack_detail(spec)
+			elif id == "heal":
+				metric["detail"] = tile_heal_info(spec).get("detail", "")
 			return metric
 	return {}
 
@@ -135,6 +137,26 @@ static func _tile_guard(spec: Dictionary) -> int:
 	return 0
 
 
+static func tile_heal_info(spec: Dictionary) -> Dictionary:
+	if int(spec.get("six_triage_budget", 0)) > 0:
+		return {"amount": int(spec.six_triage_budget),
+			"detail": "Share up to %d total healing among living heroes, starting with the most injured. See the description for overflow Guard." % spec.six_triage_budget}
+	if int(spec.get("six_renewal_heal", 0)) > 0:
+		return {"amount": int(spec.six_renewal_heal),
+			"detail": "Restore up to %d health before a successful shot to the living hero missing the most health. Unused healing adds opening damage, up to %d." % [spec.six_renewal_heal, spec.six_renewal_overheal_cap]}
+	if int(spec.get("six_siphon_cap", 0)) > 0:
+		return {"amount": int(spec.six_siphon_cap),
+			"detail": "Healing is %d%% of actual opening HP damage, up to %d. Blocked or excess damage cannot create healing." % [roundi(float(spec.six_siphon_ratio) * 100.0), spec.six_siphon_cap]}
+	if int(spec.get("six_note_heal", 0)) > 0:
+		return {"amount": int(spec.six_note_heal),
+			"detail": "The next %d eligible primary hits restore up to %d health each before the note expires." % [spec.six_note_hits, spec.six_note_heal]}
+	if int(spec.get("six_bloom_heal", 0)) > 0:
+		return {"amount": int(spec.six_bloom_heal),
+			"detail": "Base healing: %d for heroes near impact. Enemies actually damaged by this cast add healing, as described on the flask." % spec.six_bloom_heal}
+	var heal := int(spec.get("heal", 0))
+	return {"amount": heal, "detail": "Restores up to %d health." % heal}
+
+
 static func tile_stats(spec: Dictionary, extent := 16) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.name = "TileStats"
@@ -151,9 +173,10 @@ static func tile_stats(spec: Dictionary, extent := 16) -> HBoxContainer:
 	if guard > 0:
 		var detail := "%d Guard on hit." % guard if spec.has("guard_on_hit") else "Guard: %d. See the tile description for recipients and conditions." % guard
 		row.add_child(stat("guard", str(guard), extent, detail))
-	var heal := int(spec.get("heal", 0))
+	var healing := tile_heal_info(spec)
+	var heal := int(healing.amount)
 	if heal > 0:
-		row.add_child(stat("heal", str(heal), extent, "Restores up to %d health." % heal))
+		row.add_child(stat("heal", str(heal), extent, healing.detail))
 	var burn := int(spec.get("ember_burn_damage", 0))
 	if burn > 0:
 		var beats := int(spec.get("ember_burn_ticks", 0))

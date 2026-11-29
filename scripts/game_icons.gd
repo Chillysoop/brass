@@ -354,6 +354,11 @@ static func tile_stats(spec: Dictionary) -> String:
 		var volley := int(spec.get("volley_hits", 1)) > 1
 		var hits := maxi(1, int(spec.get("volley_hits" if volley else "slash_hits", 1)))
 		stats.append("%d damage across %d %s" % [damage, hits, "rounds" if volley else "slashes"] if hits > 1 else "%d damage" % damage)
+	if spec.has("six_kind"):
+		var healing := CombatIcons.tile_heal_info(spec)
+		if int(healing.amount) > 0:
+			stats.append("%d HP total healing budget" % int(healing.amount) if spec.has("six_triage_budget")
+				else "Up to %d HP per healing effect" % int(healing.amount))
 	return " · ".join(stats)
 
 
@@ -366,6 +371,8 @@ static func critical_tooltip(tile_id: String, hero_id := "") -> String:
 	var slash_note := " Only the first slash rolls for a critical hit." if int(ArenaSim.TILES.get(tile_id, {}).get("slash_hits", 1)) > 1 else ""
 	if int(ArenaSim.TILES.get(tile_id, {}).get("volley_hits", 1)) > 1:
 		slash_note = " Only the first round rolls for a critical hit; later rounds deal their listed fixed damage."
+	if ArenaSim.TILES.get(tile_id, {}).has("six_kind"):
+		slash_note = " Only the primary hit rolls for a critical hit. Supplemental links, echoes and sigils do not repeat primary bonuses."
 	if near != far:
 		return ("%d%% critical chance, rising to %d%% beyond %d range. Critical hits deal %s× damage before defenses." % [
 			near, far, int(ArenaSim.PRECISION_BONUS_RANGE), multiplier]) + slash_note

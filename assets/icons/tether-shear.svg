@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><defs>
+<linearGradient id="brass" x2="1" y2="1"><stop stop-color="#fff0ae"/><stop offset=".5" stop-color="#dca15b"/><stop offset="1" stop-color="#835438"/></linearGradient>
+<linearGradient id="steel" x2="1" y2="1"><stop stop-color="#effaff"/><stop offset=".5" stop-color="#91baca"/><stop offset="1" stop-color="#4b6e82"/></linearGradient>
+<linearGradient id="violet" x2="1" y2="1"><stop stop-color="#efe0ff"/><stop offset=".55" stop-color="#ab81d3"/><stop offset="1" stop-color="#5d497c"/></linearGradient>
+<linearGradient id="green" x2="0" y2="1"><stop stop-color="#d8ffce"/><stop offset=".5" stop-color="#7fcbb2"/><stop offset="1" stop-color="#397f7c"/></linearGradient>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#e6fffc" stop-opacity=".95"/><stop offset=".5" stop-color="#81c8e0" stop-opacity=".85"/><stop offset="1" stop-color="#5681a9" stop-opacity=".9"/></linearGradient>
+</defs><g stroke="#152a35" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 15q19-12 24 13t29 18M8 52q9-20 23-22T55 8" fill="none" stroke="#b698dc" stroke-width="5"/>
+<path d="m15 19 9-7 23 23-7 8Z" fill="url(#steel)"/>
+<path d="m19 47-7-9L35 15l8 7Z" fill="url(#brass)"/>
+<circle cx="32" cy="30" r="6" fill="#caefe2"/><path d="m28 27 7 7m-7 0 7-7" stroke="#65719a"/>
+<path d="m6 5 4 5m45 44 5 4m-5-35 6-1" stroke="#efd4ff" stroke-width="3"/></g></svg>

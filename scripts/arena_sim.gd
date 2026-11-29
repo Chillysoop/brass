@@ -7,6 +7,8 @@ const MobileIdentityTiles = preload("res://scripts/mobile_identity_tiles.gd")
 const RoninTiles = preload("res://scripts/ronin_tiles.gd")
 const StellarCinderTiles = preload("res://scripts/stellar_cinder_tiles.gd")
 const StellarCinderEffects = preload("res://scripts/stellar_cinder_effects.gd")
+const SixClassTiles = preload("res://scripts/six_class_tiles.gd")
+const SixClassEffects = preload("res://scripts/six_class_effects.gd")
 const UniversalTileUpgrades = preload("res://scripts/universal_tile_upgrades.gd")
 const GlassPilotEnemies = preload("res://scripts/glass_pilot_enemies.gd")
 const MoonPilotEnemies = preload("res://scripts/moon_pilot_enemies.gd")
@@ -520,7 +522,7 @@ const CORE_TILES := {
 }
 
 static var _arsenal_tiles: Dictionary = ArsenalTiles.SPECS.merged(ClassExpansionTiles.SPECS).merged(
-	VanguardSpecialties.SPECS).merged(ArtificeSpecialties.SPECS).merged(ShieldIdentityTiles.SPECS).merged(MobileIdentityTiles.SPECS).merged(RoninTiles.SPECS).merged(StellarCinderTiles.SPECS)
+	VanguardSpecialties.SPECS).merged(ArtificeSpecialties.SPECS).merged(ShieldIdentityTiles.SPECS).merged(MobileIdentityTiles.SPECS).merged(RoninTiles.SPECS).merged(StellarCinderTiles.SPECS).merged(SixClassTiles.SPECS)
 static var TILES: Dictionary = CORE_TILES.merged(_arsenal_tiles)
 static var FORGE_FAMILIES: Dictionary = CORE_FORGE_FAMILIES.duplicate()
 
@@ -1125,7 +1127,8 @@ func target_for(lane: int, tile_id: String, rule: String, enchantment := "") -> 
 			return _arsenal_support_target(actor, tile)
 		return _guard_recipient(actor, tile)
 	var eligible := TileEnchantments.is_eligible(enchantment, tile, tile_id)
-	var target := _select(actor, rule, _tile_reach(tile_id, enchantment if eligible else "", actor.get("mastery", {})))
+	var base_reach := _tile_reach(tile_id, enchantment if eligible else "", actor.get("mastery", {}))
+	var target := _select(actor, rule, SixClassEffects.attack_reach(self, actor, tile_id, base_reach))
 	return actor if target.is_empty() and tile.get("family") == "guard" else target
 
 
@@ -1254,6 +1257,7 @@ func _move_units() -> void:
 				unit.lance_travel = minf(LANCE_TRAVEL_CAP, unit.lance_travel + walked)
 			if unit.get("class") == "lancer":
 				unit["travel"] = minf(LANCE_TRAVEL_CAP, unit.get("travel", 0.0) + walked)
+		SixClassEffects.on_motion(self, unit, unit.pos, next_positions[i], unit.velocity - unit.get("drive_velocity", Vector2.ZERO))
 		unit.pos = next_positions[i]
 
 
@@ -1463,7 +1467,9 @@ func _activate_lanes() -> void:
 			else:
 				var origin: Vector2 = actor.pos
 				var first_event := _events.size()
+				SixClassEffects.begin_activation(self, actor, tile.id)
 				_cast(actor, tile.id, tile.target, tile.reach)
+				SixClassEffects.finish_activation(self, actor, tile.id)
 				_apply_enchantment(actor, tile)
 				if actor.has("mastery"):
 					StellarCinderEffects.finish_mastery(self, actor, tile.id)
@@ -1552,6 +1558,8 @@ func _mastery_hit(actor: Dictionary, target: Dictionary, tile_id: String) -> int
 	if actor.get("mastery_loop", -1) == _loop_index():
 		return 0
 	var mastery: Dictionary = actor.mastery
+	if mastery.trigger in SixClassEffects.NEW_MASTERY_TRIGGERS:
+		return SixClassEffects.mastery_bonus(self, actor, target, tile_id, mastery)
 	if mastery.trigger in StellarCinderEffects.NEW_MASTERY_TRIGGERS:
 		return StellarCinderEffects.mastery_bonus(self, actor, target, tile_id, mastery)
 	if mastery.trigger in ["same_target_third", "prepared_windup"]:
@@ -1667,7 +1675,8 @@ func _add_tile_visual_cue(actor: Dictionary, tile_id: String, origin: Vector2, f
 	var landed_rounds := 0
 	for index in range(first_event, _events.size()):
 		var event: Dictionary = _events[index]
-		if event.actor != actor.id or event.tile != tile_id or event.kind not in ["hit", "guard", "heal", "pull", "push"]:
+		if event.actor != actor.id or event.tile != tile_id or event.kind not in ["hit", "guard", "heal", "pull", "push"] \
+				or int(event.get("six_origin_order", _activation.order)) != int(_activation.order):
 			continue
 		var point: Vector2 = event.from if event.kind in ["push", "pull"] else event.to
 		if event.kind == "hit" and event.target == _activation.target:
@@ -1689,6 +1698,18 @@ func _add_tile_visual_cue(actor: Dictionary, tile_id: String, origin: Vector2, f
 		cue["slash_hits_landed"] = landed_cuts
 	if int(tile.get("volley_hits", 1)) > 1:
 		cue["volley_hits_landed"] = landed_rounds
+	if tile.has("six_kind"):
+		var six_context: Dictionary = _activation.get("six_context", {})
+		if six_context.has("attack_origin"):
+			var hit_origin: Vector2 = six_context.attack_origin
+			cue["strike_from"] = hit_origin
+			cue["six_historical_sockets"] = not hit_origin.is_equal_approx(actor.pos)
+		var six_paths: Array = []
+		for path: Dictionary in six_context.get("paths", []):
+			six_paths.append(PackedVector2Array([path.from, path.to]))
+		cue["six_kind"] = tile.six_kind
+		cue["six_paths"] = six_paths
+		cue["six_contact_count"] = _events.slice(first_event).filter(func(event: Dictionary): return event.kind == "hit" and event.actor == actor.id and event.tile == tile_id and int(event.get("six_origin_order", _activation.order)) == int(_activation.order)).size()
 	visual_cues.append(cue)
 
 
@@ -1696,6 +1717,7 @@ func _cast(actor: Dictionary, tile_id: String, rule: String, reach := -1.0) -> v
 	var tile: Dictionary = TILES[tile_id]
 	if reach < 0.0:
 		reach = tile.range
+	reach = SixClassEffects.attack_reach(self, actor, tile_id, reach)
 	var arsenal := _arsenal_tiles.has(tile_id)
 	if arsenal and tile.damage == 0:
 		var recipient := _arsenal_support_target(actor, tile)
@@ -1971,10 +1993,12 @@ func _cast_arsenal_attack(actor: Dictionary, target: Dictionary, tile_id: String
 		_pull_toward(actor, target, tile_id, _attack_origin(actor), tile.pull)
 	damage += StarterSpecialtyEffects.hexwright_pull_bonus(self, actor, target, tile_id, tile)
 	damage += StellarCinderEffects.begin_attack(self, actor, target, tile, prior_dash_tick, prior_teleport_tick)
+	damage += SixClassEffects.begin_attack(self, actor, target, tile_id, tile)
 	_strip_guard(actor, target, tile_id, int(tile.get("guard_break", 0)))
 	_damage(actor, target, damage, tile_id, "", burn_details)
 	_apply_slash_hits(actor, target, tile_id, tile)
 	StellarCinderEffects.after_opening(self, actor, target, tile_id, tile)
+	SixClassEffects.after_opening(self, actor, target, tile_id, tile)
 	if tile.get("charge_carry", false) and actor.hp > 0:
 		_carry_charge_past_target(actor, target, tile_id, impact, charge)
 	VanguardSpecialties.apply_attack_followup(self, actor, target, tile_id, tile, impact,
@@ -2352,6 +2376,7 @@ func _strip_guard(actor: Dictionary, target: Dictionary, tile_id: String, limit:
 	if stripped > 0:
 		target.guard -= stripped
 		_emit("guard_break", "%s strips %d Guard from %s." % [TILES[tile_id].label, stripped, target.name], actor, target, tile_id, stripped)
+		SixClassEffects.on_guard_removed(self, actor, target, tile_id, stripped)
 
 
 func _enemies_in_area(actor: Dictionary, center: Vector2, radius: float) -> Array[Dictionary]:
@@ -2550,7 +2575,7 @@ func _can_sweep_charge(actor: Dictionary, start: Vector2, waypoints: PackedVecto
 	return _free_position(origin, actor)
 
 
-func _displace(kind: String, actor: Dictionary, target: Dictionary, tile_id: String, offset: Vector2, force: float) -> bool:
+func _displace(kind: String, actor: Dictionary, target: Dictionary, tile_id: String, offset: Vector2, force: float, immediate_endpoint: Vector2 = Vector2.INF) -> bool:
 	if kind == "push" and _has_relic(actor, "copper_compass") and _compass_loop != _loop_index():
 		_compass_loop = _loop_index()
 		force += 145.0
@@ -2566,7 +2591,15 @@ func _displace(kind: String, actor: Dictionary, target: Dictionary, tile_id: Str
 	target.impulse = impulse.limit_length(IMPULSE_CAP)
 	var launch: Vector2 = target.impulse
 	var endpoint := _bounded(start_position + launch.normalized() * (launch.length_squared() / (2.0 * IMPULSE_DECAY)), target.radius)
-	# Bodies share overlap corrections during movement. Only the arena wall bounds this launch projection.
+	# Ordinary launches keep their established physics. The new measured shunts
+	# supply a collision-tested endpoint so boss hooks observe actual travel.
+	if immediate_endpoint != Vector2.INF:
+		endpoint = immediate_endpoint
+		target.pos = endpoint
+		target.prev_pos = endpoint
+		target.velocity = Vector2.ZERO
+		target.impulse = Vector2.ZERO
+	# Bodies share overlap corrections during ordinary impulse movement.
 	var forward_travel := (endpoint - start_position).dot(direction)
 	var moved := force > 0.0 and not start_position.is_equal_approx(endpoint)
 	if moved:
@@ -2675,6 +2708,7 @@ func _complete_teleport(actor: Dictionary, target: Dictionary, tile_id: String, 
 	actor.velocity = Vector2.ZERO
 	actor.impulse = Vector2.ZERO
 	actor["last_teleport_tick"] = tick
+	SixClassEffects.on_teleport(self, actor, departure, landing)
 	if actor.get("class") == "wayfarer":
 		actor["haste_until"] = tick + TICKS_PER_BEAT * 3
 	_emit("teleport", "%s %s %s." % [actor.name, action, target.name], actor, target, tile_id, 0, departure, landing)
@@ -3688,6 +3722,7 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 					trail_bonus = ClassRelicEffects.trail_bonus(self, actor)
 				if primary_tile and amount > 0:
 					amount += RoninDepthEffects.primary_bonus(self, actor, target, tile_id)
+					amount += SixClassEffects.primary_bonus(self, actor, target, tile_id)
 				_apply_barrage_rack(actor, target, tile_id)
 			critical = amount > 0 and _roll_critical(actor, target, tile_id)
 			if critical:
@@ -3743,6 +3778,10 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 		elif enchantment == "embered":
 			_activation["primary_hit"] = true
 	target.guard -= blocked
+	if blocked > 0:
+		SixClassEffects.on_guard_removed(self, actor, target, tile_id, blocked, primary_tile)
+		if actor.side == "enemy" and target.side == "hero":
+			SixClassEffects.on_guard_block(self, target, blocked)
 	if blocked > 0 and actor.side == "enemy" and target.side == "hero":
 		target["last_guard_block_tick"] = tick
 		RoninDepthEffects.on_guard_block(self, target, blocked)
@@ -3864,7 +3903,9 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 		ClassRelicEffects.burn_spark(self, actor, target, burn_tile)
 	if amount > 0:
 		RoninDepthEffects.on_contact(self, actor, target, tile_id, primary_tile, source_details)
+	SixClassEffects.on_damage(self, actor, target, tile_id, dealt)
 	if primary_tile:
+		SixClassEffects.on_primary_hit(self, actor, target, tile_id, dealt, blocked)
 		StellarCinderEffects.on_primary_hit(self, actor, tile_id, critical)
 		RoninDepthEffects.finish_primary(self, actor, target, tile_id)
 
@@ -4511,9 +4552,16 @@ func _emit(kind: String, message: String, actor: Dictionary = {}, target: Dictio
 	event.merge(details)
 	trace.append(event)
 	_events.append(event)
+	if kind in ["push", "pull"] and target.get("side") == "enemy" \
+			and target.get("pos", Vector2.INF).is_equal_approx(event.to):
+		SixClassEffects.record_instant_displacement(self, target, event.from, event.to)
 	if kind == "heal" and amount > 0 and target.get("side") == "hero":
 		_last_party_heal_loop = _loop_index()
-	if not _activation.is_empty() and actor.get("id") == _activation.actor and tile_id == _activation.tile:
+		SixClassEffects.on_heal(self, actor, target, tile_id, amount)
+		if details.get("six_heal", false) and actor.get("class_relic") == ClassRelicEffects.APOTHECARY:
+			ClassRelicEffects.on_tile_heal(self, actor, target, tile_id)
+	if not _activation.is_empty() and actor.get("id") == _activation.actor and tile_id == _activation.tile \
+			and int(details.get("six_origin_order", _activation.order)) == int(_activation.order):
 		match kind:
 			"miss":
 				_activation.status = "miss"

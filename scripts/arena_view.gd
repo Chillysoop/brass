@@ -17,6 +17,9 @@ const CRITICAL_NUMBER_LIFETIME := 1.55
 const COMBAT_NUMBER_RISE := 23.0
 const COMBAT_NUMBER_PADDING := 6.0
 const COMBAT_NUMBER_POP := 1.16
+const FAST_SUPPORT_MERGE_SECONDS := 0.18
+const FAST_NUMBER_LIFETIME := 0.76
+const FAST_CRITICAL_LIFETIME := 1.25
 const CURVED_CHARGE_SECONDS := 0.11
 const INK := Color("#182126")
 const FRAME := Color("#47534b")
@@ -319,8 +322,9 @@ func present(units_data: Array, events: Array, tick := 0, attack_cues: Array = [
 		effect["age"] = 0.0
 		effect["lifetime"] = AttackAnimation.lifetime(profile)
 		_attack_casts.append(effect)
-		_actor_casts[cue.actor] = effect
-		if cue.kind == "hero_cast":
+		if not cue.get("six_supplemental", false):
+			_actor_casts[cue.actor] = effect
+		if cue.kind == "hero_cast" and not cue.get("six_supplemental", false):
 			if profile.get("ronin_root", "") in CombatSpriteSheet.RONIN_ROOTS:
 				_ronin_ready_actors[cue.actor] = true
 			else:
@@ -582,11 +586,13 @@ func _draw() -> void:
 			continue
 		AttackAnimation.draw_cast(self, profile, start, target, arrival, progress,
 			cast_size, cast.get("landed", true), radius * field.size / WORLD_SIZE)
-		if radius <= 0.0 and cast.profile.style in ["pull", "bolt", "shot", "ward", "heal"]:
+		if cast.profile.has("six_class_root") or (radius <= 0.0 and cast.profile.style in ["pull", "bolt", "shot", "ward", "heal"]):
+			var shown_contacts: Array[Vector2] = [target]
 			for contact: Vector2 in cast.get("contact_points", []):
 				var end := _project(contact, field)
-				if end.distance_squared_to(target) > 36.0:
+				if not shown_contacts.any(func(shown: Vector2): return shown.distance_squared_to(end) <= 36.0):
 					AttackAnimation.draw_secondary_contact(self, profile, start, end, progress, cast_size)
+					shown_contacts.append(end)
 	for effect in _effects:
 		_draw_feedback(effect, field)
 	figure_space.append_array(hud_space)
@@ -895,8 +901,8 @@ func _profile_with_actor_sockets(profile: Dictionary, actor: String) -> Dictiona
 
 
 func _profile_for_cast(cast: Dictionary, field: Rect2, unit_scale: float) -> Dictionary:
-	if not cast.get("from_afterimage", false):
-		return _profile_with_actor_sockets(cast.profile, cast.actor)
+	if not cast.get("from_afterimage", false) and not cast.get("six_historical_sockets", false):
+		return _six_profile_for_cast(_profile_with_actor_sockets(cast.profile, cast.actor), cast, field)
 	for unit: Dictionary in units:
 		if unit.id != cast.actor:
 			continue
@@ -914,8 +920,32 @@ func _profile_for_cast(cast: Dictionary, field: Rect2, unit_scale: float) -> Dic
 		var profile: Dictionary = cast.profile.duplicate()
 		profile.emission_sockets = anchors
 		profile.actor_origin = point
+		return _six_profile_for_cast(profile, cast, field)
+	return _six_profile_for_cast(cast.profile, cast, field)
+
+
+func _six_profile_for_cast(profile: Dictionary, cast: Dictionary, field: Rect2) -> Dictionary:
+	if not profile.has("six_class_root"):
 		return profile
-	return cast.profile
+	var local := profile.duplicate()
+	var recipe: Dictionary = profile.get("tile_animation", {}).duplicate()
+	var routes: Array = []
+	for route in cast.get("six_paths", []):
+		var points := PackedVector2Array()
+		for point: Vector2 in route:
+			points.append(_project(point, field))
+		routes.append(points)
+	var contacts := PackedVector2Array()
+	for point: Vector2 in cast.get("contact_points", []):
+		contacts.append(_project(point, field))
+	recipe["six_paths"] = routes
+	recipe["six_contact_points"] = contacts
+	recipe["six_contact_count"] = int(cast.get("six_contact_count", contacts.size()))
+	recipe["six_supplemental"] = bool(cast.get("six_supplemental", false))
+	recipe["six_kind"] = str(cast.get("six_kind", ""))
+	recipe["six_origin"] = _project(cast.get("strike_from", cast.get("from", Vector2.ZERO)), field)
+	local["tile_animation"] = recipe
+	return local
 
 
 func _draw_death(death: Dictionary, point: Vector2, unit_scale: float) -> void:
@@ -2158,6 +2188,30 @@ func _add_combat_number(event: Dictionary) -> void:
 	var amount := int(event.amount)
 	if (healing or guarding) and amount <= 0:
 		return
+	# At triple speed, nearby support grants can arrive faster than their
+	# floating text fades. Sum real gains on the same recipient for a short,
+	# bounded window; attacks and absorption keep their individual feedback.
+	var fast := _attack_rate >= 3.0
+	var merge_support: bool = fast and (healing or guarding) and event.get("tile", "") != "relay_absorb"
+	var event_tick := int(event.get("tick", combat_tick))
+	var recipient: String = event.get("target", "")
+	if merge_support and not recipient.is_empty():
+		var window_ticks := ceili(FAST_SUPPORT_MERGE_SECONDS * ArenaSim.TICKS_PER_SECOND * _attack_rate)
+		for index in range(_combat_numbers.size() - 1, -1, -1):
+			var previous: Dictionary = _combat_numbers[index]
+			if not previous.get("merge_support", false) or previous.get("recipient", "") != recipient \
+					or previous.get("kind", "") != event.kind:
+				continue
+			var elapsed := event_tick - int(previous.first_tick)
+			if elapsed < 0 or elapsed > window_ticks or float(previous.age) > FAST_SUPPORT_MERGE_SECONDS:
+				continue
+			previous.amount += amount
+			previous.count += 1
+			var combined := "+%d" % int(previous.amount)
+			if previous.label.length() != combined.length():
+				previous.erase("bounds")
+			previous.label = combined
+			return
 	var critical: bool = event.kind == "hit" and event.get("critical", false) and amount > 0
 	var blocked: bool = event.kind == "hit" and amount <= 0 and int(event.get("blocked", 0)) > 0
 	var label := str(amount)
@@ -2191,7 +2245,10 @@ func _add_combat_number(event: Dictionary) -> void:
 			tone = Color("#ffb772")
 	_combat_numbers.append({"label": label, "tone": tone, "glyph": glyph, "position": event.to,
 		"age": 0.0, "size": font_size, "critical": critical,
-		"lifetime": CRITICAL_NUMBER_LIFETIME if critical else COMBAT_NUMBER_LIFETIME})
+		"amount": amount, "count": 1, "kind": event.kind, "recipient": recipient,
+		"first_tick": event_tick, "merge_support": merge_support,
+		"lifetime": (FAST_CRITICAL_LIFETIME if critical else FAST_NUMBER_LIFETIME) if fast \
+			else (CRITICAL_NUMBER_LIFETIME if critical else COMBAT_NUMBER_LIFETIME)})
 	if _combat_numbers.size() > MAX_COMBAT_NUMBERS:
 		var oldest_normal := _combat_numbers.find_custom(func(number: Dictionary): return not number.critical)
 		_combat_numbers.remove_at(maxi(0, oldest_normal))

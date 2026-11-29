@@ -1341,7 +1341,7 @@ func _check_rotating_lead_starters() -> void:
 	for hero: String in FrontierRun.HEROES:
 		var standard := ClassDecks.starter(hero)
 		var alternates := ClassDecks.alternate_starters(hero)
-		var alternate_count := 4 if hero in ["duelist", "starshot", "cinder_mage"] else 2
+		var alternate_count := 2 if hero in ["warden", "bulwark", "lancer"] else 4
 		check(alternates.size() == alternate_count and alternates.all(func(id: String):
 			return id in ClassDecks.specialties(hero) and alternates.count(id) == 1 \
 				and id not in [standard, "shot", "bash"] and ArenaSim.TILES[id].rarity == "common" \

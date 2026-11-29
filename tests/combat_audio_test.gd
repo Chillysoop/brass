@@ -18,7 +18,7 @@ func _run() -> void:
 	for failure: String in failures:
 		printerr(failure)
 	if failures.is_empty():
-		print("23 original combat instruments passed import, headroom, preference, real-event, and exact 1x/3x endpoint tests.")
+		print("36 original combat instruments passed import, headroom, preference, real-event, and exact 1x/3x endpoint tests.")
 	quit(0 if failures.is_empty() else 1)
 
 
@@ -39,7 +39,16 @@ func _check_assets() -> void:
 		var hash := FileAccess.get_sha256(path)
 		check(not hashes.has(hash), "%s is a distinct original instrument." % sound)
 		hashes[hash] = true
-	check(hashes.size() == 23, "All twenty-three sound instruments are distinct files.")
+	check(hashes.size() == 36, "All thirty-six sound instruments are distinct files.")
+	var class_player := Audio.new()
+	for root_id: String in Audio.CLASS_RELEASES:
+		check(Sim.TILES.has(root_id) and Audio.CLASS_RELEASES[root_id] in Audio.SOUNDS,
+			root_id + " selects an imported original class instrument.")
+		for tier: Array in Sim.FORGE_FAMILIES[root_id]:
+			for tile_id: String in tier:
+				check(class_player._release_sound(tile_id, {"style": "shot"}) == Audio.CLASS_RELEASES[root_id],
+					tile_id + " keeps its family instrument through all upgrade choices.")
+	class_player.free()
 	check(.82 * db_to_linear(Audio.MAX_VOICE_DB) * Audio.MAX_VOICES < 1.0,
 		"Even ten aligned maximum-gain voices at100percent stay below full scale.")
 	var metadata: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/audio/provenance.json"))
@@ -99,6 +108,25 @@ func _check_event_policy() -> void:
 	move.tick = 2
 	check(_sounds(player.present(units, [move], [], 2)) == ["teleport"], "Only actual movement emits a mobility sound.")
 	check(player.present(units, [hit], [cue], 200).is_empty(), "Seeking a replay position cannot burst old attack audio.")
+	player.reset()
+	var clips := [[{"beats": 4, "ready": 0, "right_edge": 84, "profile": {"style": "bolt"}}]]
+	player.present(units, [], [], 1, clips)
+	var preparation_key: String = player._preparations.get("hero_1", "")
+	var supplemental := cue.duplicate()
+	supplemental.six_supplemental = true
+	supplemental.tick = 2
+	supplemental.tile = "twin_hex"
+	var linked_hit := hit.duplicate()
+	linked_hit.tick = 2
+	linked_hit.tile = "twin_hex"
+	linked_hit.amount = 4
+	linked_hit.blocked = 0
+	linked_hit.critical = false
+	plans = player.present(units, [linked_hit], [supplemental], 2, clips)
+	check(not preparation_key.is_empty() and player._preparations.get("hero_1", "") == preparation_key,
+		"A later persistent effect cannot cancel its original hero's currently preparing attack.")
+	check(_sounds(plans) == ["metal_impact"],
+		"A supplemental contact plays only its real impact, without inventing a new weapon release.")
 	check(player._voices.is_empty(), "Headless and disabled rendering fixtures create no audio voices.")
 	player.free()
 

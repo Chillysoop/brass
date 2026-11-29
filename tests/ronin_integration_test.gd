@@ -93,6 +93,9 @@ func _check_kit_catalog() -> void:
 			expected.append("starfall")
 		elif hero == "cinder_mage":
 			expected.append("firebrand")
+		elif hero in ["breaker", "hexwright", "wayfarer", "cantor", "apothecary", "rune_smith"]:
+			expected.append({"breaker": "earthshaker", "hexwright": "threadweaver", "wayfarer": "veilrunner",
+				"cantor": "resonant", "apothecary": "physician", "rune_smith": "glyphwright"}[hero])
 		_check(ids == expected, "%s preserves its stable kit IDs alongside its added archetype choice." % hero)
 	var duelist := RecruitLoadouts.choices("duelist")
 	_check(duelist[0].tiles == ["jab", "finishing_cut"] and duelist[1].tiles == ["shield_tap", "jab"]

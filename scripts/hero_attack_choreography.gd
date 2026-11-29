@@ -20,6 +20,84 @@ const STELLAR_CINDER_CLIPS := {
 	"ricochet_round": "attack_ranged", "comet_fan": "attack_ranged", "slipstream_volley": "stellar_volley", "killshot": "stellar_aim",
 	"cinder_dash": "cinder_advance", "ember_chain": "attack_cast", "furnace_orb": "cinder_orb", "pyreheart": "cinder_orb",
 }
+const SIX_CLASS_STYLES := {
+	"fault_cleaver": "heavy",
+	"fracture_driver": "thrust",
+	"thunder_roll": "heavy",
+	"avalanche_maul": "heavy",
+	"twin_hex": "pull",
+	"orbit_lance": "bolt",
+	"gravity_exchange": "pull",
+	"tether_shear": "pull",
+	"ghost_return": "blink",
+	"horizon_skip": "blink",
+	"phase_needle": "bolt",
+	"mirror_procession": "blink",
+	"brass_crescendo": "bolt",
+	"sustaining_note": "ward",
+	"resonance_bell": "ward",
+	"marching_anthem": "ward",
+	"renewal_dart": "bolt",
+	"vital_siphon": "bolt",
+	"prism_tonic": "heal",
+	"bloom_flask": "burst",
+	"runic_repeater": "bolt",
+	"orbiting_sigil": "bolt",
+	"keystone_blow": "heavy",
+	"lattice_bolt": "bolt",
+}
+const SIX_CLASS_CLIPS := {
+	"fault_cleaver": "six_cleave",
+	"fracture_driver": "six_drive",
+	"thunder_roll": "six_drive",
+	"avalanche_maul": "six_cleave",
+	"twin_hex": "six_link",
+	"orbit_lance": "six_exchange",
+	"gravity_exchange": "six_exchange",
+	"tether_shear": "six_link",
+	"ghost_return": "six_return",
+	"horizon_skip": "six_return",
+	"phase_needle": "six_procession",
+	"mirror_procession": "six_procession",
+	"brass_crescendo": "six_crescendo",
+	"sustaining_note": "six_sustain",
+	"resonance_bell": "six_crescendo",
+	"marching_anthem": "six_sustain",
+	"renewal_dart": "six_dart",
+	"vital_siphon": "six_dart",
+	"prism_tonic": "six_bloom",
+	"bloom_flask": "six_bloom",
+	"runic_repeater": "six_inscribe",
+	"orbiting_sigil": "six_inscribe",
+	"keystone_blow": "six_keystone",
+	"lattice_bolt": "six_inscribe",
+}
+const SIX_CLASS_VFX := {
+	"fault_cleaver": "impact",
+	"fracture_driver": "impact",
+	"thunder_roll": "impact",
+	"avalanche_maul": "impact",
+	"twin_hex": "black_hole",
+	"orbit_lance": "energy",
+	"gravity_exchange": "black_hole",
+	"tether_shear": "black_hole",
+	"ghost_return": "blink",
+	"horizon_skip": "blink",
+	"phase_needle": "energy",
+	"mirror_procession": "blink",
+	"brass_crescendo": "energy",
+	"sustaining_note": "holy_light",
+	"resonance_bell": "holy_light",
+	"marching_anthem": "holy_light",
+	"renewal_dart": "energy",
+	"vital_siphon": "energy",
+	"prism_tonic": "heal",
+	"bloom_flask": "heal",
+	"runic_repeater": "energy",
+	"orbiting_sigil": "energy",
+	"keystone_blow": "impact",
+	"lattice_bolt": "energy",
+}
 const PALETTES := {
 	"slash": [Color("#eed9ad"), Color("#fff8df")],
 	"thrust": [Color("#e9dcaa"), Color("#fffbe8")],
@@ -40,6 +118,31 @@ const PALETTES := {
 
 # Keep the familiar family readable while giving recognizable equipment its own accent.
 const MOTIF_COLORS := {
+	"fault_cleaver": Color("#e7b16f"),
+	"fracture_driver": Color("#dcb785"),
+	"thunder_roll": Color("#f0cb86"),
+	"avalanche_maul": Color("#d3a16f"),
+	"twin_hex": Color("#bd97ec"),
+	"orbit_lance": Color("#88cde5"),
+	"gravity_exchange": Color("#dfb0f3"),
+	"tether_shear": Color("#99a8ec"),
+	"ghost_return": Color("#9ae9d5"),
+	"horizon_skip": Color("#c0b5fa"),
+	"phase_needle": Color("#a0dcf2"),
+	"mirror_procession": Color("#ceb8f5"),
+	"brass_crescendo": Color("#f0cf77"),
+	"sustaining_note": Color("#c7e6b9"),
+	"resonance_bell": Color("#d8b3e7"),
+	"marching_anthem": Color("#a8dbcf"),
+	"renewal_dart": Color("#acdca2"),
+	"vital_siphon": Color("#81dbc7"),
+	"prism_tonic": Color("#c1eabd"),
+	"bloom_flask": Color("#dedf93"),
+	"runic_repeater": Color("#dfb877"),
+	"orbiting_sigil": Color("#bbc7ed"),
+	"keystone_blow": Color("#efb17a"),
+	"lattice_bolt": Color("#b1dbef"),
+
 	"ricochet_round": Color("#e4c17b"), "comet_fan": Color("#a8d8ff"),
 	"slipstream_volley": Color("#a5eee2"), "killshot": Color("#f4d99a"),
 	"cinder_dash": Color("#f28e4c"), "ember_chain": Color("#f5b74e"),
@@ -101,6 +204,31 @@ const SIGNATURE_EFFECTS := {
 # Select reviewed native body clips independently of the contact effect family.
 # A heavy protective rush still emits a dash wake, without borrowing a quick jab pose.
 const AUTHORED_ACTION_FAMILIES := {
+	"fault_cleaver": "attack_heavy",
+	"fracture_driver": "attack_quick",
+	"thunder_roll": "attack_heavy",
+	"avalanche_maul": "attack_heavy",
+	"twin_hex": "attack_cast",
+	"orbit_lance": "attack_cast",
+	"gravity_exchange": "attack_cast",
+	"tether_shear": "attack_cast",
+	"ghost_return": "attack_mobility",
+	"horizon_skip": "attack_mobility",
+	"phase_needle": "attack_cast",
+	"mirror_procession": "attack_mobility",
+	"brass_crescendo": "attack_cast",
+	"sustaining_note": "attack_cast",
+	"resonance_bell": "attack_cast",
+	"marching_anthem": "attack_cast",
+	"renewal_dart": "attack_cast",
+	"vital_siphon": "attack_cast",
+	"prism_tonic": "attack_cast",
+	"bloom_flask": "attack_cast",
+	"runic_repeater": "attack_cast",
+	"orbiting_sigil": "attack_cast",
+	"keystone_blow": "attack_heavy",
+	"lattice_bolt": "attack_cast",
+
 	"ricochet_round": "attack_ranged", "comet_fan": "attack_ranged", "slipstream_volley": "attack_mobility", "killshot": "attack_ranged",
 	"cinder_dash": "attack_mobility", "ember_chain": "attack_cast", "furnace_orb": "attack_cast", "pyreheart": "attack_cast",
 	"rivet_rebuke": "attack_quick", "shieldwheel": "attack_heavy", "gatecrash": "attack_heavy", "oathstrike": "attack_guard",
@@ -148,6 +276,10 @@ static func profile(id: String, tile: Dictionary) -> Dictionary:
 	if AUTHORED_ACTION_FAMILIES.has(base_id):
 		result["action_family"] = AUTHORED_ACTION_FAMILIES[base_id]
 	result["tile_animation"] = TileAnimation.recipe(id, tile, result)
+	if SIX_CLASS_STYLES.has(base_id):
+		result["six_class_root"] = base_id
+		result["action_clip"] = SIX_CLASS_CLIPS[base_id]
+		result.tile_animation["six_class_root"] = base_id
 	if STELLAR_CINDER_STYLES.has(base_id):
 		result["stellar_cinder_root"] = base_id
 		result["action_clip"] = STELLAR_CINDER_CLIPS[base_id]
@@ -164,6 +296,8 @@ static func profile(id: String, tile: Dictionary) -> Dictionary:
 
 
 static func _sprite_fusion(base_id: String, tile: Dictionary, style: String) -> String:
+	if SIX_CLASS_VFX.has(base_id):
+		return SIX_CLASS_VFX[base_id]
 	if base_id in ["cinder_dash", "ember_chain", "furnace_orb", "pyreheart"]:
 		return "fire"
 	if RONIN_STYLES.has(base_id):
@@ -197,6 +331,8 @@ static func _sprite_fusion(base_id: String, tile: Dictionary, style: String) -> 
 
 
 static func _style(base_id: String, tile: Dictionary) -> String:
+	if SIX_CLASS_STYLES.has(base_id):
+		return SIX_CLASS_STYLES[base_id]
 	if STELLAR_CINDER_STYLES.has(base_id):
 		return STELLAR_CINDER_STYLES[base_id]
 	if RONIN_STYLES.has(base_id):

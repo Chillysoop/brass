@@ -43,8 +43,12 @@ static func draw_release(canvas: CanvasItem, recipe: Dictionary, start: Vector2,
 		prescription.pulses = mini(4, landed_rounds)
 	var direction := start.direction_to(target) if start.distance_squared_to(target) > 0.01 else Vector2.RIGHT
 	var family: String = recipe.get("family", "")
-	var socket_name: String = SOURCE_SOCKETS.get(family, "hand")
+	var socket_name: String = "cast" if recipe.has("six_class_root") and family in ["pull", "blink"] else SOURCE_SOCKETS.get(family, "hand")
 	var source := _socket(recipe, socket_name, start - Vector2(0, unit * 0.9))
+	if recipe.get("six_supplemental", false):
+		# A stored link or inscription originates at the actual triggering contact,
+		# rather than borrowing the owner's hand from an unrelated current action.
+		source = recipe.get("six_origin", start) - Vector2(0, unit * 0.65)
 	var at := target - Vector2(0, unit * 0.8) if hit else source + direction * unit * 0.75
 	if family in ["heal", "guard", "ward"]:
 		at = target - Vector2(0, unit * 0.55) if hit else source
@@ -59,6 +63,8 @@ static func draw_release(canvas: CanvasItem, recipe: Dictionary, start: Vector2,
 	_emit(canvas, prescription, source, at, landing, direction, p, unit, rank, branch, color, layer, 1.0, not hit)
 	if not hit:
 		return
+	if recipe.has("six_class_root"):
+		_draw_six_paths(canvas, recipe, p, unit, color, layer)
 	var layers := _accents(recipe.get("particle_layers", []))
 	# Mechanics accent the base material instead of building a second giant effect.
 	for index in range(mini(3, layers.size())):
@@ -80,8 +86,8 @@ static func _socket(recipe: Dictionary, name: String, fallback: Vector2) -> Vect
 
 
 static func draw_weapon_trace(canvas: CanvasItem, profile: Dictionary, progress: float, size: float) -> void:
-	if profile.has("ronin_root"):
-		return # The dedicated cuts already trace the live blade and hand sockets.
+	if profile.has("ronin_root") or profile.get("tile_animation", {}).get("six_supplemental", false):
+		return # Supplemental triggers never invent a fresh physical weapon swing.
 	if progress < 0.0 or progress >= 0.42 or profile.get("style", "") not in ["slash", "spin", "thrust", "heavy"]:
 		return
 	var sockets: Dictionary = profile.get("emission_sockets", {})
@@ -217,6 +223,128 @@ static func _emit(canvas: CanvasItem, spec: Dictionary, source: Vector2, at: Vec
 				pos += Vector2(spread * size * (0.5 + travel * 0.35), -force * travel * 1.7)
 				pos.x += sin(q * 4.0 + seed) * size * 0.18
 				angle = sin(seed + q * 5.0) * 0.5
+			"fault":
+				pos += direction * size * (fraction * 1.9 + travel * 0.75) + side * (across * 0.6 + sin(q * PI) * 0.45) * size
+				pos.y -= sin(q * PI) * size * (0.4 + fraction)
+				angle = direction.angle() + across * 0.65
+				aspect = Vector2(1.9, 0.55)
+			"fracture":
+				var ray := direction.rotated(across * 1.65 + sin(seed) * 0.3)
+				pos += ray * force * travel * (1.15 + fraction) - Vector2(0, sin(q * PI) * size * 0.45)
+				angle = ray.angle() + q * 3.0
+				aspect = Vector2(0.7 + fraction * 0.3, 1.4)
+			"rolling":
+				var theta := seed + q * TAU * 1.5
+				pos += direction * size * travel * 1.25 + Vector2.RIGHT.rotated(theta) * Vector2(0.45, 0.75) * force * (1.0 - q * 0.4)
+				angle = theta
+			"crush":
+				pos += Vector2((fraction - 0.5) * 2.4, -sin(q * PI) * (1.2 + fraction)) * force
+				pos += direction * size * travel * 0.3
+				angle = seed + q * 2.5
+				aspect = Vector2(0.8, 1.4 - q * 0.6)
+			"paired_link":
+				var t := fposmod(fraction + q * 0.45, 1.0)
+				pos = source.lerp(at, t) + side * sin(t * PI * 2.0 + q * TAU) * size * (0.18 + absf(across) * 0.35)
+				angle = direction.angle() + cos(t * TAU) * 0.7
+				aspect = Vector2(1.4, 0.65)
+			"cross_orbit":
+				var theta := seed + q * TAU * (1.15 if index % 2 == 0 else -0.9)
+				pos += Vector2.RIGHT.rotated(theta) * Vector2(0.95, 0.40) * size * (0.45 + fraction + q * 0.5)
+				pos.y -= sin(q * PI) * size * 0.6
+				angle = theta + PI * 0.5
+			"exchange":
+				var gate := source if index % 2 == 0 else at
+				var theta := seed - q * TAU * (1.0 if index % 2 == 0 else -1.0)
+				pos = gate + Vector2.RIGHT.rotated(theta) * Vector2(0.6, 1.0) * size * (0.25 + sin(q * PI) * (0.8 + fraction))
+				angle = theta
+				aspect = Vector2(0.6, 1.4)
+			"shear":
+				var t := fposmod(fraction - q * 0.7, 1.0)
+				pos = source.lerp(at, t) + side * sin(q * PI) * size * across * 0.7
+				angle = direction.angle() + PI * 0.5
+				aspect = Vector2(1.9, 0.5)
+			"return_step":
+				var endpoint := source if index % 2 == 0 else landing
+				pos = endpoint + Vector2(across * size * 0.6, -travel * size * (0.6 + fraction * 1.3))
+				pos.x += sin(q * PI) * size * (0.3 if index % 2 == 0 else -0.3)
+				angle = -PI * 0.5
+				aspect = Vector2(0.65, 1.7)
+			"skip_step":
+				pos = source.lerp(landing, fraction) - direction * size * travel * 0.55
+				pos.y -= sin(fraction * PI) * size * 0.7 + travel * size * 0.3
+				angle = direction.angle()
+				aspect = Vector2(2.2, 0.45)
+			"needle_phase":
+				pos += direction * size * (fraction * 2.0 + travel * 1.4) + side * sin(q * TAU + seed) * size * 0.12
+				angle = direction.angle()
+				aspect = Vector2(2.5, 0.35)
+			"procession":
+				# These are fading phase grains, not additional bodies or unearned hits.
+				var endpoint := landing if index % 3 == 0 else at
+				pos = endpoint + Vector2(across * size * 0.8, -size * travel * (0.5 + fraction))
+				angle = seed - q * 1.6
+				aspect = Vector2(0.75, 1.55)
+			"crescendo":
+				var wave := direction.rotated(across * 1.4)
+				pos += wave * size * (0.25 + fraction + travel * 1.6)
+				pos.y -= sin(q * PI) * size * 0.3
+				angle = wave.angle() + PI * 0.5
+				aspect = Vector2(0.6, 1.2)
+			"sustain":
+				pos += Vector2(sin(seed + q * 4.0) * (0.35 + fraction * 0.3), -travel * (0.75 + fraction)) * size
+				angle = sin(q * PI + seed) * 0.5
+				aspect = Vector2(0.55, 1.0)
+			"resonate":
+				var theta := seed + q * (1.9 if index % 2 == 0 else -1.9)
+				pos += Vector2.RIGHT.rotated(theta) * Vector2(1.0, 0.7) * size * (0.55 + sin(q * PI) * 0.8)
+				angle = theta + PI * 0.5
+				aspect = Vector2(0.8, 1.4)
+			"march":
+				pos += direction * size * (fraction - 0.5) * 1.7 + side * size * (0.3 if index % 2 == 0 else -0.3)
+				pos.y -= travel * size * (0.5 + fraction * 0.6)
+				angle = direction.angle() - PI * 0.5
+				aspect = Vector2(0.65, 1.2)
+			"renew":
+				pos += direction * size * (0.25 + fraction * 0.75) * travel + side * size * sin(q * PI) * across * 0.45
+				pos.y -= size * q * 0.45
+				angle = direction.angle()
+				aspect = Vector2(1.8, 0.45)
+			"siphon":
+				var t := clampf(fraction + q * 0.8, 0.0, 1.0)
+				pos = at.lerp(source, t) + side * sin(t * PI) * size * (0.25 + across * 0.5)
+				angle = direction.angle() + PI
+				aspect = Vector2(1.4, 0.7)
+			"prism":
+				var theta := float(stream) * TAU / 3.0 + q * (0.6 if index % 2 == 0 else -0.6)
+				pos += Vector2.RIGHT.rotated(theta) * Vector2(1.0, 0.7) * size * sin(q * PI) * (0.45 + fraction)
+				pos.y -= q * size * 0.5
+				angle = theta + PI * 0.5
+				aspect = Vector2(0.8, 1.15)
+			"bloom":
+				var theta := seed + sin(q * PI) * across * 0.5
+				pos += Vector2.RIGHT.rotated(theta) * Vector2(1.0, 0.55) * size * travel * (0.55 + fraction * 1.25)
+				pos.y -= sin(q * PI) * size * (0.4 + fraction)
+				angle = theta + q * 2.0
+				aspect = Vector2(0.8, 1.4)
+			"repeater":
+				pos += direction * size * travel * (0.75 + fraction) + side * lane * size * 0.24
+				angle = direction.angle()
+				aspect = Vector2(1.6, 0.65)
+			"sigil":
+				var theta := float(stream) * TAU / streams - q * TAU * 0.7 + fraction * 0.35
+				pos += Vector2.RIGHT.rotated(theta) * Vector2(1.0, 0.6) * size * (0.55 + fraction * 0.55)
+				angle = theta
+				aspect = Vector2(1.3, 0.6)
+			"keystone":
+				pos += Vector2((fraction - 0.5) * size * 1.8, -sin(q * PI) * size * (0.65 + fraction * 0.65))
+				pos += direction * size * travel * 0.35
+				angle = direction.angle() + q * 1.5
+				aspect = Vector2(0.8, 1.2)
+			"lattice":
+				var signum := -1.0 if index % 2 == 0 else 1.0
+				pos += direction * size * (fraction * 1.1 + travel * 0.6) + side * size * sin(q * TAU + fraction * PI) * signum * 0.45
+				angle = direction.angle() + signum * PI * 0.25
+				aspect = Vector2(1.6, 0.5)
 			_:
 				var ray := Vector2.RIGHT.rotated(seed)
 				pos += ray * Vector2(1.0, 0.65) * force * travel
@@ -315,7 +443,8 @@ static func draw_anticipation(canvas: CanvasItem, recipe: Dictionary, at: Vector
 	var focus := smoothstep(float(tempo[0]), float(tempo[1]), p)
 	var ready := smoothstep(float(tempo[1]), float(tempo[2]), p)
 	var long_cast := clampf((beats - 1.0) / 4.0, 0.0, 1.0)
-	var hand := _socket(recipe, "cast" if recipe.get("family", "") in ["bolt", "ward", "heal", "mark", "guard"] else "hand", at + Vector2(facing * size * 0.26, -size * 0.55))
+	var cast_socket: bool = recipe.get("family", "") in ["bolt", "ward", "heal", "mark", "guard"] or (recipe.has("six_class_root") and recipe.get("family", "") in ["pull", "blink"])
+	var hand := _socket(recipe, "cast" if cast_socket else "hand", at + Vector2(facing * size * 0.26, -size * 0.55))
 	var material: String = spec.get("material", "spark")
 	var color: Color = recipe.get("color", Color.WHITE)
 	var streams := clampi(int(spec.get("streams", 1)), 1, 5)
@@ -335,7 +464,9 @@ static func draw_secondary_contact(canvas: CanvasItem, profile: Dictionary, at: 
 		progress: float, size: float) -> void:
 	var color: Color = profile.get("color", Color.WHITE)
 	var material := "heal" if profile.get("style", "") == "heal" else "spark"
-	if profile.get("stellar_cinder_root", "") in ["cinder_dash", "ember_chain", "furnace_orb", "pyreheart"]:
+	if profile.has("six_class_root"):
+		material = str(profile.get("tile_animation", {}).get("particles", {}).get("material", material))
+	elif profile.get("stellar_cinder_root", "") in ["cinder_dash", "ember_chain", "furnace_orb", "pyreheart"]:
 		material = "ember"
 	elif profile.get("stellar_cinder_root", "") in ["comet_fan", "slipstream_volley"]:
 		material = "crystal"
@@ -356,3 +487,32 @@ static func draw_support_link(canvas: CanvasItem, start: Vector2, end: Vector2,
 		var at := start.lerp(end, t) - Vector2(0, sin(t * PI) * 10.0)
 		Particles.stamp(canvas, material, at, t * 0.65, 15.0, 0.0,
 			Particles.tint(color, color.a * sin(t * PI) * 0.7, material))
+
+
+# All points are projected from simulation-owned paths at the current endpoint.
+# A wake is already present at progress zero; no particle delays an actual hit.
+static func _draw_six_paths(canvas: CanvasItem, recipe: Dictionary, progress: float,
+		size: float, color: Color, layer: String) -> void:
+	var prescription: Dictionary = recipe.get("particles", {})
+	var material: String = prescription.get("secondary", "aether") if layer == "back" else prescription.get("material", "spark")
+	if (material in BACK_MATERIALS) != (layer == "back"):
+		return
+	var paths: Array = recipe.get("six_paths", [])
+	var fade := 1.0 - smoothstep(0.14, 0.87, progress)
+	if fade <= 0.0:
+		return
+	for path_index in range(mini(paths.size(), 6)):
+		var points: PackedVector2Array = paths[path_index]
+		for part in range(1, points.size()):
+			var begin: Vector2 = points[part - 1] - Vector2(0, size * 0.65)
+			var finish: Vector2 = points[part] - Vector2(0, size * 0.65)
+			if begin.distance_squared_to(finish) <= 1.0:
+				continue
+			var direction := begin.direction_to(finish)
+			var count := clampi(ceili(begin.distance_to(finish) / maxf(size * 0.6, 8.0)), 3, 18)
+			for index in range(count):
+				var fraction := float(index) / maxf(1.0, count - 1.0)
+				var mote := begin.lerp(finish, fraction)
+				mote += direction.orthogonal() * sin(fraction * TAU + path_index + progress * 4.0) * size * progress * 0.28
+				Particles.stamp(canvas, material, mote, progress * 0.8, size * (0.32 + (1.0 - fraction) * 0.16),
+					direction.angle(), Particles.tint(color, fade * (0.65 + fraction * 0.25), material), Vector2(1.6, 0.65))

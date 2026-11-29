@@ -217,6 +217,123 @@
       "peak": 0.82,
       "rms": 0.11418,
       "sha256": "b71f0ee1483c8ea4ec520d188e19a162f6a434bd03ba59a44547832426516e75"
+    },
+    {
+      "file": "seismic_swing.wav",
+      "recipe": "seismic",
+      "seed": 725433,
+      "duration_seconds": 0.46,
+      "peak": 0.82,
+      "rms": 0.171896,
+      "sha256": "b76ad8f9eb6bb2a7880365e529af1a7225de290b23437572e60bb4350f6f7845"
+    },
+    {
+      "file": "fracture_crack.wav",
+      "recipe": "fracture",
+      "seed": 725534,
+      "duration_seconds": 0.3,
+      "peak": 0.82,
+      "rms": 0.14509,
+      "sha256": "6945b69fd64bf9ff67ec2b618d73ae5d0e386bf119a82c3253536b596ffb7678"
+    },
+    {
+      "file": "gravity_weave.wav",
+      "recipe": "gravity",
+      "seed": 725635,
+      "duration_seconds": 0.48,
+      "peak": 0.82,
+      "rms": 0.3361,
+      "sha256": "4d57cb5949eb9ad8bf4b2e62cbb6cc239b44711971dab705373efeccc4bee973"
+    },
+    {
+      "file": "orbit_chime.wav",
+      "recipe": "orbit",
+      "seed": 725736,
+      "duration_seconds": 0.36,
+      "peak": 0.82,
+      "rms": 0.330206,
+      "sha256": "76bf0dac48d5b4b53b1a2c7f7bdf0b15e32a17883cbe78e4c63f6e8b581d15dd"
+    },
+    {
+      "file": "veil_cut.wav",
+      "recipe": "veil_cut",
+      "seed": 725837,
+      "duration_seconds": 0.26,
+      "peak": 0.82,
+      "rms": 0.251113,
+      "sha256": "cb0ad64c0dc8d4cace0de23df8d4717adc495092d764072f923b7b9d840c8700"
+    },
+    {
+      "file": "veil_wisp.wav",
+      "recipe": "veil_wisp",
+      "seed": 725938,
+      "duration_seconds": 0.4,
+      "peak": 0.82,
+      "rms": 0.227931,
+      "sha256": "8ac15d7800b7ff18cf2fbddd226ed602f2f21a8b2e10eeffd350374e913227e6"
+    },
+    {
+      "file": "brass_crescendo.wav",
+      "recipe": "brass",
+      "seed": 726039,
+      "duration_seconds": 0.58,
+      "peak": 0.82,
+      "rms": 0.168987,
+      "sha256": "3956f851cda5c478b9c920e5597c70d3a64f0abd42a0adf9629a293083a29563"
+    },
+    {
+      "file": "choral_note.wav",
+      "recipe": "choral",
+      "seed": 726140,
+      "duration_seconds": 0.52,
+      "peak": 0.82,
+      "rms": 0.179788,
+      "sha256": "4b02c068f0dfe5313d4478f84bf2805b0180a332401dde63656c977b036fcedf"
+    },
+    {
+      "file": "tonic_chime.wav",
+      "recipe": "tonic",
+      "seed": 726241,
+      "duration_seconds": 0.38,
+      "peak": 0.82,
+      "rms": 0.171109,
+      "sha256": "f9467c5617343defab304ba02f9ff1fb508c5df8a053bebc0582c9cc464b3352"
+    },
+    {
+      "file": "siphon_draw.wav",
+      "recipe": "siphon",
+      "seed": 726342,
+      "duration_seconds": 0.42,
+      "peak": 0.82,
+      "rms": 0.293314,
+      "sha256": "16322bbaffd6327ddc15912954d79a5db144f368d9c73ffa10f400bee507ffda"
+    },
+    {
+      "file": "flask_bloom.wav",
+      "recipe": "bloom",
+      "seed": 726443,
+      "duration_seconds": 0.33,
+      "peak": 0.82,
+      "rms": 0.116916,
+      "sha256": "ee6cc32737b8cb1c381162b6fa21288d224dedd86044daab0524e3773e18a179"
+    },
+    {
+      "file": "rune_hammer.wav",
+      "recipe": "rune",
+      "seed": 726544,
+      "duration_seconds": 0.37,
+      "peak": 0.82,
+      "rms": 0.123105,
+      "sha256": "ff65bd2eadfd8da36eef6b301743e9e0d5209dd599cc1b5f01d8c55ad2e20541"
+    },
+    {
+      "file": "sigil_spark.wav",
+      "recipe": "sigil",
+      "seed": 726645,
+      "duration_seconds": 0.28002267573696143,
+      "peak": 0.82,
+      "rms": 0.16901,
+      "sha256": "33d867c0959150bba98f519f88522df330f91451fd9740b7381d6588cc7f316e"
     }
   ]
 }

@@ -9,7 +9,10 @@ const SHAPES := ["crescent", "chevron", "needle", "facet", "ring", "shield", "di
 const PATHS := ["drive", "sweep", "split", "fan", "orbit", "recoil", "converge", "drop", "stitch",
 	"relay", "spiral", "fold"]
 const GESTURES := ["lance", "cleave", "scatter", "fan", "recoil", "arc", "spiral", "tether",
-	"collapse", "drop", "orbit", "blink", "dash", "dome", "fountain", "pulse"]
+	"collapse", "drop", "orbit", "blink", "dash", "dome", "fountain", "pulse",
+	"fault", "fracture", "rolling", "crush", "paired_link", "cross_orbit", "exchange", "shear",
+	"return_step", "skip_step", "needle_phase", "procession", "crescendo", "sustain", "resonate", "march",
+	"renew", "siphon", "prism", "bloom", "repeater", "sigil", "keystone", "lattice"]
 const MATERIALS := ["spark", "ember", "smoke", "brass", "aether", "shield", "heal", "phase", "crystal", "slash", "dust", "arc"]
 const SCATTERS := ["tight", "fan", "radial", "paired", "column"]
 const FINISHES := ["spray", "fall", "rise", "curl", "implode", "linger"]

@@ -165,7 +165,7 @@ func render(model, page_override: String = "", battle_overlay := false) -> void:
 		_class_roster.show()
 		_render_class_roster()
 		return
-	var compact_classes := phase in ["hero", "recruit", "masteries"] and get_viewport_rect().size.y < 680.0
+	var compact_classes := phase in ["hero", "recruit", "masteries", "starter", "recruit_starter"] and get_viewport_rect().size.y < 680.0
 	_shell(phase, compact_classes)
 	match phase:
 		"hero", "relic", "starter", "recruit", "recruit_starter": _draft(phase, compact_classes)
@@ -211,11 +211,13 @@ func _shell(phase: String, compact_classes: bool) -> void:
 	for side in ["left", "right"]:
 		margin.add_theme_constant_override("margin_" + side, 8 if _battle_overlay else 25)
 	for side in ["top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 4 if _battle_overlay else (12 if compact_classes else 18))
+		margin.add_theme_constant_override("margin_" + side, 2 if _battle_overlay else (12 if compact_classes else 18))
 	_layout = VBoxContainer.new()
 	_bottom_actions = null
-	_layout.add_theme_constant_override("separation", 6 if _battle_overlay else (8 if compact_classes else 12))
+	_layout.add_theme_constant_override("separation", 3 if _battle_overlay else (8 if compact_classes else 12))
 	margin.add_child(_layout)
+	if _battle_overlay:
+		_layout.minimum_size_changed.connect(_host._queue_battle_layout)
 	var bar := HBoxContainer.new()
 	bar.name = "RunHeader"
 	bar.add_theme_constant_override("separation", 10)
@@ -224,12 +226,13 @@ func _shell(phase: String, compact_classes: bool) -> void:
 	_top_actions.add_theme_constant_override("separation", 8)
 	if _battle_overlay:
 		_action_menu = _host.action_menu
-		if not _run.save_error.is_empty():
+		if not _run.save_error.is_empty() and not (phase == "reward" and _run.elite_relic_offers().is_empty()):
 			var error := _label(_run.save_error, 14, RUST)
 			error.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			bar.add_child(error)
 		_reward_placement_banner(bar)
 		bar.add_child(_top_actions)
+		bar.visible = bar.get_combined_minimum_size().y > 0
 	else:
 		_add_header_relics(bar)
 		if phase != "result":
@@ -521,10 +524,10 @@ func _add_draft_cards(cards: HBoxContainer, offers: Array, phase: String, compac
 			continue
 		var entry: Dictionary = ArenaSim.TILES[id]
 		var info := str(entry.get("description", ""))
-		var card := _choice(cards, entry.label, info, "Choose", func(): _pick_draft(phase, id))
+		var card := _choice(cards, entry.label, info, "Choose", func(): _pick_draft(phase, id), false, compact_classes)
 		var hero_id: String = _run.data.get("pending_recruit", _run.data.get("hero", ""))
-		_add_tile_header(card, id, entry, hero_id)
-		_style_tile_choice(card, id, false)
+		_add_tile_header(card, id, entry, hero_id, compact_classes)
+		_style_tile_choice(card, id, compact_classes)
 		if id == ClassDecks.starter(hero_id):
 			var badge := _label("Class starter", 15, TEAL)
 			card.add_child(badge)
@@ -928,11 +931,18 @@ func _reward() -> void:
 		if _run.reward_reroll_prefers_copy():
 			reroll.tooltip_text = "This reroll favors a tile you already own. " + reroll.tooltip_text
 		actions.add_child(reroll)
-	if _battle_overlay:
-		var space := Control.new()
-		space.mouse_filter = MOUSE_FILTER_IGNORE
-		space.size_flags_vertical = SIZE_EXPAND_FILL
-		_layout.add_child(space)
+	if not _run.save_error.is_empty():
+		notice.text = _run.save_error
+		_show_reward_notice(notice)
+
+
+func tile_reward_minimum_height() -> float:
+	if not _battle_overlay or not is_visible_in_tree() or not is_instance_valid(_layout) \
+			or _run.data.get("phase") != "reward" or not _run.elite_relic_offers().is_empty():
+		return 0.0
+	var margin := _layout.get_parent() as MarginContainer
+	return ceilf(_layout.get_combined_minimum_size().y + margin.get_theme_constant("margin_top") \
+		+ margin.get_theme_constant("margin_bottom"))
 
 
 func _add_reward_copy_pips(header: HBoxContainer, action: Button, id: String) -> void:
@@ -1078,6 +1088,13 @@ func _reward_heading(title: String, milestone: String, hero_id: String) -> void:
 			if portrait != null:
 				portrait.custom_minimum_size = Vector2(22, 22)
 		_responsive(fit_heading, row)
+		var placement := _layout.find_child("RewardPlacement", true, false) as Label
+		if placement != null:
+			var placement_row := placement.get_parent() as Control
+			placement_row.reparent(row, false)
+			var bar := _layout.get_node_or_null("RunHeader") as Control
+			if bar != null and bar.get_combined_minimum_size().y == 0:
+				bar.hide()
 	if not milestone.is_empty():
 		if _battle_overlay:
 			context.tooltip_text = milestone
@@ -1868,7 +1885,7 @@ func _choice(parent: Control, name: String, body: String, cta: String, chosen: C
 	details.size_flags_vertical = SIZE_SHRINK_BEGIN
 	card.add_child(details)
 	if not cta.is_empty():
-		var action := _button(cta, chosen, true, false, preview)
+		var action := _button(cta, chosen, true, compact, preview)
 		action.disabled = disabled
 		card.add_child(action)
 	return card
@@ -1958,7 +1975,8 @@ func _add_tile_header(card: VBoxContainer, id: String, spec: Dictionary, owner :
 func _style_tile_choice(card: VBoxContainer, id: String, compact: bool, hover_preview := false) -> void:
 	var panel := card.get_parent() as PanelContainer
 	var spec: Dictionary = ArenaSim.TILES[id]
-	var frame_margin := 5 if compact else 15
+	var inline_header := compact and not hover_preview
+	var frame_margin := (3 if inline_header else 5) if compact else 15
 	panel.name = "TileChoice_" + id
 	panel.set_meta("grounded_tile_choice", true)
 	panel.add_theme_stylebox_override("panel", _tile_card_frame(spec, false, frame_margin))
@@ -1975,7 +1993,7 @@ func _style_tile_choice(card: VBoxContainer, id: String, compact: bool, hover_pr
 				surface.custom_minimum_size.x = maxf(0, share)
 		_responsive(fit_widths, choice_row)
 		fit_widths.call_deferred()
-	card.add_theme_constant_override("separation", 3 if compact else 8)
+	card.add_theme_constant_override("separation", (1 if inline_header else 3) if compact else 8)
 	var header := card.get_child(0) as HBoxContainer
 	if header != null:
 		for child in header.get_children():
@@ -1998,7 +2016,7 @@ func _style_tile_choice(card: VBoxContainer, id: String, compact: bool, hover_pr
 	card.move_child(identity, 1)
 	var art := TileChoiceArt.new()
 	art.name = "TileChoiceArtwork"
-	var art_height := 48 if hover_preview else (24 if compact else 58)
+	var art_height := 48 if hover_preview else (20 if compact else 58)
 	art.configure(GameIcons.icon(GameIcons.tile(id, spec)), GameIcons.rarity(spec), art_height)
 	art.custom_minimum_size = Vector2.ONE * art_height
 	identity.add_child(art)
@@ -2020,10 +2038,9 @@ func _style_tile_choice(card: VBoxContainer, id: String, compact: bool, hover_pr
 		details.size_flags_vertical = SIZE_SHRINK_BEGIN
 		var fit_copy := func():
 			var dense := compact and not hover_preview and size.x < 1000 and str(spec.description).length() > 380
-			var cramped := dense and size.y < 370
-			var points := (11 if cramped else 12) if dense else (14 if compact else 15)
+			var points := 13 if dense else (14 if compact else 15)
 			details.add_theme_font_size_override("normal_font_size", points)
-			details.add_theme_constant_override("line_separation", -5 if cramped else (-3 if dense else 0))
+			details.add_theme_constant_override("line_separation", -2 if dense else 0)
 		_responsive(fit_copy, details)
 	var stats := card.find_child("TileStats", true, false) as HBoxContainer
 	if stats != null:
@@ -2040,6 +2057,8 @@ func _style_tile_choice(card: VBoxContainer, id: String, compact: bool, hover_pr
 		holder.remove_child(stats)
 		stats.queue_free()
 		metrics.name = "TileStats"
+		if inline_header:
+			_pack_tile_choice_header(card, header, identity, metrics, spec)
 	var action := card.find_child("RewardTile_" + id, true, false) as Button
 	if action != null:
 		action.text = ""
@@ -2058,9 +2077,28 @@ func _style_tile_choice(card: VBoxContainer, id: String, compact: bool, hover_pr
 		action.focus_exited.connect(func(): highlight.call(false))
 
 
+func _pack_tile_choice_header(card: VBoxContainer, header: HBoxContainer, identity: HBoxContainer, metrics: HFlowContainer, spec: Dictionary) -> void:
+	# Keep every stat and ownership cue while giving complete ability copy the space.
+	(metrics.get_parent() as VBoxContainer).add_theme_constant_override("separation", 1)
+	metrics.add_theme_constant_override("h_separation", 5)
+	for item: Control in header.get_children():
+		if item.name == "TileHeroBadge":
+			item.reparent(identity, false)
+		else:
+			item.reparent(metrics, false)
+			if item is Label and item.name == "TileRarityBadge":
+				item.text = GameIcons.rarity_name(spec)
+				item.size_flags_horizontal = SIZE_SHRINK_BEGIN
+				item.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+				metrics.move_child(item, 0)
+	card.remove_child(header)
+	header.queue_free()
+
+
 func _tile_card_frame(spec: Dictionary, selected := false, margin := 18) -> StyleBoxFlat:
 	var color := GameIcons.rarity(spec)
 	var frame := _rarity_frame(spec, PANEL.lerp(color, 0.13 if selected else 0.04), 9, margin)
+	frame.content_margin_left = maxf(margin, 6)
 	if selected:
 		frame.set_border_width_all(2)
 		frame.border_width_left = 5
