@@ -9,6 +9,7 @@ const EnemyChoreography = preload("res://scripts/enemy_attack_choreography.gd")
 const CombatSpritePose = preload("res://scripts/combat_sprite_pose.gd")
 const CombatSpriteSheet = preload("res://scripts/combat_sprite_sheet.gd")
 const CombatAudio = preload("res://scripts/combat_audio.gd")
+const DiscoveryRelicVisuals = preload("res://scripts/discovery_relic_visuals.gd")
 const WORLD_SIZE := Vector2(1000.0, 520.0)
 const MAX_CASTS := 48
 const MAX_COMBAT_NUMBERS := 64
@@ -88,6 +89,7 @@ const EFFECT_LENGTHS := {
 	"longshot_prism": 0.38,
 	"class_relic": 0.52,
 	"class_relic_ready": 0.52,
+	"discovery_relic": 0.52,
 	"class_relic_wave": 0.44,
 	"retreat": 0.46,
 	"charge": 0.50,
@@ -360,7 +362,9 @@ func present(units_data: Array, events: Array, tick := 0, attack_cues: Array = [
 			continue
 		var kind: String = ENCOUNTER_EFFECTS.get(tile, event.get("kind", ""))
 		if kind == "relic_proc":
-			if tile in RELIC_EFFECTS:
+			if event.has("discovery_relic"):
+				kind = "discovery_relic"
+			elif tile in RELIC_EFFECTS:
 				kind = tile
 			elif CLASS_RELIC_GLYPHS.has(tile):
 				kind = "class_relic"
@@ -1866,9 +1870,15 @@ func _draw_dashed_ellipse(center: Vector2, radius: Vector2, warning: Color, widt
 
 func _draw_ground_effect(effect: Dictionary, field: Rect2) -> void:
 	var kind: String = effect.kind
+	if kind == "pull" and effect.has("discovery_relic"):
+		return # The real movement uses the Wakehook's textured flourish below.
 	var from_point := _project(effect.from, field)
 	var to_point := _project(effect.to, field)
 	var progress := float(effect.age) / float(EFFECT_LENGTHS[kind])
+	if kind == "discovery_relic":
+		var size_scale := clampf(minf(field.size.x / WORLD_SIZE.x, field.size.y / WORLD_SIZE.y), 0.52, 1.3)
+		DiscoveryRelicVisuals.draw(self, effect, from_point, to_point, progress, size_scale)
+		return
 	var opacity := 1.0 - progress
 	var status_center := from_point.lerp(to_point, 0.5) if kind == "hammer_collision" else to_point
 	var status_footprint := float(effect.get("radius", 0.0)) * field.size / WORLD_SIZE

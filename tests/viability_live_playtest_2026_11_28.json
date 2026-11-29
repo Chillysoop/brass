@@ -1,0 +1,340 @@
+{
+  "date": "2026-11-28",
+  "status": "complete",
+  "method": "Informed implementation playtests using the live Windows game UI only for every run choice. The root played the first attempt's Act I and opening of Act II; its viability agent continued the same actual run. No forced live seed, reward, health, win or advancement. Profile copies isolate the user's real saves.",
+  "profile": "C:/Users/conne/AppData/Local/Temp/brass-relic-viability-live-6b397f076e304afebd51573f2ef20dff",
+  "attempts": [
+    {
+      "number": 1,
+      "build": "52053b25cdc94199c8c4523e3bc97720c8c86f90",
+      "lead": "breaker",
+      "recruit": "hexwright",
+      "difficulty": "medium",
+      "seed": 3254172023,
+      "result": "victory",
+      "bosses": [
+        "Tollkeeper",
+        "Repairmaster"
+      ],
+      "stat_meta_or_selected_mastery": false,
+      "final_hp": {
+        "breaker": 0,
+        "hexwright": 100
+      },
+      "health_checkpoints": [
+        {
+          "point": "Before Tollkeeper",
+          "breaker": 93
+        },
+        {
+          "point": "After Tollkeeper",
+          "breaker": 3
+        },
+        {
+          "point": "After Upper Gate Patrol",
+          "breaker": 0,
+          "hexwright": 92
+        },
+        {
+          "point": "After solo Hexwright Relay Duel",
+          "breaker": 0,
+          "hexwright": 61
+        },
+        {
+          "point": "First Act II shop recovery",
+          "breaker": 15,
+          "hexwright": 76
+        },
+        {
+          "point": "After Guard-first Gate Watch",
+          "breaker": 8,
+          "hexwright": 76
+        },
+        {
+          "point": "Second Act II shop recovery",
+          "breaker": 23,
+          "hexwright": 91
+        },
+        {
+          "point": "Final rest",
+          "breaker": 53,
+          "hexwright": 100
+        }
+      ],
+      "observed_choices": [
+        "Original Breaker Maul and Brass Metronome opening.",
+        "Purchased a second Maul, combined a third reward into a Guard-granting path and used a rest upgrade.",
+        "Smith upgraded Fault Cleaver to Fault Mantle.",
+        "Claimed Legendary Breaker Maul Incendiary and Bastion Medal after Act I.",
+        "Recruited Hexwright with the Dragline kit.",
+        "Added Rare Gravity Net and Common Gravity Exchange to the recruit.",
+        "Passed two fallen-hero rewards for six gold each to fund recovery.",
+        "Shop Recover for twelve gold revived Breaker and healed both heroes by fifteen HP.",
+        "Bought Bridgeplate for thirty gold.",
+        "Moved Fault Mantle before Exposed Joint and placed Incendiary at the final tile endpoint.",
+        "Replaced Hexwright's short-range Pike Thrust with Uncommon Scattershot, sliding the other tiles into the remaining space.",
+        "Bought one-slot Brace for fifteen gold; it automatically filled Breaker's empty first slot.",
+        "Used the existing All Lowest HP targeting control on Hexwright for Repairmaster's smaller support enemies."
+      ],
+      "final_sequences": {
+        "breaker": [
+          "Brace",
+          "Fault Mantle",
+          "Exposed Joint",
+          "Breaker Maul Incendiary"
+        ],
+        "hexwright": [
+          "Severing Tether",
+          "Scattershot",
+          "Gravity Net",
+          "Gravity Exchange"
+        ]
+      },
+      "relics": [
+        "Brass Metronome",
+        "Bastion Medal",
+        "Bridgeplate"
+      ],
+      "trophies": {
+        "breaker": "Fault Inscription",
+        "hexwright": "Skybreaker"
+      },
+      "masteries_unlocked": [
+        "breaker",
+        "hexwright"
+      ],
+      "marks_earned": 29,
+      "marks_after_run": 197,
+      "findings": [
+        "Breaker can clear Medium but showed strong survival pressure: three HP after Act I and two later defeats.",
+        "The recruit completed a fight alone and survived the final boss unhurt after ranged replacement and existing lowest-HP targeting.",
+        "Moving Guard earlier in the timeline and using shop recovery were meaningful recovery decisions.",
+        "Shop recovery revives fallen heroes, but the visible fifteen-HP wording does not explicitly teach that behavior.",
+        "Reward drag placement, same-width swapping, slide packing, full-text trophy cards and auto-advance worked throughout this continuation."
+      ],
+      "save_snapshot": "C:/Users/conne/AppData/Local/Temp/brass-relic-viability-live-6b397f076e304afebd51573f2ef20dff/run1-breaker-result-snapshot.json"
+    },
+    {
+      "number": 2,
+      "build": "52053b25cdc94199c8c4523e3bc97720c8c86f90",
+      "lead": "hexwright",
+      "recruit": "breaker",
+      "difficulty": "medium",
+      "seed": 3493343765,
+      "result": "victory",
+      "bosses": [
+        "Tollkeeper",
+        "Gilded Marshal"
+      ],
+      "stat_meta_or_selected_mastery": false,
+      "final_hp": {
+        "hexwright": 65,
+        "breaker": 59
+      },
+      "health_checkpoints": [
+        {
+          "hexwright": 100,
+          "point": "Opening and Piston Guard"
+        },
+        {
+          "hexwright": 90,
+          "point": "Crane gamble lost"
+        },
+        {
+          "hexwright": 8,
+          "point": "After Tollkeeper"
+        },
+        {
+          "hexwright": 11,
+          "breaker": 92,
+          "point": "After Upper Gate Patrol"
+        },
+        {
+          "hexwright": 17,
+          "breaker": 98,
+          "point": "After Gate Watch"
+        },
+        {
+          "hexwright": 32,
+          "breaker": 100,
+          "point": "First Act II recovery"
+        },
+        {
+          "hexwright": 38,
+          "breaker": 100,
+          "point": "After Piston Guard"
+        },
+        {
+          "hexwright": 53,
+          "breaker": 100,
+          "point": "Second Act II recovery"
+        },
+        {
+          "hexwright": 83,
+          "breaker": 100,
+          "point": "Final rest"
+        }
+      ],
+      "observed_choices": [
+        "Selected Hexwright through the public roster menu; seed input remained blank.",
+        "Pocket Bell appeared in the natural starter relic three.",
+        "Chose Convergence Pulse; free Traveling Smith upgrade to Orbital Shield.",
+        "Added Shrapnel and Furnace Burst, lost a crane gamble for ten HP.",
+        "Purchased Bulwark Bell and replaced Shrapnel to prioritize party protection.",
+        "Rest forged Furnace Burst Vortex; boss Skybreaker replaced it.",
+        "Selected Tollkeeper Repair Kit for healing on fully blocked hits.",
+        "Recruited Breaker with Shield and Maul.",
+        "Collected three Shield Taps through two rewards; reward combine offered the branch screen and selected Covering.",
+        "Purchased Shoulder Check; selected a second Uncommon Shield Tap Covering reward.",
+        "Used two shop Recover purchases and final rest heal."
+      ],
+      "final_sequences": {
+        "hexwright": [
+          "Orbital Shield",
+          "Bulwark Bell",
+          "Skybreaker"
+        ],
+        "breaker": [
+          "Shield Tap Covering",
+          "Breaker Maul",
+          "Shoulder Check",
+          "Shield Tap Covering"
+        ]
+      },
+      "relics": [
+        "Pocket Bell",
+        "Tollkeeper Repair Kit"
+      ],
+      "trophies": {
+        "hexwright": "Worldbreaker",
+        "breaker": "Event Horizon"
+      },
+      "marks_earned": 29,
+      "marks_after_run": 226,
+      "findings": [
+        "Tollkeeper drained Hexwright from ninety to eight HP despite regular Guard.",
+        "A protective frontline recruit and healing from blocked hits recovered the lead through subsequent combats.",
+        "Both heroes survived the final Marshal boss; the attempt used no stat meta or selected mastery.",
+        "Reward combine worked without manually adjoining the two already owned copies.",
+        "No general ranged misses or stuck combat were observed.",
+        "Common Furnace Burst is four slots wide while its moved-target condition lasts three beats, so a solo immediately preceding pull cannot trigger that bonus by itself; useful to make timing legible, without forcing a recipe."
+      ],
+      "save_snapshot": "C:/Users/conne/AppData/Local/Temp/brass-relic-viability-live-6b397f076e304afebd51573f2ef20dff/run2-hexwright-result-snapshot.json"
+    },
+    {
+      "number": 3,
+      "build": "Candidate PCK 437030248128230576BBB05CB5AE0258E96A9B9F923FB6DA864191A3D98CB674",
+      "lead": "rune_smith",
+      "recruit": null,
+      "difficulty": "medium",
+      "seed": 161874511,
+      "result": "defeat",
+      "defeated_by": "Tollkeeper",
+      "stat_meta_or_selected_mastery": false,
+      "final_hp": {
+        "rune_smith": 0
+      },
+      "health_checkpoints": [
+        {
+          "rune_smith": 97,
+          "point": "After Gate Trial"
+        },
+        {
+          "rune_smith": 91,
+          "point": "After Wall Patrol"
+        },
+        {
+          "rune_smith": 91,
+          "point": "After Gate Watch"
+        },
+        {
+          "rune_smith": 91,
+          "point": "Tollkeeper entry"
+        }
+      ],
+      "observed_choices": [
+        "Rune Smith was in the natural three-hero offer; no roster shortcut needed and random seed input remained blank.",
+        "Sanctuary Censer appeared naturally with Copper Compass and Bridgeplate after buying the four relic folios. Chose Censer to exercise new content; its activation depended on later support tile availability.",
+        "Selected Slam starter and Runic Repeater opening reward.",
+        "Traveling Smith upgraded Slam to Sundering Slam.",
+        "Natural reward drafts offered two more Sundering Slams, combining the three into Rare Armor Crush.",
+        "Shop purchased Crossfire for twenty-eight gold. Available shop tiles were Shove, Grapple, Crossfire and Armor Crush; no non-damaging or Guard tile.",
+        "Rest upgraded Armor Crush to Epic Hammerfall; used the damage upgrade at ninety-one HP instead of restoring nine HP."
+      ],
+      "final_sequences": {
+        "rune_smith": [
+          "Hammerfall",
+          "Runic Repeater",
+          "Crossfire"
+        ]
+      },
+      "relics": [
+        "Sanctuary Censer"
+      ],
+      "marks_earned": 1,
+      "marks_after_run": 183,
+      "boss_hp_remaining": null,
+      "boss_hp_note": "Not retained in the post-run save; no exact remaining HP or percentage is claimed.",
+      "post_run_combat_damage": {
+        "hammerfall": 142,
+        "runic_repeater": 61,
+        "crossfire": 45
+      },
+      "findings": [
+        "Defeat was a real completed run, with no forced seed, offers, health or advancement.",
+        "The final build had no Guard, healing or non-damaging tile. Sanctuary Censer remained dormant, so this attempt verifies its unlocked draft appearance and artwork but not its gameplay activation or proc visuals.",
+        "The upgraded heavy strike and Runic Repeater both dealt recorded damage; this loss does not establish a general mechanical failure.",
+        "A single damage-focused build and a conditional starter relic do not prove overall Rune Smith class balance. The model cohort and additional positive kit access should be considered separately.",
+        "Reward combines and rest upgrades worked, and the run ended cleanly with the earned Mark banked."
+      ],
+      "save_snapshot": "C:/Users/conne/AppData/Local/Temp/brass-relic-viability-live-6b397f076e304afebd51573f2ef20dff/run3-runesmith-result-snapshot.json"
+    }
+  ],
+  "pending": [],
+  "new_relic_folio_ui": {
+    "candidate_pck": "C:/Users/conne/AppData/Local/Temp/brass-discovery-packed-ddef3e19030c4c3dad80c841208b1b31/BrassDiscoveryCandidate.pck",
+    "opening_marks": 226,
+    "purchases": [
+      {
+        "marks_after": 216,
+        "cost": 10,
+        "name": "Motion Folio"
+      },
+      {
+        "marks_after": 206,
+        "cost": 10,
+        "name": "Restoration Folio"
+      },
+      {
+        "marks_after": 194,
+        "cost": 12,
+        "name": "Resonance Folio"
+      },
+      {
+        "marks_after": 182,
+        "cost": 12,
+        "name": "Cadence Folio"
+      }
+    ],
+    "total_cost": 44,
+    "foundations_stat_unlocks_bought": 0,
+    "persisted_meta_ids": [
+      "motion_folio",
+      "restoration_folio",
+      "resonance_folio",
+      "cadence_folio"
+    ],
+    "new_relic_naturally_offered": "Sanctuary Censer",
+    "portrait_check": "Painted censer displayed cleanly as a complete artifact, separate from tile cards.",
+    "tooltip_observation": "Native node hover popups for Restoration and Cadence were almost full game height with blank lower space. Parent independently reproduced and fixed this separately after this PCK was built; this UI run did not verify that later fix."
+  },
+  "limits": [
+    "Three informed UI-only attempts, not blind first-time-player tests. The first was handed off from root at Act II.",
+    "The baseline and candidate differ; these three runs are illustrative outcomes rather than a controlled estimate of win rates.",
+    "No additional attempts or seed fishing were performed after the Rune loss.",
+    "All live choices used visible UI; save inspection occurred only after completed attempts for factual results.",
+    "Copied save profile has all twelve classes available and prior progression currency, but no stat meta or selected mastery was used in these attempts.",
+    "New relic activation effects were not verified by the Rune attempt because its equipped Censer never found a support trigger."
+  ],
+  "game_closed_after_playtest": true
+}

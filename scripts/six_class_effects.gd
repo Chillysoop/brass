@@ -555,6 +555,7 @@ static func _triage(sim, actor: Dictionary, tile_id: String, tile: Dictionary) -
 		if remaining <= 0:
 			break
 	if remaining > 0:
+		sim.DiscoveryRelicEffects.on_heal_attempt(sim, actor, actor, tile_id, remaining, 0)
 		sim._guard_from_tile(actor, actor, mini(remaining, int(tile.get("six_triage_overflow_guard", 0))), tile_id)
 
 
@@ -562,6 +563,8 @@ static func _heal(sim, actor: Dictionary, recipient: Dictionary, tile_id: String
 	if amount <= 0 or actor.hp <= 0 or recipient.is_empty() or recipient.hp <= 0:
 		return 0
 	var restored := mini(amount, int(recipient.max_hp) - int(recipient.hp))
+	if label != "Prism triage":
+		sim.DiscoveryRelicEffects.on_heal_attempt(sim, actor, recipient, tile_id, amount, restored, details)
 	if restored > 0:
 		recipient.hp += restored
 		var event_details := details.duplicate()

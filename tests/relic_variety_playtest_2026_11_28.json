@@ -1,0 +1,337 @@
+{
+  "date": "2026-11-28",
+  "baseline_build": "52053b25cdc94199c8c4523e3bc97720c8c86f90",
+  "status": "validated",
+  "scope": "Eight shared relics with between-run content unlocks, measured reward freshness, targeted Breaker/Hexwright/Rune Smith viability checks, and a narrow defensive-access improvement.",
+  "constraints": [
+    "Map environmental work remains paused.",
+    "The existing 12 classes, targeting controls, signatures and forge paths remain.",
+    "No enemy previews, tips, prescribed named-tile pairs, health costs, Guard spending or Burn consumption were added.",
+    "Current saved offers and old owned tile/relic IDs remain supported.",
+    "Actual extra strikes resolve at the triggering tile endpoint, including the final slot; secondary effects cannot recursively trigger themselves or roll criticals."
+  ],
+  "implementation": {
+    "folios": {
+      "motion_folio": {
+        "marks": 10,
+        "relics": [
+          "wakehook_spool",
+          "breakwater_seed"
+        ]
+      },
+      "restoration_folio": {
+        "marks": 10,
+        "relics": [
+          "overflow_lantern",
+          "mercy_distiller"
+        ]
+      },
+      "resonance_folio": {
+        "marks": 12,
+        "relics": [
+          "echo_prism",
+          "palimpsest_seal"
+        ]
+      },
+      "cadence_folio": {
+        "marks": 12,
+        "relics": [
+          "cadence_wheel",
+          "sanctuary_censer"
+        ]
+      }
+    },
+    "progression": "Four independent content nodes in Aether Chart > Relic Folios. No stat prerequisite. Locked relics cannot enter future starter/shop/elite pools; unlocked shared pools avoid owned duplicates. Purchases remain blocked during expeditions. Foundations retains its original nodes.",
+    "relic_rules": {
+      "wakehook_spool": "A primary hit against a recently displaced foe pulls a different nearby foe toward it; actual travel, walls, bodies and resistance determine the result.",
+      "overflow_lantern": "Surplus tile healing grants its recipient finite reach for later primary hits. Shared triage counts only the final unused budget.",
+      "mercy_distiller": "Actual tile healing relays half the restored HP, rounded up and capped at four, to a different injured hero.",
+      "echo_prism": "Eligible mark/charge/stored hits fork half their actual HP damage, capped at six, to another nearby enemy; relic, flurry and Burn packets do not recurse.",
+      "palimpsest_seal": "A primary kill of a marked or linked foe places one phantom mark on another nearby foe for a later fixed strike. Existing marks remain.",
+      "cadence_wheel": "Completing three different tile widths primes a later primary to repeat part of its actual HP damage, capped at eight. The priming cast cannot spend the charge.",
+      "breakwater_seed": "Actual stripped enemy Guard heals a nearby injured hero. Ordinary Guard absorption does not qualify.",
+      "sanctuary_censer": "A successful non-damaging tile primes a later primary to splash a different nearby foe. The finite charge waits for a valid target."
+    },
+    "relic_limits": "Per-hero/per-loop eligibility, finite durations and charges, actual HP/movement checks, source activation credit, fresh-fight reset, and no invented native attack/body replay.",
+    "breaker_adjustment": "Added existing Common Iron Vow to the end of Breaker's deck and alternate-starter list: 21 Commons and five alternates. All twenty prior Commons and old ordering/IDs remain. It adds an attacking Guard option; no passive, health, enemy or other-class baseline stats changed.",
+    "rewards": "Prefer alternatives for avoidable repeated same-tier trees and recently shown unowned choices. Preserve higher-tier rewards from owned trees, authored signatures, held-pair third copies, rarity and class eligibility, and current saved offers. Histories are bounded to the last displayed draft per hero and last shop.",
+    "legacy_named_pairs": "Removed the older Warden/Hexwright/Starshot opening-to-named-follow-up reservations. General class/signature/copy rules remain; no new relic injects a named companion tile.",
+    "art": "Eight original painted PNG portraits, eight original SVG HUD illustrations and four folio icons. Native generated portrait pixels are copied losslessly; prompt and imagegen provenance files are committed beside the art.",
+    "effects_audio": "Eleven short textured passive motifs and colored relic icons. Utility notes use existing original instruments; actual hits and heals keep their event-driven sounds. New passive cues preserve the current body animation and preparation. The original 36-instrument bounded mixer remains.",
+    "recovery_copy": "Corrected the shop's living-heroes-only tooltip and added a visible revival notice when a hero has fallen; the existing 15-HP/12-gold behavior is unchanged.",
+    "folio_tooltips": "A live-menu defect in the native hover wrapper was caught after static previews passed. Reset the tooltip popup after deferred text wrapping, explicitly excluding the main window. All four real native folio hovers now show complete text in bounded content-height windows."
+  },
+  "validation": {
+    "broad_regressions": {
+      "expected": 91,
+      "passed": 91,
+      "stderr_bytes": 0,
+      "gpu_only_headless_skip_notices": 2,
+      "gpu_skip_coverage": "Actual-PCK full contact and identity GPU checks cover the two headless-only skip notices.",
+      "initial_failures_retained": 6,
+      "initial_failure_explanation": "Five in-flight editing parse cascades and an over-short forge timeout are retained alongside passing final reruns.",
+      "chart_follow_up": "After the aggregate, the chart-only native-popup correction passed the extended full progression GPU suite (14.64s) and final actual-PCK progression (14.09s), all with empty stderr. Actual native hover for all four folios at856x535 preserves complete copy, bounded popup minimums and main-window size. Two affected headless suites were also rerun after the correction."
+    },
+    "discovery_combat": "Passed all eight relics at ordinary and final-slot endpoints with 1x/3x trace equality, expiry, actual resource accounting, source attribution, non-recursion and reset.",
+    "discovery_gpu": "Passed all eight painted PNG/HUD assets and eleven finite distinct motifs, native body/preparation isolation and real endpoint cues. A white-icon GPU resource-lifetime defect was caught and fixed with retained texture references.",
+    "real_mixer": {
+      "all_eight_relics_procced": true,
+      "heroes": 3,
+      "speed": 3,
+      "volume_percent": 100,
+      "captured_frames": 201728,
+      "maximum_voices": 10,
+      "peak": 0.339607983827591,
+      "rms": 0.0427450830987498,
+      "discarded_frames": 0,
+      "actual_exported_package": true
+    },
+    "progression_ui": "Passed purchase gates, owned/locked/save compatibility, compact chart and illustrated full-rule tooltips, 36 draft layouts covering all eight relics and one/two/three heroes, plus the compact fallen-party shop. Actual Recover click restored 15 HP for 12 gold; a 230px compact services column fixes the formerly clipped Buy button while retaining complete text.",
+    "packed_runtime": {
+      "passed": true,
+      "method": "Final isolated exported PCK with no source path/fallback. GPU core, progression with actual native hover popups, and visual/mixer modes all passed with empty stderr.",
+      "sha256": "879A4928BAEF9CB05ED35949A438611448F718BB8C7192176D9B5BF8D80801A5",
+      "bytes": 64902440,
+      "core_seconds": 8.75,
+      "progression_seconds": 14.09,
+      "visual_seconds": 7.07,
+      "catalog": {
+        "tiles": 1249,
+        "authored_roots": 185,
+        "native_motions": 116,
+        "native_textures": 114,
+        "audio_instruments": 36,
+        "new_relics": 8,
+        "new_pngs": 8,
+        "new_svgs": 12
+      }
+    },
+    "scoped_headless_reruns": {
+      "value": [
+        {
+          "Suite": "discovery_relic_progression_test",
+          "Passed": true,
+          "ExitCode": 0,
+          "Seconds": 6.76,
+          "TimedOut": false,
+          "Issues": [],
+          "StderrBytes": 0,
+          "Proof": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-discovery-final-fd172d7334bb4e7d9e84aec012986563\\discovery_relic_progression_test-5d11a0127dd94e3f997da7f4cbddabd0"
+        },
+        {
+          "Suite": "arena_lab_test",
+          "Passed": true,
+          "ExitCode": 0,
+          "Seconds": 6.43,
+          "TimedOut": false,
+          "Issues": [],
+          "StderrBytes": 0,
+          "Proof": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-discovery-final-fd172d7334bb4e7d9e84aec012986563\\arena_lab_test-94e62fc95a4b4e67b81c0430184306cc"
+        }
+      ],
+      "Count": 2
+    },
+    "retained_full_catalog_gpu": "Full 1249-tile contact and identity GPU proofs retain the prior UI-tested PCK hash. SHA comparison of1054 runtime/art files confirms only the chart script changed afterward; final core/progression/visual modes use the new exported PCK."
+  },
+  "model_audits": {
+    "viability": {
+      "attempts": 464,
+      "method": "A separate public-rule-aware policy is compared with the unchanged original policy on an immutable baseline archive. Lead and naturally recruited roles are separate; multiple fixed seed cohorts include both Act I bosses. Policies use the player-accessible Classic Pocket Bell offer as a controlled relic choice and no selected masteries.",
+      "interpretation": "Mixed outcomes, with improvements for some Hexwright/Rune Smith Medium builds and persistent solo-Tollkeeper pressure. Neither policy proves human balance; original code and preliminary evidence remain available. Exact final aggregate and limitations are recorded in the linked model evidence.",
+      "limits": "The initial small adjacent-seed cohort overrepresented the Tollkeeper. A separate fixed dispersed cohort was added without selecting outcomes. Models retain nearest targeting and have known late-fight/backline-healer blind spots.",
+      "lead_results": {
+        "medium": {
+          "original": {
+            "breaker": {
+              "runs": 32,
+              "wins": 15,
+              "first_act_clears": 20
+            },
+            "hexwright": {
+              "runs": 32,
+              "wins": 11,
+              "first_act_clears": 16
+            },
+            "rune_smith": {
+              "runs": 32,
+              "wins": 10,
+              "first_act_clears": 21
+            }
+          },
+          "rule-aware": {
+            "breaker": {
+              "runs": 32,
+              "wins": 11,
+              "first_act_clears": 18
+            },
+            "hexwright": {
+              "runs": 32,
+              "wins": 14,
+              "first_act_clears": 18
+            },
+            "rune_smith": {
+              "runs": 32,
+              "wins": 14,
+              "first_act_clears": 23
+            }
+          }
+        },
+        "hard": {
+          "original": {
+            "breaker": {
+              "runs": 32,
+              "wins": 2,
+              "first_act_clears": 17
+            },
+            "hexwright": {
+              "runs": 32,
+              "wins": 1,
+              "first_act_clears": 13
+            },
+            "rune_smith": {
+              "runs": 32,
+              "wins": 1,
+              "first_act_clears": 15
+            }
+          },
+          "rule-aware": {
+            "breaker": {
+              "runs": 32,
+              "wins": 2,
+              "first_act_clears": 17
+            },
+            "hexwright": {
+              "runs": 32,
+              "wins": 2,
+              "first_act_clears": 18
+            },
+            "rune_smith": {
+              "runs": 32,
+              "wins": 0,
+              "first_act_clears": 18
+            }
+          }
+        }
+      }
+    },
+    "reward_freshness": {
+      "method": "Immutable baseline and final candidate use the same existing policies and real fights across twelve lead classes, Medium/Hard, eight seeds and two policies. Death ends each attempt; raw displayed drafts, inventories, rarity, paid rerolls and shops are retained. Intermediate snapshots are not substituted for the final comparison.",
+      "final_counts": {
+        "baseline": {
+          "runs": 384,
+          "wins": 166,
+          "drafts": 5533,
+          "draft_slots": 16599,
+          "duplicate_root_slots": 568,
+          "avoidable_unowned_repeat_slots": 305,
+          "third_copy_offers": 1749,
+          "third_copy_picks": 936,
+          "completed_combines": 623,
+          "rerolls": 480,
+          "reroll_exact_repeat_slots": 54,
+          "reroll_exact_repeat_third_copy_slots": 18,
+          "reroll_exact_repeat_other_owned_slots": 36,
+          "shops": 379,
+          "shop_avoidable_unowned_repeat_slots": 72,
+          "drafts_without_unowned_root": 215,
+          "avoidable_unowned_repeat_slot_percent": 1.8375,
+          "third_copy_offers_per_100_drafts": 31.6103,
+          "drafts_with_new_to_owned_root_percent": 96.1142
+        },
+        "candidate": {
+          "runs": 384,
+          "wins": 173,
+          "drafts": 5573,
+          "draft_slots": 16719,
+          "duplicate_root_slots": 546,
+          "avoidable_unowned_repeat_slots": 181,
+          "third_copy_offers": 1761,
+          "third_copy_picks": 902,
+          "completed_combines": 591,
+          "rerolls": 482,
+          "reroll_exact_repeat_slots": 22,
+          "reroll_exact_repeat_third_copy_slots": 22,
+          "reroll_exact_repeat_other_owned_slots": 0,
+          "shops": 378,
+          "shop_avoidable_unowned_repeat_slots": 0,
+          "drafts_without_unowned_root": 224,
+          "avoidable_unowned_repeat_slot_percent": 1.0826,
+          "third_copy_offers_per_100_drafts": 31.5988,
+          "drafts_with_new_to_owned_root_percent": 95.9806
+        }
+      },
+      "limits": "Different deaths and choices change the number of later drafts and shops. Higher-tier choices from an owned tree and held-pair repeats are often meaningful; they are not all counted as avoidable repetition. Model wins are not a human balance verdict.",
+      "relic_unlock_state": "All class roster entries unlocked; none of the new relic folios or stat meta purchased; no selected masteries.",
+      "interpretation": "Avoidable immediate unowned repeats fell, no avoidable consecutive shop repeat remained, and unchanged lone-owned paid rerolls disappeared. Third-copy offer frequency was effectively unchanged. Completed combines and the proportion of drafts with an unowned root were slightly lower; both versions offered 144 distinct families. More model wins do not establish balance."
+    }
+  },
+  "live_ui": {
+    "method": "Three informed UI-only attempts on an isolated copy of earned progression. No forced live seeds, offers, wins or advancement; no user profile edits or selected stat meta/mastery. Two baseline runs used installed52053b2; Rune Smith tested the exported candidate. The later chart-only native-tooltip fix was verified separately in a new exported package.",
+    "profile": "C:/Users/conne/AppData/Local/Temp/brass-relic-viability-live-6b397f076e304afebd51573f2ef20dff",
+    "attempt_record": "tests/viability_live_playtest_2026_11_28.json",
+    "final_outcomes": [
+      {
+        "number": 1,
+        "build": "52053b25cdc94199c8c4523e3bc97720c8c86f90",
+        "lead": "breaker",
+        "recruit": "hexwright",
+        "difficulty": "medium",
+        "seed": 3254172023,
+        "result": "victory",
+        "final_hp": {
+          "breaker": 0,
+          "hexwright": 100
+        },
+        "stat_meta_or_selected_mastery": false
+      },
+      {
+        "number": 2,
+        "build": "52053b25cdc94199c8c4523e3bc97720c8c86f90",
+        "lead": "hexwright",
+        "recruit": "breaker",
+        "difficulty": "medium",
+        "seed": 3493343765,
+        "result": "victory",
+        "final_hp": {
+          "hexwright": 65,
+          "breaker": 59
+        },
+        "stat_meta_or_selected_mastery": false
+      },
+      {
+        "number": 3,
+        "build": "Candidate PCK 437030248128230576BBB05CB5AE0258E96A9B9F923FB6DA864191A3D98CB674",
+        "lead": "rune_smith",
+        "recruit": null,
+        "difficulty": "medium",
+        "seed": 161874511,
+        "result": "defeat",
+        "final_hp": {
+          "rune_smith": 0
+        },
+        "stat_meta_or_selected_mastery": false
+      }
+    ],
+    "new_folio_purchase": "Purchased all four content-only folios for44Marks through the real menu,226 to182, and verified persisted IDs. No Foundations stat unlock bought.",
+    "new_relic_limit": "Sanctuary Censer was naturally offered and equipped, but the selected damage-heavy Rune build found no non-damaging tile on its route. The live run verifies offer/art/unlock persistence; all-eight actual proc coverage comes from separate mechanics and GPU fixtures.",
+    "interpretation": "Two full Medium victories and one first-boss defeat. Single-digit Tollkeeper survival in both successful lead runs and the damage-only Rune defeat show pressure, not a universal class or balance verdict. No further stat buff or forced winning attempt was introduced.",
+    "game_closed_after_playtest": true
+  },
+  "evidence": {
+    "discovery_combat": "C:/Users/conne/AppData/Local/Temp/brass-six-checks-e614794b2d424f74b04550279c4ba441/discovery_relic_combat_test-30cb3c06c50841aca25911f92ff86cce",
+    "discovery_visual_mixer": "C:/Users/conne/AppData/Local/Temp/brass-six-checks-e614794b2d424f74b04550279c4ba441/discovery_relic_visual_test-d1f40fcf8f614e8d97863f322ef177a3",
+    "viability_models": "C:/Users/conne/AppData/Local/Temp/brass-viability-eb14ce27c4324085adeb99d6a2fb2232/viability-combined-summary.json",
+    "freshness_models": "C:/Users/conne/AppData/Local/Temp/brass-reward-freshness-54bfc4dece8c4bdbb3bca2ee165eb98a",
+    "broad_regressions": "C:/Users/conne/AppData/Local/Temp/brass-discovery-broad-2441272a6f5b4a1d918bd8d75dc4be62",
+    "portrait_prompts": "assets/relics/discovery-portraits-provenance.json",
+    "additional_portrait_prompts": "assets/relics/discovery-portraits-extra-provenance.json",
+    "packed_runtime": "C:/Users/conne/AppData/Local/Temp/brass-discovery-final-fd172d7334bb4e7d9e84aec012986563/result.json",
+    "freshness_report": "tests/reward_freshness_audit_2026_11_28.json",
+    "packed_real_mixer": "C:/Users/conne/AppData/Local/Temp/brass-discovery-final-fd172d7334bb4e7d9e84aec012986563/evidence/discovery-relic-runtime-mix.json",
+    "broad_aggregate": "C:/Users/conne/AppData/Local/Temp/brass-discovery-broad-2441272a6f5b4a1d918bd8d75dc4be62/final-aggregate.json",
+    "native_folio_hover": "C:/Users/conne/AppData/Local/Temp/brass-discovery-packed-ddef3e19030c4c3dad80c841208b1b31/discovery_relic_progression_test-34fe9a8158c24f02a5f3326d26d57520",
+    "packed_passive_gallery": "C:/Users/conne/AppData/Local/Temp/brass-discovery-final-fd172d7334bb4e7d9e84aec012986563/evidence/discovery-relic-eleven-motifs.png",
+    "runtime_source_diff": "C:/Users/conne/AppData/Local/Temp/brass-discovery-final-fd172d7334bb4e7d9e84aec012986563/tooltip-only-source-diff.json",
+    "prior_ui_tested_package": "C:/Users/conne/AppData/Local/Temp/brass-discovery-packed-ddef3e19030c4c3dad80c841208b1b31/result.json"
+  }
+}

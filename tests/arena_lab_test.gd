@@ -525,19 +525,19 @@ func _check_storage_tile_geometry(lab: Control) -> void:
 
 
 func _check_keyword_hints() -> void:
-	var copy := "Gain 10 Guard. Mark the first target."
-	var description := TileKeywords.description(copy, 16, Color.WHITE)
-	root.add_child(description)
-	description.size = Vector2(420, 40)
-	await process_frame
-	var hovered := PackedStringArray()
-	for x: int in range(300):
-		var hint := description.get_tooltip(Vector2(x, 8))
-		if not hint.is_empty() and hint not in hovered:
-			hovered.append(hint)
-	_check(description.get_parsed_text() == copy and hovered.size() == 2,
-		"Guard and Mark should expose separate hover definitions without changing the displayed copy.")
-	description.queue_free()
+	for copy: String in ["Gain 10 Guard. Mark the first target.", "Primary hits. Primary kills."]:
+		var description := TileKeywords.description(copy, 16, Color.WHITE)
+		root.add_child(description)
+		description.size = Vector2(420, 40)
+		await process_frame
+		var hovered := PackedStringArray()
+		for x: int in range(300):
+			var hint := description.get_tooltip(Vector2(x, 8))
+			if not hint.is_empty() and hint not in hovered:
+				hovered.append(hint)
+		_check(description.get_parsed_text() == copy and hovered.size() == 2,
+			"%s exposes two separate hover definitions without changing its displayed copy." % copy)
+		description.queue_free()
 
 
 func _check_storage_popup(lab: Control) -> void:

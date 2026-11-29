@@ -19,7 +19,7 @@ const SPECIALTY_COMMONS := {
 const ALTERNATE_STARTERS := {
 	"warden": ["reversal_plate", "rampart_rush"],
 	"bulwark": ["aegis_intercept", "shieldshock"],
-	"breaker": ["domino_maul", "impact_driver", "fault_cleaver", "thunder_roll"],
+	"breaker": ["domino_maul", "impact_driver", "fault_cleaver", "thunder_roll", "iron_vow"],
 	"hexwright": ["severing_tether", "convergence_pulse", "twin_hex", "gravity_exchange"],
 	"wayfarer": ["slip_cut", "veil_step", "ghost_return", "horizon_skip"],
 	"lancer": ["phalanx_charge", "recoil_thrust"],
@@ -58,7 +58,7 @@ const DECKS := {
 		"common": ["breaker_maul", "shove", "slam", "bash", "sweep", "grapple", "fault_cleaver", "fracture_driver", "thunder_roll", "avalanche_maul"],
 		"uncommon": ["hook_sweep", "shoulder_check", "scattershot", "sundering_bolt"],
 		"extra_common": ["iron_arc", "short_fuse", "rake", "furnace_burst", "tether_dart", "bellows_strike", "spur", "stave_crush",
-			"domino_maul", "impact_driver"],
+			"domino_maul", "impact_driver", "iron_vow"],
 		"signature": "collision_hammer",
 		"extra_uncommon": ["piercing_burst", "reverse_cut", "flare_mortar"],
 		"forge": ["bash", "slam"],

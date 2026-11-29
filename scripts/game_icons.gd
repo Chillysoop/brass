@@ -140,11 +140,13 @@ static func tile(id: String, spec: Dictionary) -> String:
 
 
 static func relic(id: String) -> String:
+	if id in ["wakehook_spool", "overflow_lantern", "mercy_distiller", "echo_prism", "palimpsest_seal", "cadence_wheel", "breakwater_seed", "sanctuary_censer"]:
+		return id.replace("_", "-")
 	return RELIC_ICONS.get(id, ClassRelics.definition(id).get("icon", "relic"))
 
 
 static func relic_art(id: String) -> Texture2D:
-	if id in ["flurry_spindle", "broad_edge", "windthread_spool", "riposte_charm"]:
+	if id in ["flurry_spindle", "broad_edge", "windthread_spool", "riposte_charm", "wakehook_spool", "overflow_lantern", "mercy_distiller", "echo_prism", "palimpsest_seal", "cadence_wheel", "breakwater_seed", "sanctuary_censer"]:
 		var path := "res://assets/relics/%s.png" % id.replace("_", "-")
 		if ResourceLoader.exists(path, "Texture2D"):
 			return load(path) as Texture2D

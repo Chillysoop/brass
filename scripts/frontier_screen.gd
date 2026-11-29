@@ -1428,16 +1428,16 @@ func _shop() -> void:
 		_shop_stock_card(ledger if extra else stock, id, notice)
 	if offers.is_empty():
 		stock.add_child(_label("Sold out", 20, MUTED))
-	var services := _panel_stack(counter, Vector2(190, 0))
+	var compact_services := size.y < 650
+	var services := _panel_stack(counter, Vector2(230 if compact_services else 190, 0))
 	services.get_parent().name = "ShopServices"
 	services.get_parent().size_flags_horizontal = SIZE_SHRINK_END
 	services.get_parent().add_theme_stylebox_override("panel", _box(Color("#352b25"), Color("#b39460"), 7, 10))
-	var compact_services := size.y < 650
 	services.add_theme_constant_override("separation", 4 if compact_services else 8)
 	services.add_child(_label("SERVICES", 17, GOLD, true))
 	var recovery := HBoxContainer.new()
 	recovery.name = "ShopRecovery"
-	recovery.add_child(CombatIcons.stat("health", "+15", 18, "Restore 15 health to each living hero."))
+	recovery.add_child(CombatIcons.stat("health", "+15", 18, "Restore 15 HP to each hero, including fallen heroes."))
 	if _party().size() > 1:
 		recovery.add_child(_label("each", 13, MUTED))
 	services.add_child(recovery)
@@ -1445,12 +1445,17 @@ func _shop() -> void:
 	var healing := _coin_button("Recover", "12", func(): _refresh_after_choice(_run.shop_heal()),
 		int(_run.data.get("gold", 0)) < 12 or used or not _party_needs_healing())
 	healing.name = "ShopHeal"
-	healing.tooltip_text = "Healing purchased." if used else "Restore 15 HP to each living hero for 12 gold."
+	healing.tooltip_text = "Healing purchased." if used else "Restore 15 HP to each hero for 12 gold. Fallen heroes revive with up to 15 HP."
 	if used:
 		healing.text = "Purchased"
 		for child in healing.get_children():
 			child.hide()
 	services.add_child(healing)
+	if not used and _party().any(func(hero: Dictionary): return int(hero.get("hp", 0)) <= 0):
+		var revival := _label("Revives fallen heroes", 13, CREAM)
+		revival.name = "ShopRevivalNotice"
+		revival.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		services.add_child(revival)
 	if used or not _party_needs_healing():
 		services.add_child(_label("Purchased" if used else "Full health", 13, MUTED))
 	services.add_child(HSeparator.new())
@@ -1764,14 +1769,14 @@ func _chart() -> void:
 			"available": available,
 			"branch": {
 				"stout_start": "Vitality", "purse": "Supplies", "relic_archive": "Supplies", "navigation": "Navigation"
-			}.get(id, "Artifice"),
+			}.get(id, "Relic folio" if id in FrontierRun.DiscoveryRelics.GROUPS else "Artifice"),
 			"kind": {
 				"stout_start": "Starting health", "purse": "Starting gold",
 				"curated_cache": "Tile unlock", "relic_archive": "Relic unlock",
 				"blink_artifice": "Reward unlock", "wayfarers_pin": "Relic unlock", "navigation": "Event unlock",
 				"shot_artifice": "Reward unlock", "guard_artifice": "Reward unlock",
 				"enchantments": "Reward unlock"
-			}.get(id, "Upgrade")
+			}.get(id, "Relic unlock" if id in FrontierRun.DiscoveryRelics.GROUPS else "Upgrade")
 		})
 	_aether_chart.render(int(_run.profile.get("marks", 0)), entries, _run.data.is_empty())
 

@@ -9,6 +9,7 @@ const StellarCinderTiles = preload("res://scripts/stellar_cinder_tiles.gd")
 const StellarCinderEffects = preload("res://scripts/stellar_cinder_effects.gd")
 const SixClassTiles = preload("res://scripts/six_class_tiles.gd")
 const SixClassEffects = preload("res://scripts/six_class_effects.gd")
+const DiscoveryRelicEffects = preload("res://scripts/discovery_relic_effects.gd")
 const UniversalTileUpgrades = preload("res://scripts/universal_tile_upgrades.gd")
 const GlassPilotEnemies = preload("res://scripts/glass_pilot_enemies.gd")
 const MoonPilotEnemies = preload("res://scripts/moon_pilot_enemies.gd")
@@ -1128,7 +1129,8 @@ func target_for(lane: int, tile_id: String, rule: String, enchantment := "") -> 
 		return _guard_recipient(actor, tile)
 	var eligible := TileEnchantments.is_eligible(enchantment, tile, tile_id)
 	var base_reach := _tile_reach(tile_id, enchantment if eligible else "", actor.get("mastery", {}))
-	var target := _select(actor, rule, SixClassEffects.attack_reach(self, actor, tile_id, base_reach))
+	var target := _select(actor, rule, DiscoveryRelicEffects.attack_reach(self, actor, tile_id,
+		SixClassEffects.attack_reach(self, actor, tile_id, base_reach)))
 	return actor if target.is_empty() and tile.get("family") == "guard" else target
 
 
@@ -1478,6 +1480,7 @@ func _activate_lanes() -> void:
 				_apply_bellmaker_finishes(actor, tile.id)
 				_apply_guard_relay(actor, tile.id)
 				_apply_starshot_critical_step(actor, tile.id)
+				DiscoveryRelicEffects.finish_activation(self, actor, tile.id)
 				_add_tile_visual_cue(actor, tile.id, origin, first_event)
 				if actor.get("class") == "rune_smith" and TILES[tile.id].width >= 3:
 					actor["rune_charged"] = true
@@ -1546,6 +1549,7 @@ func _apply_mending(actor: Dictionary, tile_id: String) -> void:
 	if recipient.is_empty():
 		return
 	var restored := mini(TileEnchantments.MENDING_AMOUNT, missing)
+	DiscoveryRelicEffects.on_heal_attempt(self, actor, recipient, tile_id, TileEnchantments.MENDING_AMOUNT, restored)
 	_mended_tiles[placement] = true
 	recipient.hp += restored
 	_emit("heal", "Mending restores %d HP to %s." % [restored, recipient.name], actor, recipient, tile_id, restored,
@@ -1652,6 +1656,7 @@ func _grant_mastery_guard(actor: Dictionary, recipient: Dictionary, tile_id: Str
 
 func _restore_mastery_health(actor: Dictionary, recipient: Dictionary, tile_id: String, amount: int, label: String) -> int:
 	var healed := mini(amount, int(recipient.max_hp) - int(recipient.hp))
+	DiscoveryRelicEffects.on_heal_attempt(self, actor, recipient, tile_id, amount, healed)
 	if healed > 0:
 		recipient.hp += healed
 		var message := "%s restores %d HP to %s." % [label, healed, recipient.name]
@@ -1676,6 +1681,7 @@ func _add_tile_visual_cue(actor: Dictionary, tile_id: String, origin: Vector2, f
 	for index in range(first_event, _events.size()):
 		var event: Dictionary = _events[index]
 		if event.actor != actor.id or event.tile != tile_id or event.kind not in ["hit", "guard", "heal", "pull", "push"] \
+				or event.has("discovery_relic") \
 				or int(event.get("six_origin_order", _activation.order)) != int(_activation.order):
 			continue
 		var point: Vector2 = event.from if event.kind in ["push", "pull"] else event.to
@@ -1709,7 +1715,7 @@ func _add_tile_visual_cue(actor: Dictionary, tile_id: String, origin: Vector2, f
 			six_paths.append(PackedVector2Array([path.from, path.to]))
 		cue["six_kind"] = tile.six_kind
 		cue["six_paths"] = six_paths
-		cue["six_contact_count"] = _events.slice(first_event).filter(func(event: Dictionary): return event.kind == "hit" and event.actor == actor.id and event.tile == tile_id and int(event.get("six_origin_order", _activation.order)) == int(_activation.order)).size()
+		cue["six_contact_count"] = _events.slice(first_event).filter(func(event: Dictionary): return event.kind == "hit" and event.actor == actor.id and event.tile == tile_id and not event.has("discovery_relic") and int(event.get("six_origin_order", _activation.order)) == int(_activation.order)).size()
 	visual_cues.append(cue)
 
 
@@ -1718,6 +1724,7 @@ func _cast(actor: Dictionary, tile_id: String, rule: String, reach := -1.0) -> v
 	if reach < 0.0:
 		reach = tile.range
 	reach = SixClassEffects.attack_reach(self, actor, tile_id, reach)
+	reach = DiscoveryRelicEffects.attack_reach(self, actor, tile_id, reach)
 	var arsenal := _arsenal_tiles.has(tile_id)
 	if arsenal and tile.damage == 0:
 		var recipient := _arsenal_support_target(actor, tile)
@@ -1919,6 +1926,8 @@ func _apply_arsenal_support(actor: Dictionary, recipient: Dictionary, tile_id: S
 func _heal_from_tile(actor: Dictionary, recipient: Dictionary, tile_id: String, healing: int, recipient_lane := -1) -> void:
 	var placement := Vector3i(actor.lane, _activation.start, recipient_lane)
 	var gained := mini(healing, recipient.max_hp - recipient.hp)
+	if not _healed_tiles.has(placement):
+		DiscoveryRelicEffects.on_heal_attempt(self, actor, recipient, tile_id, healing, gained)
 	if gained <= 0 or _healed_tiles.has(placement):
 		return
 	_healed_tiles[placement] = true
@@ -2377,6 +2386,7 @@ func _strip_guard(actor: Dictionary, target: Dictionary, tile_id: String, limit:
 		target.guard -= stripped
 		_emit("guard_break", "%s strips %d Guard from %s." % [TILES[tile_id].label, stripped, target.name], actor, target, tile_id, stripped)
 		SixClassEffects.on_guard_removed(self, actor, target, tile_id, stripped)
+		DiscoveryRelicEffects.on_strip(self, actor, target, tile_id, stripped)
 
 
 func _enemies_in_area(actor: Dictionary, center: Vector2, radius: float) -> Array[Dictionary]:
@@ -3695,6 +3705,8 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 	var critical := false
 	var primary_tile: bool = extra_hit.is_empty() and actor.side == "hero" and target.side == "enemy" \
 		and _activation.get("actor") == actor.id and _activation.get("target") == target.id and _activation.get("tile") == tile_id
+	if primary_tile and amount > 0:
+		DiscoveryRelicEffects.prepare_primary(self, actor, target, tile_id)
 	var trail_bonus := 0
 	if TILES.has(tile_id):
 		if extra_hit.is_empty():
@@ -3904,6 +3916,7 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 	if amount > 0:
 		RoninDepthEffects.on_contact(self, actor, target, tile_id, primary_tile, source_details)
 	SixClassEffects.on_damage(self, actor, target, tile_id, dealt)
+	DiscoveryRelicEffects.on_damage(self, actor, target, tile_id, dealt, primary_tile, source_details)
 	if primary_tile:
 		SixClassEffects.on_primary_hit(self, actor, target, tile_id, dealt, blocked)
 		StellarCinderEffects.on_primary_hit(self, actor, tile_id, critical)
@@ -4381,6 +4394,7 @@ func _class_attack_damage(actor: Dictionary, target: Dictionary, tile_id: String
 			if actor.get("heal_loop", -1) != _loop_index():
 				actor["heal_loop"] = _loop_index()
 				var healed := mini(2, actor.max_hp - actor.hp)
+				DiscoveryRelicEffects.on_heal_attempt(self, actor, actor, tile_id, 2, healed)
 				actor.hp += healed
 				if healed > 0:
 					_emit("heal", "Apothecary restores %d HP." % healed, actor, actor, "apothecary", healed,
@@ -4596,6 +4610,7 @@ func _emit(kind: String, message: String, actor: Dictionary = {}, target: Dictio
 				_review_boss_event("miss", "tollkeeper_hit", message + " Try a push during its windup or time Guard before impact.", actor, target, kind)
 			"miss":
 				_review_boss_event("success", "tollkeeper_miss", message, actor, target, kind)
+	DiscoveryRelicEffects.on_event(self, event, actor, target)
 
 
 func _review_boss_event(stage: String, tile_id: String, message: String, actor: Dictionary, target: Dictionary = {}, kind := "intent") -> void:

@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-28",
+  "mode": "Built-in image_gen tool",
+  "postprocessing": "Lossless copies of native transparent PNGs, without pixel/alpha editing.",
+  "assets": [
+    {
+      "id": "wakehook-spool",
+      "path": "assets/relics/wakehook-spool.png",
+      "selected_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a1d711-9461-7c82-b4fc-ebcb4e61c080\\exec-854883d4-210c-4bd3-86dc-5608f901fe10.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished transparent inventory relic portrait for Brass & Aether, a light high-fantasy brass-and-aether autobattler. One single artifact called Wakehook Spool: a compact enchanted maritime winding reel of warm aged brass, with an elegant curved hook, coiled teal silk cord and a small cyan crystal. Strong asymmetrical readable silhouette, handsome ornate but practical clockwork craftsmanship. Three-quarter view, centered artifact occupies about 80% of square canvas, complete object with generous clean margins. Rich hand-painted fantasy game item rendering, warm gold edge light, turquoise glints, textured metal, restrained magical glow. Clearly a hook-and-reel object, not a weapon or character. Transparent background with genuine alpha; no scenery, ground, shadow plane, border, card, lettering, numbers, labels or watermark. Keep every part of the hook and cord within the image.",
+      "sha256": "f753ea0dbe7144196fe1555528c21f0a26000709353cfa79bc900f81d6bd1738",
+      "byte_identical_to_native_output": true
+    },
+    {
+      "id": "overflow-lantern",
+      "path": "assets/relics/overflow-lantern.png",
+      "selected_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a1d711-9461-7c82-b4fc-ebcb4e61c080\\exec-9c68b726-40ce-449d-b0ec-371ccbe44e44.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished transparent inventory relic portrait for Brass & Aether, a light high-fantasy brass-and-aether game. Rich hand-painted fantasy item art, warm aged brass with golden edge light, textured practical clockwork craftsmanship, restrained jewel-colored magic. Single complete artifact in three-quarter view, centered, occupies about75percent of a square canvas with generous transparent margins; clean strong silhouette readable at120px. Genuine transparent alpha background. No character, scenery, ground, shadow plane, frame, card, typography, lettering, numbers or watermark. Subject: An elegant pear-shaped brass lantern whose open glass reservoir contains luminous mint-green healing light spilling upward as two small leaflike wisps. It has a loop handle, warm amber metal ribs and a small blue crystal nozzle, conveying surplus life becoming radiant reach. Entire handle and wisps comfortably within frame.",
+      "sha256": "ec980258c7eac4560a64ad66d44664a683ffeefbf4c08c14b23fa5d092515b6e",
+      "byte_identical_to_native_output": true
+    },
+    {
+      "id": "mercy-distiller",
+      "path": "assets/relics/mercy-distiller.png",
+      "selected_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a1d711-9461-7c82-b4fc-ebcb4e61c080\\exec-c022a8b5-e64f-4621-ac7e-ad2cdc030372.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished transparent inventory relic portrait for Brass & Aether, a light high-fantasy brass-and-aether game. Rich hand-painted fantasy item art, warm aged brass with golden edge light, textured practical clockwork craftsmanship, restrained jewel-colored magic. Single complete artifact in three-quarter view, centered, occupies about75percent of a square canvas with generous transparent margins; clean strong silhouette readable at120px. Genuine transparent alpha background. No character, scenery, ground, shadow plane, frame, card, typography, lettering, numbers or watermark. Subject: A charming compact apothecary distillation apparatus made of warm brass, two asymmetrical glass bulbs linked by a curved metal pipe, a small brilliant rose-pink healing droplet passing from the larger flask into the smaller. Jewel green liquid, ivory enamel fittings. Distinctly two linked little healing vessels, not a lantern. Entire apparatus fits comfortably in frame.",
+      "sha256": "2ee125bee04bae8efa1162cc1148833706eb65283e8ddb17145a90922f4b2ca7",
+      "byte_identical_to_native_output": true
+    },
+    {
+      "id": "echo-prism",
+      "path": "assets/relics/echo-prism.png",
+      "selected_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a1d711-9461-7c82-b4fc-ebcb4e61c080\\exec-101e693f-f3a0-4dfd-a32e-8e5e12d01ee6.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished transparent inventory relic portrait for Brass & Aether, a light high-fantasy brass-and-aether game. Rich hand-painted fantasy item art, warm aged brass with golden edge light, textured practical clockwork craftsmanship, restrained jewel-colored magic. Single complete artifact in three-quarter view, centered, occupies about75percent of a square canvas with generous transparent margins; clean strong silhouette readable at120px. Genuine transparent alpha background. No character, scenery, ground, shadow plane, frame, card, typography, lettering, numbers or watermark. Subject: A suspended faceted violet crystal in an ornate brass triangular gimbal. A small second lavender crystal floats offset to the side connected by a short soft refracted glow, conveying one magical echo branching into another. Purple, pale silver, aged gold, beautiful readable triangular silhouette. Complete artifact and small reflected crystal well inside frame.",
+      "sha256": "9b916f038702feb4cc813e4317aa2c9c5743440a1325f7a11d0a9591c824a712",
+      "byte_identical_to_native_output": true
+    }
+  ],
+  "additional_portraits": "discovery-portraits-extra-provenance.json"
+}

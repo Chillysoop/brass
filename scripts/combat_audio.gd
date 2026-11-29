@@ -177,7 +177,16 @@ func present(units: Array, events: Array, cues: Array, tick: int, clips: Array =
 		var kind: String = event.get("kind", "")
 		var event_tick := int(event.get("tick", tick))
 		var group := "%s|%s|%d|" % [actor, tile, event_tick]
-		if kind == "hit":
+		if kind == "relic_proc" and event.has("discovery_relic"):
+			# Quiet utility/readiness notes never cancel an attack's preparation.
+			# Actual relic damage/healing keeps the ordinary event-driven impact.
+			var effect := str(event.get("discovery_effect", ""))
+			var sound: String = {"wake": "gravity_weave", "overflow": "tonic_chime",
+				"palimpsest_ready": "sigil_spark", "cadence_ready": "orbit_chime",
+				"sanctuary_ready": "choral_note"}.get(effect, "")
+			if not sound.is_empty():
+				_group(planned, grouped, group + effect, sound, actor, event_tick, 2, -11.0)
+		elif kind == "hit":
 			if amount > 0:
 				var sound := _impact_sound(event, actors)
 				_group(planned, grouped, group + "impact", sound, actor, event_tick, 7, -4.0)

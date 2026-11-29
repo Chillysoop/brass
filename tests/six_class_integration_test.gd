@@ -73,7 +73,7 @@ func _check_catalog() -> void:
 	for hero: String in KITS:
 		var run := _fresh(hero)
 		var deck := ClassDecks.common(hero)
-		_check(deck.size() == 20, hero + " preserves its existing deck size.")
+		_check(deck.size() == (21 if hero == "breaker" else 20), hero + " preserves its class deck and any additive viability option.")
 		_check(deck.all(func(id: String): return deck.count(id) == 1), hero + " has no duplicate Common roots.")
 		for id: String in Six.BY_CLASS[hero]:
 			_check(id in deck and id in ClassDecks.specialties(hero), id + " is a real specialty in its class deck.")

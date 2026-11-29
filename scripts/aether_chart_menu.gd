@@ -1,6 +1,17 @@
 extends Control
 
+class FolioMarker extends Button:
+	var preview: Callable
+
+	func _make_custom_tooltip(_for_text: String) -> Object:
+		if preview.is_valid():
+			return preview.call()
+		var fallback := Label.new()
+		fallback.text = _for_text
+		return fallback
+
 const GameIcons = preload("res://scripts/game_icons.gd")
+const DiscoveryRelics = preload("res://scripts/discovery_relics.gd")
 
 signal purchase_requested(id: String)
 signal back_requested
@@ -28,7 +39,11 @@ const POINTS := {
 	"navigation": Vector2(0.83, 0.78),
 	"enchantments": Vector2(0.12, 0.10),
 }
-const ART_KEYS := {"shot_artifice": "shot", "guard_artifice": "guard", "navigation": "route"}
+const ART_KEYS := {"shot_artifice": "shot", "guard_artifice": "guard", "navigation": "route",
+	"motion_folio": "motion-folio", "restoration_folio": "restoration-folio",
+	"resonance_folio": "resonance-folio", "cadence_folio": "cadence-folio"}
+const FOLIO_POINTS := {"motion_folio": Vector2(0.25, 0.28), "restoration_folio": Vector2(0.75, 0.28),
+	"resonance_folio": Vector2(0.25, 0.75), "cadence_folio": Vector2(0.75, 0.75)}
 
 var _entries: Dictionary = {}
 var _buttons: Dictionary = {}
@@ -46,6 +61,21 @@ var _detail_requires: Label
 var _detail_icon: Control
 var _unlock: Button
 var _icon_textures: Dictionary = {}
+var _section := "foundations"
+var _section_selected: Dictionary = {}
+var _section_buttons: Dictionary = {}
+var _compact := false
+var _margin: MarginContainer
+var _layout: VBoxContainer
+var _header: HBoxContainer
+var _header_title: Label
+var _back: Button
+var _roster: Button
+var _currency: PanelContainer
+var _region: HBoxContainer
+var _detail_border: PanelContainer
+var _detail_inner: PanelContainer
+var _detail_stack: VBoxContainer
 
 
 func render(marks: int, entries: Array, purchase_enabled := true) -> void:
@@ -56,15 +86,37 @@ func render(marks: int, entries: Array, purchase_enabled := true) -> void:
 	_entries.clear()
 	for entry: Dictionary in entries:
 		_entries[entry.id] = entry
+	for id: String in ART_KEYS:
+		_icon_textures[id] = GameIcons.icon(ART_KEYS[id])
+	_marks_label.text = "◆  %d Aether Marks" % marks
+	_rebuild_markers()
+	_fit_layout()
+
+
+func _visible_ids() -> Array:
+	return _entries.keys().filter(func(id: String): return FOLIO_POINTS.has(id) == (_section == "folios"))
+
+
+func _set_section(section: String) -> void:
+	if not _selected.is_empty():
+		_section_selected[_section] = _selected
+	_section = section
+	_selected = str(_section_selected.get(section, ""))
+	_rebuild_markers()
+
+
+func _rebuild_markers() -> void:
 	for marker: Button in _buttons.values():
 		_graph.remove_child(marker)
 		marker.queue_free()
 	_buttons.clear()
-	_marks_label.text = "◆  %d Aether Marks" % marks
-	for id: String in _entries:
+	var visible_ids := _visible_ids()
+	for id: String in visible_ids:
 		_add_marker(id)
-	if not _entries.has(_selected):
-		_selected = "" if _entries.is_empty() else _entries.keys()[0]
+	if _selected not in visible_ids:
+		_selected = "" if visible_ids.is_empty() else str(visible_ids[0])
+	for section: String in _section_buttons:
+		(_section_buttons[section] as Button).set_pressed_no_signal(section == _section)
 	_refresh_details()
 	_place_markers()
 	if not _selected.is_empty():
@@ -90,6 +142,7 @@ func _build() -> void:
 	add_child(backdrop)
 	backdrop.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	var margin := MarginContainer.new()
+	_margin = margin
 	add_child(margin)
 	margin.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	for side in ["left", "right"]:
@@ -97,13 +150,16 @@ func _build() -> void:
 	for side in ["top", "bottom"]:
 		margin.add_theme_constant_override("margin_" + side, 23)
 	var layout := VBoxContainer.new()
+	_layout = layout
 	layout.add_theme_constant_override("separation", 16)
 	margin.add_child(layout)
 
 	var header := HBoxContainer.new()
+	_header = header
 	header.add_theme_constant_override("separation", 17)
 	layout.add_child(header)
 	var back := _button("‹   Title", func(): back_requested.emit(), false)
+	_back = back
 	back.name = "ChartBack"
 	back.custom_minimum_size = Vector2(156, 48)
 	back.size_flags_vertical = SIZE_SHRINK_CENTER
@@ -114,15 +170,18 @@ func _build() -> void:
 	title_card.add_theme_stylebox_override("panel", _box(INK, BRONZE, 12, 2))
 	header.add_child(title_card)
 	var title := _label("✦   The Aether Chart   ✦", 32, CREAM, true)
+	_header_title = title
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title_card.add_child(title)
 	var roster := _button("Class roster  ›", func(): roster_requested.emit(), false)
+	_roster = roster
 	roster.name = "OpenClassRoster"
 	roster.custom_minimum_size = Vector2(144, 48)
 	roster.size_flags_vertical = SIZE_SHRINK_CENTER
 	roster.tooltip_text = "Inspect and unlock classes for future expeditions."
 	header.add_child(roster)
 	var currency := PanelContainer.new()
+	_currency = currency
 	currency.custom_minimum_size = Vector2(156, 48)
 	currency.size_flags_vertical = SIZE_SHRINK_CENTER
 	currency.add_theme_stylebox_override("panel", _box(INK, BRONZE, 12, 2))
@@ -132,6 +191,7 @@ func _build() -> void:
 	currency.add_child(_marks_label)
 
 	var region := HBoxContainer.new()
+	_region = region
 	region.size_flags_vertical = SIZE_EXPAND_FILL
 	region.add_theme_constant_override("separation", 19)
 	layout.add_child(region)
@@ -142,6 +202,18 @@ func _build() -> void:
 	var chart_stack := VBoxContainer.new()
 	chart_stack.add_theme_constant_override("separation", 0)
 	board.add_child(chart_stack)
+	var tabs := HBoxContainer.new()
+	tabs.name = "ChartSections"
+	tabs.add_theme_constant_override("separation", 8)
+	chart_stack.add_child(tabs)
+	for section: String in ["foundations", "folios"]:
+		var tab := _button("Foundations" if section == "foundations" else "Relic Folios", _set_section.bind(section), false)
+		tab.name = "ChartFoundations" if section == "foundations" else "ChartRelicFolios"
+		tab.toggle_mode = true
+		tab.size_flags_horizontal = SIZE_EXPAND_FILL
+		tab.custom_minimum_size.y = 38
+		tabs.add_child(tab)
+		_section_buttons[section] = tab
 	_graph = Control.new()
 	_graph.custom_minimum_size = Vector2(530, 380)
 	_graph.size_flags_vertical = SIZE_EXPAND_FILL
@@ -164,17 +236,22 @@ func _build() -> void:
 	locked_key.add_child(lock_icon)
 	locked_key.add_child(_label("Locked", 14, LOCKED))
 	_build_details(region)
+	resized.connect(_fit_layout)
+	_fit_layout.call_deferred()
 
 
 func _build_details(region: Control) -> void:
 	var border := PanelContainer.new()
+	_detail_border = border
 	border.custom_minimum_size.x = 335
 	border.add_theme_stylebox_override("panel", _box(BRONZE, BRASS, 15, 2, 4))
 	region.add_child(border)
 	var inner := PanelContainer.new()
+	_detail_inner = inner
 	inner.add_theme_stylebox_override("panel", _box(INK, Color("#584b42"), 11, 1, 22))
 	border.add_child(inner)
 	var details := VBoxContainer.new()
+	_detail_stack = details
 	details.add_theme_constant_override("separation", 13)
 	inner.add_child(details)
 
@@ -215,12 +292,50 @@ func _build_details(region: Control) -> void:
 	details.add_child(_unlock)
 
 
+func _fit_layout() -> void:
+	if _layout == null:
+		return
+	_compact = size.x < 1100 or size.y < 650
+	for side: String in ["left", "right"]:
+		_margin.add_theme_constant_override("margin_" + side, 16 if _compact else 30)
+	for side: String in ["top", "bottom"]:
+		_margin.add_theme_constant_override("margin_" + side, 14 if _compact else 23)
+	_layout.add_theme_constant_override("separation", 10 if _compact else 16)
+	_header.add_theme_constant_override("separation", 8 if _compact else 17)
+	_region.add_theme_constant_override("separation", 12 if _compact else 19)
+	_back.custom_minimum_size = Vector2(104, 42) if _compact else Vector2(156, 48)
+	_roster.custom_minimum_size = Vector2(122, 42) if _compact else Vector2(144, 48)
+	_currency.custom_minimum_size = Vector2(140, 42) if _compact else Vector2(156, 48)
+	_header_title.add_theme_font_size_override("font_size", 24 if _compact else 32)
+	_graph.custom_minimum_size = Vector2(330, 250) if _compact else Vector2(530, 380)
+	_detail_border.custom_minimum_size.x = 266 if _compact else 335
+	_detail_inner.add_theme_stylebox_override("panel", _box(INK, Color("#584b42"), 11, 1, 12 if _compact else 22))
+	_detail_stack.add_theme_constant_override("separation", 6 if _compact else 13)
+	_detail_icon.custom_minimum_size.y = 52 if _compact else 140
+	_detail_title.add_theme_font_size_override("font_size", 22 if _compact else 31)
+	_detail_kind.add_theme_font_size_override("font_size", 13 if _compact else 15)
+	_detail_copy.add_theme_font_size_override("font_size", 15 if _compact else 20)
+	_detail_state.add_theme_font_size_override("font_size", 14 if _compact else 16)
+	_detail_requires.add_theme_font_size_override("font_size", 13 if _compact else 15)
+	_unlock.custom_minimum_size.y = 42 if _compact else 60
+	_unlock.add_theme_font_size_override("font_size", 18 if _compact else 23)
+	for section: String in _section_buttons:
+		var tab: Button = _section_buttons[section]
+		tab.custom_minimum_size.y = 32 if _compact else 38
+		tab.add_theme_font_size_override("font_size", 15 if _compact else 18)
+	_graph.queue_redraw()
+	_detail_icon.queue_redraw()
+
+
 func _add_marker(id: String) -> void:
 	var entry: Dictionary = _entries[id]
-	var marker := Button.new()
+	var marker := FolioMarker.new()
+	if FOLIO_POINTS.has(id):
+		marker.preview = _folio_preview.bind(id)
 	marker.name = id
 	marker.text = entry.label
 	marker.tooltip_text = entry.label + " · " + _state_name(entry)
+	marker.accessibility_name = "%s. %s. %d Marks. %s" % [entry.label, _state_name(entry), int(entry.cost), entry.description]
 	marker.mouse_default_cursor_shape = CURSOR_POINTING_HAND
 	for style in ["normal", "hover", "pressed", "focus", "disabled"]:
 		marker.add_theme_stylebox_override(style, StyleBoxEmpty.new())
@@ -245,6 +360,8 @@ func _place_markers() -> void:
 
 
 func _point(id: String) -> Vector2:
+	if FOLIO_POINTS.has(id):
+		return FOLIO_POINTS[id]
 	if POINTS.has(id):
 		return POINTS[id]
 	var index := _entries.keys().find(id)
@@ -325,17 +442,17 @@ func _draw_graph() -> void:
 	var center := ORIGIN * bounds
 	for radius: float in [65.0, 91.0, 130.0]:
 		_graph.draw_arc(center, radius, 0, TAU, 80, Color(BRONZE, 0.29), 1.0, true)
-	for id: String in _entries:
+	for id: String in _visible_ids():
 		var entry: Dictionary = _entries[id]
 		var destination := _point(id) * bounds
 		var prerequisites: Array = entry.get("prerequisites", [])
 		if prerequisites.is_empty():
 			_draw_edge(center, destination, entry.purchased, entry.available)
 		for parent: String in prerequisites:
-			if _entries.has(parent):
+			if _buttons.has(parent):
 				_draw_edge(_point(parent) * bounds, destination, entry.purchased, entry.available)
 	_draw_medallion(_graph, center, 39.0, BRASS, "origin", false)
-	for id: String in _entries:
+	for id: String in _visible_ids():
 		var entry: Dictionary = _entries[id]
 		var point := _point(id) * bounds
 		var accent := _state_color(entry)
@@ -343,10 +460,12 @@ func _draw_graph() -> void:
 		var focused := marker.has_focus() or marker.is_hovered()
 		var icon := id if entry.available or entry.purchased else "lock"
 		_draw_medallion(_graph, point, 35.0, accent, icon, id == _selected or focused)
+		if _section == "folios" and not entry.purchased and entry.available:
+			GameIcons.draw_lock(_graph, point, 42, false)
 		if entry.purchased:
 			_graph.draw_circle(point + Vector2(26, -24), 6, TEAL, true, -1, true)
 		var title: String = entry.label
-		_draw_centered(_graph, title, point + Vector2(0, 60), 18, CREAM if entry.available or entry.purchased else MUTED)
+		_draw_centered(_graph, title, point + Vector2(0, 60), 14 if _compact else 18, CREAM if entry.available or entry.purchased else MUTED)
 
 
 func _draw_edge(start: Vector2, finish: Vector2, owned: bool, available: bool) -> void:
@@ -367,9 +486,48 @@ func _draw_detail_icon() -> void:
 	var entry: Dictionary = _entries.get(_selected, {})
 	if not entry.is_empty():
 		var center := _detail_icon.size * 0.5
-		_detail_icon.draw_arc(center, 60, 0, TAU, 84, Color(BRONZE, 0.4), 1.0, true)
+		var radius := 21.0 if _compact else 48.0
+		_detail_icon.draw_arc(center, radius + 12, 0, TAU, 84, Color(BRONZE, 0.4), 1.0, true)
 		var icon := _selected if entry.available or entry.purchased else "lock"
-		_draw_medallion(_detail_icon, center, 48.0, _state_color(entry), icon, true)
+		_draw_medallion(_detail_icon, center, radius, _state_color(entry), icon, true)
+		if _section == "folios" and not entry.purchased and entry.available:
+			GameIcons.draw_lock(_detail_icon, center, 36 if _compact else 62, false)
+
+
+func _folio_preview(id: String) -> Control:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", _box(INK, BRASS, 10, 1, 12))
+	var stack := VBoxContainer.new()
+	stack.custom_minimum_size.x = 330
+	stack.add_theme_constant_override("separation", 10)
+	panel.add_child(stack)
+	stack.minimum_size_changed.connect(func():
+		panel.reset_size.call_deferred()
+		# Native tooltips fill a separate popup. Autowrap can lower the content
+		# minimum after its first size; shrink that window along with the panel.
+		if panel.is_inside_tree():
+			var popup := panel.get_parent()
+			if popup is Window and popup != panel.get_tree().root:
+				popup.reset_size.call_deferred())
+	for relic_id: String in DiscoveryRelics.GROUPS.get(id, []):
+		var spec: Dictionary = DiscoveryRelics.RELICS[relic_id]
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override("separation", 10)
+		stack.add_child(line)
+		var texture := GameIcons.icon(str(spec.icon))
+		if texture != null:
+			var art := TextureRect.new()
+			art.texture = texture
+			art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			art.custom_minimum_size = Vector2(34, 34)
+			line.add_child(art)
+		line.add_child(_label(str(spec.label), 19, CREAM, true))
+		var copy := _label(str(spec.description), 14, CREAM)
+		copy.name = "RelicRules_" + relic_id
+		copy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		stack.add_child(copy)
+	return panel
 
 
 func _draw_medallion(canvas: Control, center: Vector2, radius: float, accent: Color, icon: String, highlighted: bool) -> void:

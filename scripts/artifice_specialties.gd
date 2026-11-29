@@ -62,6 +62,8 @@ static func prime_echo(sim, actor: Dictionary, target: Dictionary, tile_id: Stri
 	target["chorus_echo"] = {"marker": actor.id, "tile": tile_id, "expires": sim.tick + beats * sim.TICKS_PER_BEAT,
 		"damage": tile.chorus_echo_damage, "reach": tile.chorus_echo_radius,
 		"remaining": int(tile.get("chorus_echo_charges", 1)), "contributors": []}
+	if sim._has_relic(actor, "echo_prism"):
+		target.chorus_echo["origin_order"] = sim._activation.get("order", -1)
 	sim._emit("mark", "%s sets an echo on %s for %d beats." % [tile.label, target.name, beats],
 		actor, target, tile_id, tile.chorus_echo_damage)
 
@@ -84,8 +86,10 @@ static func resolve_ally_echo(sim, actor: Dictionary, target: Dictionary) -> voi
 	echo.remaining -= 1
 	if echo.remaining <= 0:
 		target.erase("chorus_echo")
-	sim._damage(marker, nearby.front(), echo.damage, echo.tile, "Echo Chime",
-		{"chorus_echo": true, "echo_trigger": actor.id, "echo_index": echo.contributors.size()})
+	var details := {"chorus_echo": true, "echo_trigger": actor.id, "echo_index": echo.contributors.size()}
+	if sim._has_relic(marker, "echo_prism"):
+		details["discovery_origin_order"] = int(echo.get("origin_order", -1))
+	sim._damage(marker, nearby.front(), echo.damage, echo.tile, "Echo Chime", details)
 
 
 static func is_burning(enemy: Dictionary) -> bool:

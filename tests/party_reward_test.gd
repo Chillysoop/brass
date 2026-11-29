@@ -98,7 +98,7 @@ func _check_class_decks() -> void:
 		var uncommon: Array = ClassDecks.uncommon(class_id)
 		var signature := ClassDecks.signature(class_id)
 		var exclusive: Array = EXCLUSIVE_COMMONS[class_id]
-		var common_count := 21 if class_id == "cinder_mage" else 20
+		var common_count := 21 if class_id in ["cinder_mage", "breaker"] else 20
 		_check(common.size() == common_count and common.all(func(id: String):
 			return common.count(id) == 1 and ArenaSim.TILES.has(id) \
 				and ArenaSim.TILES[id].get("rarity", "common") == "common"),
@@ -108,7 +108,7 @@ func _check_class_decks() -> void:
 			"%s should have 8 distinct Uncommons." % class_id)
 		var new_commons := common.filter(func(id: String): return id in ClassExpansionTiles.COMMON_IDS)
 		var new_uncommons := uncommon.filter(func(id: String): return id in ClassExpansionTiles.UNCOMMON_IDS)
-		var expansion_common_count: int = {"duelist": 4, "warden": 6, "lancer": 6, "starshot": 8, "cinder_mage": 9}.get(class_id, 10)
+		var expansion_common_count: int = {"duelist": 4, "warden": 6, "lancer": 6, "starshot": 8, "cinder_mage": 9, "breaker": 11}.get(class_id, 10)
 		_check(new_commons.size() == expansion_common_count and new_uncommons == [signature] + EXTRA_UNCOMMONS[class_id],
 			"%s should preserve its remaining expansion Commons and its exact signature plus three expansion Uncommons." % class_id)
 		if IDENTITY_COMMONS.has(class_id):

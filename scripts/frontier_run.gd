@@ -8,8 +8,10 @@ const TileEnchantments = preload("res://scripts/tile_enchantments.gd")
 const ClassMasteries = preload("res://scripts/class_masteries.gd")
 const RecruitLoadouts = preload("res://scripts/recruit_loadouts.gd")
 const ClassRelics = preload("res://scripts/class_relics.gd")
+const DiscoveryRelics = preload("res://scripts/discovery_relics.gd")
 const TilePacking = preload("res://scripts/tile_packing.gd")
 const UniversalTileUpgrades = preload("res://scripts/universal_tile_upgrades.gd")
+const RewardFreshness = preload("res://scripts/reward_freshness.gd")
 const HEROES = ArenaSim.HERO_CLASSES
 const STARTING_CLASSES := ["warden", "hexwright", "apothecary", "starshot", "duelist"]
 const CLASS_UNLOCKS := {"bulwark": 6, "breaker": 6, "lancer": 8, "cantor": 8,
@@ -23,20 +25,6 @@ const PARTY_ELITE_RELICS := ["twin_bell", "guard_relay", "flanking_standard"]
 const BOSS_RELICS := {
 	"tollkeeper": ["tollkeeper_signet", "bastion_medal", "guild_ledger", "tollkeeper_repair_kit"],
 	"brass_bellmaker": ["bellmaker_clapper", "bellmaker_long_echo", "bellmaker_resonant_plate"],
-}
-const EARLY_BUILD_DIRECTIONS := {
-	"warden": [
-		{"label": "Guard and counter", "opening": "rivet_rebuke", "followup": "iron_vow"},
-		{"label": "Timed knockback", "opening": "bellows_strike", "followup": "shove"},
-	],
-	"hexwright": [
-		{"label": "Cluster and splash", "opening": "shrapnel", "followup": "furnace_burst"},
-		{"label": "Isolate and protect", "opening": "rake", "followup": "line_guard"},
-	],
-	"starshot": [
-		{"label": "Long-range precision", "opening": "spark_shot", "followup": "signal_flare"},
-		{"label": "Mobile fire", "opening": "retreat_shot", "followup": "tap_bolt"},
-	],
 }
 const RELIC_STARTERS := {"towline_knot": "pull", "bridgeplate": "shield_ram"}
 const FORGE_UNLOCKS := {"blink": "blink_artifice", "shot": "shot_artifice", "guard": "guard_artifice"}
@@ -72,7 +60,7 @@ const SHARED_RELICS := {
 	"bellmaker_long_echo": {"label": "Long Echo", "description": "Each hero's first ranged hit per loop deals 4 extra damage."},
 	"bellmaker_resonant_plate": {"label": "Resonant Plate", "description": "Each hero gains 4 Guard when their first tile at least 3 beats wide finishes each loop."},
 }
-static var RELICS: Dictionary = SHARED_RELICS.merged(ClassRelics.RELICS)
+static var RELICS: Dictionary = SHARED_RELICS.merged(ClassRelics.RELICS).merged(DiscoveryRelics.RELICS)
 const META_NODES := {
 	"stout_start": {"label": "Stout Start", "description": "Begin each run with 8% more maximum HP.", "cost": 5, "requires": []},
 	"purse": {"label": "Well-stocked Purse", "description": "Begin each run with 8 extra gold.", "cost": 5, "requires": []},
@@ -84,6 +72,10 @@ const META_NODES := {
 	"guard_artifice": {"label": "Bastion Workshop", "description": "Find Guard upgrades in rewards and shops, and unlock Guard at the Traveling Smith.", "cost": 14, "requires": ["stout_start"]},
 	"navigation": {"label": "Pathfinder's Chart", "description": "Find wagers, relic brokers, and optional elite bounties at mystery nodes.", "cost": 12, "requires": ["purse"]},
 	"enchantments": {"label": "Tile Enchantments", "description": "Draft movable enchantments after the Brass Frontier opening and after recruitment.", "cost": 8, "requires": ["curated_cache"]},
+	"motion_folio": {"label": "Motion Folio", "description": "Unlock Wakehook Spool and Breakwater Seed for future starter drafts, shops and elite rewards.", "cost": 10, "requires": []},
+	"restoration_folio": {"label": "Restoration Folio", "description": "Unlock Overflow Lantern and Mercy Distiller for future starter drafts, shops and elite rewards.", "cost": 10, "requires": []},
+	"resonance_folio": {"label": "Resonance Folio", "description": "Unlock Echo Prism and Palimpsest Seal for future starter drafts, shops and elite rewards.", "cost": 12, "requires": []},
+	"cadence_folio": {"label": "Cadence Folio", "description": "Unlock Cadence Wheel and Sanctuary Censer for future starter drafts, shops and elite rewards.", "cost": 12, "requires": []},
 }
 const ENCHANTMENT_DRAFTS := ["opening", "recruit"]
 const TILE_RARITIES := ["common", "uncommon", "rare", "epic", "legendary"]
@@ -619,7 +611,7 @@ func _choose_starting_class(id: String) -> bool:
 	var combat_classics := ["pocket_bell", "copper_compass"]
 	if offer_pin:
 		combat_classics.append("wayfarers_pin")
-	var combat_draft := _sample(BUILD_RELICS, 2, int(data.seed), 22) + _sample(combat_classics, 1, int(data.seed), 23)
+	var combat_draft := _sample(BUILD_RELICS + unlocked_discovery_relics(), 2, int(data.seed), 22) + _sample(combat_classics, 1, int(data.seed), 23)
 	data.build_relic_offers = _sample(combat_draft, 3, int(data.seed), 24)
 	return _save_run_change(before)
 
@@ -825,6 +817,7 @@ func choose_node(id: String) -> bool:
 			if "guild_ledger" in data.relics:
 				_add_class_shop_offers()
 			data.shop_stock = data.offers.duplicate()
+			data.recent_shop_offers = data.shop_stock.duplicate()
 			data.shop_healed = false
 			var available := _available_relics()
 			data.shop_relic = "" if available.is_empty() else _sample(available, 1, int(data.seed), _node_salt(52))[0]
@@ -1107,7 +1100,7 @@ func _build_party_elite_relic_offers() -> Array:
 		first_offers.append(class_offer)
 		return first_offers
 	var shared_count := 3 if class_offer.is_empty() else 2
-	var picks := PARTY_ELITE_RELICS.filter(func(id: String): return id not in data.relics)
+	var picks := (PARTY_ELITE_RELICS + unlocked_discovery_relics()).filter(func(id: String): return id not in data.relics)
 	if picks.size() < shared_count:
 		var alternatives := _available_relics().filter(func(id: String): return id not in picks)
 		picks.append_array(_sample(alternatives, shared_count - picks.size(), int(data.seed), _node_salt(187)))
@@ -1486,7 +1479,13 @@ func _first_reroll_copy(hero_id: String, rows: Array, pools: Dictionary, salt: i
 		var tier := TILE_RARITIES.find(ArenaSim.TILES[id].rarity)
 		return id in pools.get(tier, []))
 	var new_to_draft := eligible.filter(func(id: String): return id not in data.offers)
-	return _owned_reward(eligible if new_to_draft.is_empty() else new_to_draft, salt, false, rows)
+	if not new_to_draft.is_empty():
+		return _owned_reward(new_to_draft, salt, false, rows)
+	# Preserve a displayed third-copy opportunity. A lone owned tile should not
+	# be silently kept unchanged after the player pays to replace the draft.
+	var held := RewardFreshness.owned_ids(rows)
+	var completes := eligible.filter(func(id: String): return held.count(id) >= 2)
+	return "" if completes.is_empty() else _owned_reward(completes, salt, false, rows)
 
 
 func _reroll_tiles(pools: Dictionary, salt: int, copy := "", signatures: Array = []) -> Array[String]:
@@ -1518,6 +1517,8 @@ func _reroll_tiles(pools: Dictionary, salt: int, copy := "", signatures: Array =
 			fresh = unclaimed.filter(func(tile: String): return tile != id)
 		if fresh.is_empty():
 			return []
+		fresh = RewardFreshness.prefer(fresh, ArenaSim.TILES, data.offers, replacements,
+			RewardFreshness.owned_ids(_reward_inventory(maxi(0, reward_lane()))))
 		replacements.append(fresh[rng.randi_range(0, fresh.size() - 1)])
 	return replacements
 
@@ -2512,6 +2513,14 @@ func _owned_signature_tier(signature: String, lane: int) -> int:
 func _activate_reward_draft(draft: Dictionary) -> void:
 	data.offers = draft.offers
 	data.reward_hints = draft.hints
+	if has_combat_reward() and draft.offers.size() == 3 and draft.offers.all(func(id: String): return ArenaSim.TILES.has(id)):
+		var lane := maxi(0, reward_lane())
+		if lane < data.heroes.size():
+			var remembered: Variant = data.get("recent_tile_drafts", {})
+			if not remembered is Dictionary:
+				remembered = {}
+			remembered[str(data.heroes[lane].id)] = draft.offers.duplicate()
+			data.recent_tile_drafts = remembered
 
 
 func _reward_inventory(lane: int) -> Array:
@@ -2575,7 +2584,6 @@ func _normal_reward_draft(lane: int, rows: Array, signature_offer := "") -> Dict
 	var rewards: Array = []
 	var hints := {}
 	var hero_id: String = data.heroes[lane].id
-	var directions := _early_build_directions(lane, hero_id)
 	var salt := lane * 1069
 	var common := _class_reward_pool(hero_id, 0, rows)
 	var uncommon := _class_reward_pool(hero_id, 1, rows)
@@ -2591,7 +2599,6 @@ func _normal_reward_draft(lane: int, rows: Array, signature_offer := "") -> Dict
 			if rarity != "legendary" and tile.id not in repeat_pool:
 				repeat_pool.append(tile.id)
 	var owned := _owned_reward(repeat_pool, 83 + salt, false, rows)
-	var opening_pilot: bool = not directions.is_empty() and data.node.type == "opening"
 	var specialties := ClassDecks.specialties(hero_id)
 	var specialty_start := _is_brass_easy() and not specialties.is_empty()
 	var specialty_opening: bool = specialty_start and data.node.type == "opening"
@@ -2606,16 +2613,12 @@ func _normal_reward_draft(lane: int, rows: Array, signature_offer := "") -> Dict
 	var specialty_act: int = data.get("act_specialty_offers", {}).get(hero_id, 0)
 	var offer_act_specialty: bool = party_draft >= 0 and (established or early_recruit) and specialty_act != act
 	var rotating_opening: bool = lane == 0 and data.node.type == "opening" and data.get("rotating_lead_start", false)
-	var prefer_new_tiles := opening_pilot or starshot_opening or fresh_battle_draft or recruit_draft == 1 or rotating_opening
+	var prefer_new_tiles := starshot_opening or fresh_battle_draft or recruit_draft == 1 or rotating_opening
 	var owned_hint := _copy_reward_hint(owned, rows) if not owned.is_empty() else ""
 	if not owned.is_empty() and (not prefer_new_tiles or owned_hint == "Third copy"):
 		rewards.append(owned)
 		hints[owned] = owned_hint
-	if not directions.is_empty():
-		if not signature_offer.is_empty() and signature_offer not in rewards:
-			rewards.append(signature_offer)
-		_add_early_build_offers(directions, held, opening_pilot, rewards, hints)
-	if lane == 0 and rewards.size() < 3 and (directions.is_empty() or opening_pilot or rewards.size() < 2):
+	if lane == 0 and rewards.size() < 3:
 		var exclusions := rewards + held.keys() if starshot_opening or rotating_opening else rewards
 		var bridge := _relic_bridge(exclusions)
 		if not bridge.is_empty():
@@ -2623,9 +2626,6 @@ func _normal_reward_draft(lane: int, rows: Array, signature_offer := "") -> Dict
 			hints[bridge.tile] = bridge.hint
 	if not signature_offer.is_empty() and signature_offer not in rewards:
 		rewards.append(signature_offer)
-	if opening_pilot and rewards.size() < 3 and not owned.is_empty() and owned not in rewards:
-		rewards.append(owned)
-		hints[owned] = owned_hint
 	if specialty_opening and rewards.size() < 3:
 		var candidates := specialties.filter(func(id: String): return not held.has(id) and id not in rewards)
 		rewards.append_array(_sample(candidates, 1, int(data.seed), _node_salt(86 + salt)))
@@ -2646,13 +2646,15 @@ func _normal_reward_draft(lane: int, rows: Array, signature_offer := "") -> Dict
 			pool = common.duplicate()
 			for tile: String in rewards:
 				pool.erase(tile)
-		if not directions.is_empty() or starshot_opening or rotating_opening:
+		if starshot_opening or rotating_opening:
 			var new_tiles := pool.filter(func(id: String):
 				return not held.has(id) and (not starshot_opening or not held.has(ArenaSim.TILES[id].get("base_tile", id))))
 			if new_tiles.is_empty() and not rotating_opening:
 				new_tiles = common.filter(func(id: String): return not held.has(id) and id not in rewards)
 			if not new_tiles.is_empty():
 				pool = new_tiles
+		pool = RewardFreshness.prefer(pool, ArenaSim.TILES,
+			RewardFreshness.history(data, "recent_tile_drafts", hero_id), rewards, held.keys())
 		rewards.append(pool[rng.randi_range(0, pool.size() - 1)])
 	if lane == 0 and data.node.type == "opening" and data.get("location") == "brass" \
 		and data.get("difficulty") in ["medium", "hard"]:
@@ -2854,28 +2856,6 @@ func _record_recruit_specialty(hero_id: String, family: String) -> void:
 	history[hero_id] = family
 
 
-func _early_build_directions(lane: int, hero_id: String) -> Array:
-	if lane != 0 or data.get("location") != "brass" or data.get("difficulty") != "medium" \
-		or data.get("segment", 1) != 1 or data.node.type not in ["opening", "battle"]:
-		return []
-	return EARLY_BUILD_DIRECTIONS.get(hero_id, [])
-
-
-func _add_early_build_offers(directions: Array, held: Dictionary, opening: bool, rewards: Array, hints: Dictionary) -> void:
-	for direction: Dictionary in directions:
-		if rewards.size() == 3:
-			break
-		if not opening and not held.has(direction.opening):
-			continue
-		var tile_id: String = direction.opening if opening else direction.followup
-		if held.has(tile_id) or tile_id in rewards:
-			continue
-		rewards.append(tile_id)
-		hints[tile_id] = direction.label
-		if not opening:
-			break
-
-
 func _copy_reward_hint(id: String, rows: Array) -> String:
 	var copies := _count_matching_tiles(rows, func(tile_id: String): return tile_id == id)
 	if copies == 0:
@@ -3000,14 +2980,29 @@ func _tier_rewards(pool: Array, count: int, salt: int) -> Array:
 
 func _shop_tiles() -> Array:
 	var stock := _sample(_normal_pool(), 2, int(data.seed), _node_salt(51))
-	stock.append(_sample(ArsenalTiles.UNCOMMON_IDS, 1, int(data.seed), _node_salt(55))[0])
+	var recent := RewardFreshness.history(data, "recent_shop_offers")
+	var owned_ids := RewardFreshness.owned_ids(loadout.lanes + loadout.storage)
+	for index in range(stock.size()):
+		var selected := stock.duplicate()
+		selected.remove_at(index)
+		var eligible := RewardFreshness.replacement_pool(stock[index], _normal_pool(), ArenaSim.TILES, recent, selected, owned_ids)
+		if stock[index] not in eligible:
+			stock[index] = _sample(eligible, 1, int(data.seed), _node_salt(51 + index * 1069))[0]
+	stock.append(_fresh_shop_pick(ArsenalTiles.UNCOMMON_IDS, _node_salt(55), stock, loadout.lanes + loadout.storage))
 	var upgrades := _specialist_pool(int(data.segment))
 	if upgrades.is_empty():
 		return stock
 	var favor_owned_family := upgrades.size() <= 2 or _rng(int(data.seed), _node_salt(54)).randi_range(1, 3) != 1
 	var owned := _owned_reward(upgrades, 153, favor_owned_family)
-	stock.append(owned if not owned.is_empty() else _sample(upgrades, 1, int(data.seed), _node_salt(53))[0])
+	stock.append(owned if not owned.is_empty() else _fresh_shop_pick(upgrades, _node_salt(53), stock, loadout.lanes + loadout.storage))
 	return stock
+
+
+func _fresh_shop_pick(pool: Array, salt: int, selected: Array, rows: Array) -> String:
+	var original: String = _sample(pool, 1, int(data.seed), salt)[0]
+	var eligible := RewardFreshness.replacement_pool(original, pool, ArenaSim.TILES,
+		RewardFreshness.history(data, "recent_shop_offers"), selected, RewardFreshness.owned_ids(rows))
+	return original if original in eligible else _sample(eligible, 1, int(data.seed), salt)[0]
 
 
 func _add_shop_deck_offer() -> void:
@@ -3028,8 +3023,8 @@ func _add_shop_deck_offer() -> void:
 	var fresh := unstocked.filter(func(id: String): return _copy_reward_hint(id, rows).is_empty())
 	var use_copy := not copy.is_empty() and (fresh.is_empty() or _copy_reward_hint(copy, rows) == "Third copy" \
 		or _rng(int(data.seed), _node_salt(197 + lane)).randi_range(0, 1) == 0)
-	var offers := [copy] if use_copy else _sample(fresh if not fresh.is_empty() else unstocked, 1,
-		int(data.seed), _node_salt(198 + lane))
+	var candidates := fresh if not fresh.is_empty() else unstocked
+	var offers := [copy] if use_copy else ([_fresh_shop_pick(candidates, _node_salt(198 + lane), data.offers, rows)] if not candidates.is_empty() else [])
 	if not offers.is_empty():
 		var id: String = offers[0]
 		data.offers.append(id)
@@ -3045,7 +3040,7 @@ func _add_class_shop_offers() -> void:
 		var fresh := pool.filter(func(id: String): return id not in data.offers)
 		if fresh.is_empty():
 			continue
-		var id: String = _sample(fresh, 1, int(data.seed), _node_salt(194 + lane))[0]
+		var id := _fresh_shop_pick(fresh, _node_salt(194 + lane), data.offers, _reward_inventory(lane))
 		data.offers.append(id)
 		owners[id] = hero_id
 	data.shop_class_offers = owners
@@ -3139,21 +3134,31 @@ func _classic_relics() -> Array:
 
 
 func _available_relics() -> Array:
-	var pool := _classic_relics() + BUILD_RELICS
+	var pool := _classic_relics() + BUILD_RELICS + unlocked_discovery_relics()
 	if _has_earned_elite_relic():
-		pool.append_array(_available_elite_relics())
+		for id: String in _available_elite_relics():
+			if id not in pool:
+				pool.append(id)
 	for held: String in data.get("relics", []):
 		pool.erase(held)
 	return pool
 
 
 func _available_elite_relics() -> Array:
-	var pool := ELITE_RELICS.duplicate()
+	var pool := ELITE_RELICS + unlocked_discovery_relics()
 	if _living_heroes().size() < 2:
 		pool.erase("twin_bell")
 	for held: String in data.get("relics", []):
 		pool.erase(held)
 	return pool
+
+
+func unlocked_discovery_relics() -> Array:
+	var available := []
+	for folio: String in DiscoveryRelics.GROUPS:
+		if folio in profile.get("meta", []):
+			available.append_array(DiscoveryRelics.GROUPS[folio])
+	return available
 
 
 func _is_offer(phase: String, id: String) -> bool:

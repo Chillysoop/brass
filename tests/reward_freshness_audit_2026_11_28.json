@@ -1,0 +1,927 @@
+{
+  "baseline_revision": "52053b25cdc94199c8c4523e3bc97720c8c86f90",
+  "unique_attempts": 768,
+  "paired_attempts_per_version": 384,
+  "classes": 12,
+  "seeds_per_class": 8,
+  "policies_per_class": 2,
+  "method": "Unchanged class-build policies, real combat, legal drafts/shops/forges, deaths retained.",
+  "policy_source_sha256_normalized_lf": "036687191b78948e73505f4eb7b881c8b45fdb11672193a373f1e0805ecf5c31",
+  "policy_source_identical": true,
+  "relic_unlock_state": "All class roster entries unlocked; none of the new relic folios or stat meta purchased; no selected masteries.",
+  "metrics": {
+    "medium": {
+      "baseline": {
+        "runs": 192,
+        "wins": 123,
+        "incomplete": 0,
+        "fights": 1830,
+        "reached_two_heroes": 150,
+        "reached_three_heroes": 0,
+        "drafts": 2508,
+        "draft_slots": 7524,
+        "distinct_roots_within_draft": 7272,
+        "duplicate_root_slots": 252,
+        "duplicate_root_unowned_slots": 10,
+        "drafts_without_unowned_root": 88,
+        "consecutive_draft_comparisons": 2169,
+        "consecutive_repeat_slots": 1829,
+        "unowned_repeat_slots": 175,
+        "avoidable_unowned_repeat_slots": 115,
+        "third_copy_offers": 753,
+        "third_copy_picks": 425,
+        "completed_combines": 264,
+        "rerolls": 193,
+        "reroll_exact_repeat_slots": 32,
+        "reroll_exact_repeat_third_copy_slots": 6,
+        "reroll_exact_repeat_other_owned_slots": 26,
+        "shops": 176,
+        "shop_slots": 704,
+        "shop_duplicate_root_slots": 0,
+        "consecutive_shop_comparisons": 80,
+        "consecutive_shop_repeat_slots": 49,
+        "shop_avoidable_unowned_repeat_slots": 29,
+        "duplicate_root_slot_percent": 3.3493,
+        "avoidable_unowned_repeat_slot_percent": 1.5284,
+        "third_copy_offers_per_100_drafts": 30.0239,
+        "drafts_with_new_to_owned_root_percent": 96.4912,
+        "unique_offered_roots": 144,
+        "rarity_slots": {
+          "common": 3754,
+          "epic": 207,
+          "legendary": 1188,
+          "rare": 898,
+          "uncommon": 1477
+        }
+      },
+      "candidate": {
+        "runs": 192,
+        "wins": 128,
+        "incomplete": 0,
+        "fights": 1835,
+        "reached_two_heroes": 150,
+        "reached_three_heroes": 0,
+        "drafts": 2528,
+        "draft_slots": 7584,
+        "distinct_roots_within_draft": 7345,
+        "duplicate_root_slots": 239,
+        "duplicate_root_unowned_slots": 11,
+        "drafts_without_unowned_root": 77,
+        "consecutive_draft_comparisons": 2188,
+        "consecutive_repeat_slots": 1754,
+        "unowned_repeat_slots": 103,
+        "avoidable_unowned_repeat_slots": 67,
+        "third_copy_offers": 767,
+        "third_copy_picks": 396,
+        "completed_combines": 244,
+        "rerolls": 191,
+        "reroll_exact_repeat_slots": 10,
+        "reroll_exact_repeat_third_copy_slots": 10,
+        "reroll_exact_repeat_other_owned_slots": 0,
+        "shops": 177,
+        "shop_slots": 708,
+        "shop_duplicate_root_slots": 0,
+        "consecutive_shop_comparisons": 81,
+        "consecutive_shop_repeat_slots": 16,
+        "shop_avoidable_unowned_repeat_slots": 0,
+        "duplicate_root_slot_percent": 3.1514,
+        "avoidable_unowned_repeat_slot_percent": 0.8834,
+        "third_copy_offers_per_100_drafts": 30.3402,
+        "drafts_with_new_to_owned_root_percent": 96.9541,
+        "unique_offered_roots": 144,
+        "rarity_slots": {
+          "common": 3640,
+          "epic": 212,
+          "legendary": 1218,
+          "rare": 908,
+          "uncommon": 1606
+        }
+      }
+    },
+    "hard": {
+      "baseline": {
+        "runs": 192,
+        "wins": 43,
+        "incomplete": 0,
+        "fights": 2018,
+        "reached_two_heroes": 129,
+        "reached_three_heroes": 56,
+        "drafts": 3025,
+        "draft_slots": 9075,
+        "distinct_roots_within_draft": 8759,
+        "duplicate_root_slots": 316,
+        "duplicate_root_unowned_slots": 14,
+        "drafts_without_unowned_root": 127,
+        "consecutive_draft_comparisons": 2652,
+        "consecutive_repeat_slots": 2149,
+        "unowned_repeat_slots": 309,
+        "avoidable_unowned_repeat_slots": 190,
+        "third_copy_offers": 996,
+        "third_copy_picks": 511,
+        "completed_combines": 359,
+        "rerolls": 287,
+        "reroll_exact_repeat_slots": 22,
+        "reroll_exact_repeat_third_copy_slots": 12,
+        "reroll_exact_repeat_other_owned_slots": 10,
+        "shops": 203,
+        "shop_slots": 812,
+        "shop_duplicate_root_slots": 0,
+        "consecutive_shop_comparisons": 107,
+        "consecutive_shop_repeat_slots": 56,
+        "shop_avoidable_unowned_repeat_slots": 43,
+        "duplicate_root_slot_percent": 3.4821,
+        "avoidable_unowned_repeat_slot_percent": 2.0937,
+        "third_copy_offers_per_100_drafts": 32.9256,
+        "drafts_with_new_to_owned_root_percent": 95.8017,
+        "unique_offered_roots": 144,
+        "rarity_slots": {
+          "common": 4545,
+          "epic": 412,
+          "legendary": 1110,
+          "rare": 1069,
+          "uncommon": 1939
+        }
+      },
+      "candidate": {
+        "runs": 192,
+        "wins": 45,
+        "incomplete": 0,
+        "fights": 2023,
+        "reached_two_heroes": 133,
+        "reached_three_heroes": 57,
+        "drafts": 3045,
+        "draft_slots": 9135,
+        "distinct_roots_within_draft": 8828,
+        "duplicate_root_slots": 307,
+        "duplicate_root_unowned_slots": 14,
+        "drafts_without_unowned_root": 147,
+        "consecutive_draft_comparisons": 2668,
+        "consecutive_repeat_slots": 2067,
+        "unowned_repeat_slots": 229,
+        "avoidable_unowned_repeat_slots": 114,
+        "third_copy_offers": 994,
+        "third_copy_picks": 506,
+        "completed_combines": 347,
+        "rerolls": 291,
+        "reroll_exact_repeat_slots": 12,
+        "reroll_exact_repeat_third_copy_slots": 12,
+        "reroll_exact_repeat_other_owned_slots": 0,
+        "shops": 201,
+        "shop_slots": 804,
+        "shop_duplicate_root_slots": 0,
+        "consecutive_shop_comparisons": 105,
+        "consecutive_shop_repeat_slots": 15,
+        "shop_avoidable_unowned_repeat_slots": 0,
+        "duplicate_root_slot_percent": 3.3607,
+        "avoidable_unowned_repeat_slot_percent": 1.2479,
+        "third_copy_offers_per_100_drafts": 32.6437,
+        "drafts_with_new_to_owned_root_percent": 95.1724,
+        "unique_offered_roots": 144,
+        "rarity_slots": {
+          "common": 4568,
+          "epic": 406,
+          "legendary": 1146,
+          "rare": 1082,
+          "uncommon": 1933
+        }
+      }
+    }
+  },
+  "per_lead_class": {
+    "medium": {
+      "apothecary": {
+        "baseline": {
+          "wins": 15,
+          "runs": 16,
+          "drafts": 253,
+          "draft_slots": 759,
+          "duplicate_root_slots": 32,
+          "avoidable_unowned_repeat_slots": 12,
+          "third_copy_offers": 82,
+          "third_copy_picks": 39,
+          "completed_combines": 18
+        },
+        "candidate": {
+          "wins": 14,
+          "runs": 16,
+          "drafts": 242,
+          "draft_slots": 726,
+          "duplicate_root_slots": 27,
+          "avoidable_unowned_repeat_slots": 0,
+          "third_copy_offers": 83,
+          "third_copy_picks": 39,
+          "completed_combines": 20
+        }
+      },
+      "breaker": {
+        "baseline": {
+          "wins": 6,
+          "runs": 16,
+          "drafts": 152,
+          "draft_slots": 456,
+          "duplicate_root_slots": 16,
+          "avoidable_unowned_repeat_slots": 8,
+          "third_copy_offers": 48,
+          "third_copy_picks": 24,
+          "completed_combines": 14
+        },
+        "candidate": {
+          "wins": 7,
+          "runs": 16,
+          "drafts": 156,
+          "draft_slots": 468,
+          "duplicate_root_slots": 16,
+          "avoidable_unowned_repeat_slots": 15,
+          "third_copy_offers": 50,
+          "third_copy_picks": 18,
+          "completed_combines": 11
+        }
+      },
+      "bulwark": {
+        "baseline": {
+          "wins": 15,
+          "runs": 16,
+          "drafts": 262,
+          "draft_slots": 786,
+          "duplicate_root_slots": 32,
+          "avoidable_unowned_repeat_slots": 14,
+          "third_copy_offers": 66,
+          "third_copy_picks": 43,
+          "completed_combines": 33
+        },
+        "candidate": {
+          "wins": 16,
+          "runs": 16,
+          "drafts": 264,
+          "draft_slots": 792,
+          "duplicate_root_slots": 24,
+          "avoidable_unowned_repeat_slots": 15,
+          "third_copy_offers": 86,
+          "third_copy_picks": 43,
+          "completed_combines": 22
+        }
+      },
+      "cantor": {
+        "baseline": {
+          "wins": 16,
+          "runs": 16,
+          "drafts": 264,
+          "draft_slots": 792,
+          "duplicate_root_slots": 25,
+          "avoidable_unowned_repeat_slots": 10,
+          "third_copy_offers": 84,
+          "third_copy_picks": 46,
+          "completed_combines": 29
+        },
+        "candidate": {
+          "wins": 16,
+          "runs": 16,
+          "drafts": 264,
+          "draft_slots": 792,
+          "duplicate_root_slots": 26,
+          "avoidable_unowned_repeat_slots": 1,
+          "third_copy_offers": 88,
+          "third_copy_picks": 45,
+          "completed_combines": 29
+        }
+      },
+      "cinder_mage": {
+        "baseline": {
+          "wins": 9,
+          "runs": 16,
+          "drafts": 204,
+          "draft_slots": 612,
+          "duplicate_root_slots": 18,
+          "avoidable_unowned_repeat_slots": 17,
+          "third_copy_offers": 60,
+          "third_copy_picks": 39,
+          "completed_combines": 26
+        },
+        "candidate": {
+          "wins": 10,
+          "runs": 16,
+          "drafts": 199,
+          "draft_slots": 597,
+          "duplicate_root_slots": 15,
+          "avoidable_unowned_repeat_slots": 13,
+          "third_copy_offers": 57,
+          "third_copy_picks": 39,
+          "completed_combines": 26
+        }
+      },
+      "duelist": {
+        "baseline": {
+          "wins": 8,
+          "runs": 16,
+          "drafts": 199,
+          "draft_slots": 597,
+          "duplicate_root_slots": 22,
+          "avoidable_unowned_repeat_slots": 6,
+          "third_copy_offers": 63,
+          "third_copy_picks": 31,
+          "completed_combines": 20
+        },
+        "candidate": {
+          "wins": 8,
+          "runs": 16,
+          "drafts": 194,
+          "draft_slots": 582,
+          "duplicate_root_slots": 13,
+          "avoidable_unowned_repeat_slots": 3,
+          "third_copy_offers": 52,
+          "third_copy_picks": 35,
+          "completed_combines": 20
+        }
+      },
+      "hexwright": {
+        "baseline": {
+          "wins": 4,
+          "runs": 16,
+          "drafts": 128,
+          "draft_slots": 384,
+          "duplicate_root_slots": 8,
+          "avoidable_unowned_repeat_slots": 2,
+          "third_copy_offers": 23,
+          "third_copy_picks": 11,
+          "completed_combines": 12
+        },
+        "candidate": {
+          "wins": 7,
+          "runs": 16,
+          "drafts": 164,
+          "draft_slots": 492,
+          "duplicate_root_slots": 16,
+          "avoidable_unowned_repeat_slots": 6,
+          "third_copy_offers": 36,
+          "third_copy_picks": 18,
+          "completed_combines": 15
+        }
+      },
+      "lancer": {
+        "baseline": {
+          "wins": 9,
+          "runs": 16,
+          "drafts": 208,
+          "draft_slots": 624,
+          "duplicate_root_slots": 24,
+          "avoidable_unowned_repeat_slots": 10,
+          "third_copy_offers": 60,
+          "third_copy_picks": 37,
+          "completed_combines": 22
+        },
+        "candidate": {
+          "wins": 8,
+          "runs": 16,
+          "drafts": 200,
+          "draft_slots": 600,
+          "duplicate_root_slots": 22,
+          "avoidable_unowned_repeat_slots": 3,
+          "third_copy_offers": 65,
+          "third_copy_picks": 34,
+          "completed_combines": 18
+        }
+      },
+      "rune_smith": {
+        "baseline": {
+          "wins": 5,
+          "runs": 16,
+          "drafts": 175,
+          "draft_slots": 525,
+          "duplicate_root_slots": 17,
+          "avoidable_unowned_repeat_slots": 9,
+          "third_copy_offers": 50,
+          "third_copy_picks": 28,
+          "completed_combines": 18
+        },
+        "candidate": {
+          "wins": 5,
+          "runs": 16,
+          "drafts": 178,
+          "draft_slots": 534,
+          "duplicate_root_slots": 16,
+          "avoidable_unowned_repeat_slots": 1,
+          "third_copy_offers": 52,
+          "third_copy_picks": 25,
+          "completed_combines": 17
+        }
+      },
+      "starshot": {
+        "baseline": {
+          "wins": 13,
+          "runs": 16,
+          "drafts": 241,
+          "draft_slots": 723,
+          "duplicate_root_slots": 19,
+          "avoidable_unowned_repeat_slots": 12,
+          "third_copy_offers": 71,
+          "third_copy_picks": 43,
+          "completed_combines": 29
+        },
+        "candidate": {
+          "wins": 14,
+          "runs": 16,
+          "drafts": 252,
+          "draft_slots": 756,
+          "duplicate_root_slots": 23,
+          "avoidable_unowned_repeat_slots": 4,
+          "third_copy_offers": 70,
+          "third_copy_picks": 34,
+          "completed_combines": 25
+        }
+      },
+      "warden": {
+        "baseline": {
+          "wins": 15,
+          "runs": 16,
+          "drafts": 251,
+          "draft_slots": 753,
+          "duplicate_root_slots": 22,
+          "avoidable_unowned_repeat_slots": 8,
+          "third_copy_offers": 88,
+          "third_copy_picks": 52,
+          "completed_combines": 25
+        },
+        "candidate": {
+          "wins": 16,
+          "runs": 16,
+          "drafts": 264,
+          "draft_slots": 792,
+          "duplicate_root_slots": 27,
+          "avoidable_unowned_repeat_slots": 6,
+          "third_copy_offers": 80,
+          "third_copy_picks": 38,
+          "completed_combines": 25
+        }
+      },
+      "wayfarer": {
+        "baseline": {
+          "wins": 8,
+          "runs": 16,
+          "drafts": 171,
+          "draft_slots": 513,
+          "duplicate_root_slots": 17,
+          "avoidable_unowned_repeat_slots": 7,
+          "third_copy_offers": 58,
+          "third_copy_picks": 32,
+          "completed_combines": 18
+        },
+        "candidate": {
+          "wins": 7,
+          "runs": 16,
+          "drafts": 151,
+          "draft_slots": 453,
+          "duplicate_root_slots": 14,
+          "avoidable_unowned_repeat_slots": 0,
+          "third_copy_offers": 48,
+          "third_copy_picks": 28,
+          "completed_combines": 16
+        }
+      }
+    },
+    "hard": {
+      "apothecary": {
+        "baseline": {
+          "wins": 5,
+          "runs": 16,
+          "drafts": 306,
+          "draft_slots": 918,
+          "duplicate_root_slots": 33,
+          "avoidable_unowned_repeat_slots": 16,
+          "third_copy_offers": 112,
+          "third_copy_picks": 56,
+          "completed_combines": 34
+        },
+        "candidate": {
+          "wins": 6,
+          "runs": 16,
+          "drafts": 326,
+          "draft_slots": 978,
+          "duplicate_root_slots": 38,
+          "avoidable_unowned_repeat_slots": 5,
+          "third_copy_offers": 120,
+          "third_copy_picks": 63,
+          "completed_combines": 36
+        }
+      },
+      "breaker": {
+        "baseline": {
+          "wins": 2,
+          "runs": 16,
+          "drafts": 188,
+          "draft_slots": 564,
+          "duplicate_root_slots": 21,
+          "avoidable_unowned_repeat_slots": 10,
+          "third_copy_offers": 64,
+          "third_copy_picks": 27,
+          "completed_combines": 20
+        },
+        "candidate": {
+          "wins": 2,
+          "runs": 16,
+          "drafts": 202,
+          "draft_slots": 606,
+          "duplicate_root_slots": 18,
+          "avoidable_unowned_repeat_slots": 10,
+          "third_copy_offers": 72,
+          "third_copy_picks": 27,
+          "completed_combines": 17
+        }
+      },
+      "bulwark": {
+        "baseline": {
+          "wins": 9,
+          "runs": 16,
+          "drafts": 389,
+          "draft_slots": 1167,
+          "duplicate_root_slots": 46,
+          "avoidable_unowned_repeat_slots": 22,
+          "third_copy_offers": 125,
+          "third_copy_picks": 65,
+          "completed_combines": 49
+        },
+        "candidate": {
+          "wins": 9,
+          "runs": 16,
+          "drafts": 375,
+          "draft_slots": 1125,
+          "duplicate_root_slots": 41,
+          "avoidable_unowned_repeat_slots": 20,
+          "third_copy_offers": 118,
+          "third_copy_picks": 58,
+          "completed_combines": 42
+        }
+      },
+      "cantor": {
+        "baseline": {
+          "wins": 9,
+          "runs": 16,
+          "drafts": 448,
+          "draft_slots": 1344,
+          "duplicate_root_slots": 41,
+          "avoidable_unowned_repeat_slots": 25,
+          "third_copy_offers": 173,
+          "third_copy_picks": 91,
+          "completed_combines": 59
+        },
+        "candidate": {
+          "wins": 9,
+          "runs": 16,
+          "drafts": 445,
+          "draft_slots": 1335,
+          "duplicate_root_slots": 37,
+          "avoidable_unowned_repeat_slots": 11,
+          "third_copy_offers": 172,
+          "third_copy_picks": 85,
+          "completed_combines": 60
+        }
+      },
+      "cinder_mage": {
+        "baseline": {
+          "wins": 2,
+          "runs": 16,
+          "drafts": 182,
+          "draft_slots": 546,
+          "duplicate_root_slots": 16,
+          "avoidable_unowned_repeat_slots": 13,
+          "third_copy_offers": 48,
+          "third_copy_picks": 30,
+          "completed_combines": 22
+        },
+        "candidate": {
+          "wins": 2,
+          "runs": 16,
+          "drafts": 178,
+          "draft_slots": 534,
+          "duplicate_root_slots": 19,
+          "avoidable_unowned_repeat_slots": 9,
+          "third_copy_offers": 50,
+          "third_copy_picks": 29,
+          "completed_combines": 18
+        }
+      },
+      "duelist": {
+        "baseline": {
+          "wins": 0,
+          "runs": 16,
+          "drafts": 181,
+          "draft_slots": 543,
+          "duplicate_root_slots": 16,
+          "avoidable_unowned_repeat_slots": 8,
+          "third_copy_offers": 52,
+          "third_copy_picks": 27,
+          "completed_combines": 23
+        },
+        "candidate": {
+          "wins": 3,
+          "runs": 16,
+          "drafts": 235,
+          "draft_slots": 705,
+          "duplicate_root_slots": 20,
+          "avoidable_unowned_repeat_slots": 7,
+          "third_copy_offers": 71,
+          "third_copy_picks": 31,
+          "completed_combines": 22
+        }
+      },
+      "hexwright": {
+        "baseline": {
+          "wins": 1,
+          "runs": 16,
+          "drafts": 148,
+          "draft_slots": 444,
+          "duplicate_root_slots": 11,
+          "avoidable_unowned_repeat_slots": 10,
+          "third_copy_offers": 33,
+          "third_copy_picks": 20,
+          "completed_combines": 13
+        },
+        "candidate": {
+          "wins": 1,
+          "runs": 16,
+          "drafts": 155,
+          "draft_slots": 465,
+          "duplicate_root_slots": 11,
+          "avoidable_unowned_repeat_slots": 5,
+          "third_copy_offers": 37,
+          "third_copy_picks": 20,
+          "completed_combines": 13
+        }
+      },
+      "lancer": {
+        "baseline": {
+          "wins": 1,
+          "runs": 16,
+          "drafts": 170,
+          "draft_slots": 510,
+          "duplicate_root_slots": 20,
+          "avoidable_unowned_repeat_slots": 11,
+          "third_copy_offers": 53,
+          "third_copy_picks": 28,
+          "completed_combines": 21
+        },
+        "candidate": {
+          "wins": 1,
+          "runs": 16,
+          "drafts": 164,
+          "draft_slots": 492,
+          "duplicate_root_slots": 16,
+          "avoidable_unowned_repeat_slots": 8,
+          "third_copy_offers": 54,
+          "third_copy_picks": 26,
+          "completed_combines": 18
+        }
+      },
+      "rune_smith": {
+        "baseline": {
+          "wins": 0,
+          "runs": 16,
+          "drafts": 153,
+          "draft_slots": 459,
+          "duplicate_root_slots": 11,
+          "avoidable_unowned_repeat_slots": 21,
+          "third_copy_offers": 46,
+          "third_copy_picks": 25,
+          "completed_combines": 17
+        },
+        "candidate": {
+          "wins": 0,
+          "runs": 16,
+          "drafts": 135,
+          "draft_slots": 405,
+          "duplicate_root_slots": 11,
+          "avoidable_unowned_repeat_slots": 7,
+          "third_copy_offers": 38,
+          "third_copy_picks": 14,
+          "completed_combines": 10
+        }
+      },
+      "starshot": {
+        "baseline": {
+          "wins": 2,
+          "runs": 16,
+          "drafts": 277,
+          "draft_slots": 831,
+          "duplicate_root_slots": 35,
+          "avoidable_unowned_repeat_slots": 14,
+          "third_copy_offers": 89,
+          "third_copy_picks": 46,
+          "completed_combines": 34
+        },
+        "candidate": {
+          "wins": 3,
+          "runs": 16,
+          "drafts": 290,
+          "draft_slots": 870,
+          "duplicate_root_slots": 37,
+          "avoidable_unowned_repeat_slots": 10,
+          "third_copy_offers": 86,
+          "third_copy_picks": 50,
+          "completed_combines": 39
+        }
+      },
+      "warden": {
+        "baseline": {
+          "wins": 10,
+          "runs": 16,
+          "drafts": 418,
+          "draft_slots": 1254,
+          "duplicate_root_slots": 47,
+          "avoidable_unowned_repeat_slots": 31,
+          "third_copy_offers": 145,
+          "third_copy_picks": 70,
+          "completed_combines": 52
+        },
+        "candidate": {
+          "wins": 7,
+          "runs": 16,
+          "drafts": 364,
+          "draft_slots": 1092,
+          "duplicate_root_slots": 39,
+          "avoidable_unowned_repeat_slots": 18,
+          "third_copy_offers": 121,
+          "third_copy_picks": 70,
+          "completed_combines": 47
+        }
+      },
+      "wayfarer": {
+        "baseline": {
+          "wins": 2,
+          "runs": 16,
+          "drafts": 165,
+          "draft_slots": 495,
+          "duplicate_root_slots": 19,
+          "avoidable_unowned_repeat_slots": 9,
+          "third_copy_offers": 56,
+          "third_copy_picks": 26,
+          "completed_combines": 15
+        },
+        "candidate": {
+          "wins": 2,
+          "runs": 16,
+          "drafts": 176,
+          "draft_slots": 528,
+          "duplicate_root_slots": 20,
+          "avoidable_unowned_repeat_slots": 4,
+          "third_copy_offers": 55,
+          "third_copy_picks": 33,
+          "completed_combines": 25
+        }
+      }
+    }
+  },
+  "artifact_sha256": {
+    "baseline-medium.json": "7e0266e33bd85dc0f9919d555dcfd825d9f06e0daf5c6909d1714b2a53bda8b3",
+    "baseline-hard.json": "f37e038c20097cbaf4bf25a1e494b62e53e35c2a83149ff4417e5617116c4303",
+    "candidate-medium.json": "f83faea822da7a7f1ecb235ad0738535ad2a93ab52a26fe641aaf28531329baa",
+    "candidate-hard.json": "b57460122ed0061f367a677be143e40336a33f8e67a7cf78047fe70ec11365ef"
+  },
+  "limits": [
+    "Draft counters describe the final presented display after any paid reroll. Raw before/after reroll offers remain available separately.",
+    "Different loot changes later build choices, combat outcomes, and survival depth. Compare normalized rates as well as raw counts.",
+    "An owned-tree repeat or fixed signature offer can be useful and is intentionally protected. Safely avoidable unowned repeats require another eligible same-rarity root.",
+    "Root-only repeats also include meaningful new rarities of an earlier family. Production freshness compares family plus rarity so those upgrades stay eligible.",
+    "The old scorer still undervalues some geometry, delayed and healing mechanics. These are not human balance results or a claim of statistical significance.",
+    "Held-pair preservation is also covered by explicit all-class counterfactual fixtures; aggregate combine completions can change when choices change."
+  ],
+  "combined": {
+    "baseline": {
+      "runs": 384,
+      "wins": 166,
+      "incomplete": 0,
+      "fights": 3848,
+      "reached_two_heroes": 279,
+      "reached_three_heroes": 56,
+      "drafts": 5533,
+      "draft_slots": 16599,
+      "distinct_roots_within_draft": 16031,
+      "duplicate_root_slots": 568,
+      "duplicate_root_unowned_slots": 24,
+      "drafts_without_unowned_root": 215,
+      "consecutive_draft_comparisons": 4821,
+      "consecutive_repeat_slots": 3978,
+      "unowned_repeat_slots": 484,
+      "avoidable_unowned_repeat_slots": 305,
+      "third_copy_offers": 1749,
+      "third_copy_picks": 936,
+      "completed_combines": 623,
+      "rerolls": 480,
+      "reroll_exact_repeat_slots": 54,
+      "reroll_exact_repeat_third_copy_slots": 18,
+      "reroll_exact_repeat_other_owned_slots": 36,
+      "shops": 379,
+      "shop_slots": 1516,
+      "shop_duplicate_root_slots": 0,
+      "consecutive_shop_comparisons": 187,
+      "consecutive_shop_repeat_slots": 105,
+      "shop_avoidable_unowned_repeat_slots": 72,
+      "duplicate_root_slot_percent": 3.4219,
+      "avoidable_unowned_repeat_slot_percent": 1.8375,
+      "third_copy_offers_per_100_drafts": 31.6103,
+      "drafts_with_new_to_owned_root_percent": 96.1142,
+      "unique_offered_roots": 144
+    },
+    "candidate": {
+      "runs": 384,
+      "wins": 173,
+      "incomplete": 0,
+      "fights": 3858,
+      "reached_two_heroes": 283,
+      "reached_three_heroes": 57,
+      "drafts": 5573,
+      "draft_slots": 16719,
+      "distinct_roots_within_draft": 16173,
+      "duplicate_root_slots": 546,
+      "duplicate_root_unowned_slots": 25,
+      "drafts_without_unowned_root": 224,
+      "consecutive_draft_comparisons": 4856,
+      "consecutive_repeat_slots": 3821,
+      "unowned_repeat_slots": 332,
+      "avoidable_unowned_repeat_slots": 181,
+      "third_copy_offers": 1761,
+      "third_copy_picks": 902,
+      "completed_combines": 591,
+      "rerolls": 482,
+      "reroll_exact_repeat_slots": 22,
+      "reroll_exact_repeat_third_copy_slots": 22,
+      "reroll_exact_repeat_other_owned_slots": 0,
+      "shops": 378,
+      "shop_slots": 1512,
+      "shop_duplicate_root_slots": 0,
+      "consecutive_shop_comparisons": 186,
+      "consecutive_shop_repeat_slots": 31,
+      "shop_avoidable_unowned_repeat_slots": 0,
+      "duplicate_root_slot_percent": 3.2657,
+      "avoidable_unowned_repeat_slot_percent": 1.0826,
+      "third_copy_offers_per_100_drafts": 31.5988,
+      "drafts_with_new_to_owned_root_percent": 95.9806,
+      "unique_offered_roots": 144
+    }
+  },
+  "date": "2026-11-28",
+  "status": "Final frozen production candidate; intermediate freshness-only runs retained separately and not mixed into final comparison.",
+  "source_sha256": {
+    "scripts/frontier_run.gd": "3cd02efef76803ddf2ffb0cb067f1811be6775740ac48a542d834f70b8d55a5b",
+    "scripts/reward_freshness.gd": "aa1a6b7f3f5b99ab038a4e423a33fbd8635a5bf56d89f9eb5f73f6cf104334be",
+    "scripts/class_decks.gd": "87f702ab0960e4681b12cdcc627f6b87288dc67de4d8385b9a4c486adbc4dde0",
+    "scripts/arena_sim.gd": "ab8cdc8c167a7c61e936efb859cdf574f9a98c688c2ddce84d7558b827a59bc6",
+    "scripts/discovery_relics.gd": "830472771fa1d41e6cd6b854aa6d4231d92a36c6c7fb76bec74e7ba0ffe37b11",
+    "scripts/discovery_relic_effects.gd": "3834eb436afb4bab5c2c8bdb5768d00069868e36d82278f6d87ff394d2a275e1",
+    "tools/reward_freshness_audit.gd": "59a672e73a2d44143e291102a2b131539ee1545067d03f2de45026749a119622",
+    "tools/compare_reward_freshness.py": "11fb36fd33f9fc3fd0fc8e3b77df4f1a0bebd1eef91eb4109483b49a6687bbe7"
+  },
+  "interpretation": {
+    "root_duplicate_slots": "568/16599 (3.4219%) baseline vs546/16719 (3.2657%) candidate. Includes useful same-family offers at another rarity, which stay eligible.",
+    "avoidable_immediate_unowned_root_repeats": "305/16599 (1.8375%) vs181/16719 (1.0826%). Root-only audit remains broader than production same-family/same-rarity preference.",
+    "shop_avoidable_unowned_repeats": "72/1516 shop slots across379shops vs0/1512 across378shops. Different survival depths change denominators.",
+    "paid_rerolls": "54 exact repeats in480rerolls vs22 in482; all22 candidate repeats were held-pair third-copy opportunities, and lone-owned exact repeats declined36to0.",
+    "third_copy_opportunities": "1749/5533drafts (31.6103 per100) vs1761/5573 (31.5988 per100). Explicit all12class held-pair fixtures also pass.",
+    "limits": "Distinct offered root families remain144, successful combines decline623to591, and drafts with a new-to-owned alternative decline96.1142%to95.9806%. These policies do not understand all mechanics, and wins166to173 do not establish general balance improvement.",
+    "unexposed_families": "144 is observed opportunity coverage under these policies and unlock state, not the entire185-family catalog. New relic folios/stat nodes/masteries were not purchased.",
+    "three_hero_exposure": "Hard naturally reaches three heroes in56baseline and57candidate attempts. Deaths stop advancement; Medium never adds the third hero under its two-act structure.",
+    "discovery": "Legacy named Warden/Hexwright/Starshot pair reservations removed; ordinary class ownership, specialty novelty, signature milestones, rarity and held-pair progression preserved."
+  },
+  "focused_verification": [
+    {
+      "suite": "reward_freshness_test",
+      "passed": true,
+      "seconds": 1.98,
+      "stderr_bytes": 0,
+      "proof": "C:/Users/conne/AppData/Local/Temp/brass-discovery-packed-ddef3e19030c4c3dad80c841208b1b31/reward_freshness_test-778a725f4e3641db819ba975fb000f91"
+    },
+    {
+      "suite": "frontier_run_test",
+      "passed": true,
+      "seconds": 49.42,
+      "stderr_bytes": 0,
+      "proof": "C:/Users/conne/AppData/Local/Temp/brass-six-checks-e614794b2d424f74b04550279c4ba441/frontier_run_test-b18357aa359e40b082657c461c7914a3"
+    },
+    {
+      "suite": "brass_depth_test",
+      "passed": true,
+      "seconds": 14.1,
+      "stderr_bytes": 0,
+      "proof": "C:/Users/conne/AppData/Local/Temp/brass-six-checks-e614794b2d424f74b04550279c4ba441/brass_depth_test-483b7510b4a143428c71a2f2a800d3fb"
+    },
+    {
+      "suite": "expedition_menu_test",
+      "passed": true,
+      "seconds": 5.95,
+      "stderr_bytes": 0,
+      "proof": "C:/Users/conne/AppData/Local/Temp/brass-six-checks-e614794b2d424f74b04550279c4ba441/expedition_menu_test-50a5796a466140c3b3a53b4a3f0996d9"
+    },
+    {
+      "suite": "discovery_relic_progression_test",
+      "renderer": "GPU gl_compatibility",
+      "passed": true,
+      "seconds": 11.48,
+      "stderr_bytes": 0,
+      "proof": "C:/Users/conne/AppData/Local/Temp/brass-discovery-packed-ddef3e19030c4c3dad80c841208b1b31/discovery_relic_progression_test-d0a32d52720f4dcf9f03676f6b97f0f6"
+    }
+  ],
+  "raw_evidence_directory": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-reward-freshness-54bfc4dece8c4bdbb3bca2ee165eb98a",
+  "reproduce": [
+    "Godot --headless --path . --script res://tools/reward_freshness_audit.gd -- --difficulty=medium --output=candidate-medium.json",
+    "Godot --headless --path . --script res://tools/reward_freshness_audit.gd -- --difficulty=hard --output=candidate-hard.json",
+    "python tools/compare_reward_freshness.py --directory <baseline-and-candidate-evidence-directory>"
+  ]
+}

@@ -7,11 +7,7 @@ const ClassDecks = preload("res://scripts/class_decks.gd")
 const FrontierRun = preload("res://scripts/frontier_run.gd")
 
 const MATCHED_SEEDS := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 42, 76]
-const DIRECTIONS := {
-	"warden": [["rivet_rebuke", "iron_vow"], ["bellows_strike", "shove"]],
-	"hexwright": [["shrapnel", "furnace_burst"], ["rake", "line_guard"]],
-	"starshot": [["spark_shot", "signal_flare"], ["retreat_shot", "tap_bolt"]],
-}
+const DISCOVERY_CLASSES := ["warden", "hexwright", "starshot"]
 const MARSHAL_BUILDS := {
 	"team": {
 		"heroes": ["warden", "starshot"],
@@ -47,7 +43,7 @@ func _run() -> void:
 	await process_frame
 	game.set_physics_process(false)
 	for seed_value: int in MATCHED_SEEDS:
-		for hero: String in DIRECTIONS:
+		for hero: String in DISCOVERY_CLASSES:
 			_check_pair(game, hero, seed_value)
 	_check_marshal()
 	game.queue_free()
@@ -63,9 +59,8 @@ func _run() -> void:
 
 func _check_pair(game: Control, hero: String, seed_value: int) -> void:
 	var builds: Array = []
-	var pair: Array = DIRECTIONS[hero]
-	for choices: Array in pair:
-		var build := _draft_build(game, hero, seed_value, choices)
+	for alternative in range(2):
+		var build := _draft_build(game, hero, seed_value, alternative)
 		if build.is_empty():
 			return
 		builds.append(build)
@@ -74,14 +69,14 @@ func _check_pair(game: Control, hero: String, seed_value: int) -> void:
 		context + " · same battle route and gold budget")
 	_check(builds[0].opening_offers == builds[1].opening_offers and builds[0].opening_hp == builds[1].opening_hp,
 		context + " · same opening through the first reward")
-	_check(builds[0].timeline != builds[1].timeline and builds[0].timeline.size() == builds[1].timeline.size(),
-		context + " · two different timelines from the same number of rewards")
+	_check(builds[0].timeline != builds[1].timeline and builds[0].owned_count == 3 and builds[1].owned_count == 3,
+		context + " · different legal builds from the same two reward opportunities")
 	print("%s · %s (%d HP) vs %s (%d HP)" % [context, builds[0].timeline, builds[0].hp, builds[1].timeline, builds[1].hp])
 
 
-func _draft_build(game: Control, hero: String, seed_value: int, choices: Array) -> Dictionary:
+func _draft_build(game: Control, hero: String, seed_value: int, alternative: int) -> Dictionary:
 	var run: FrontierRun = game.run
-	var context := "%s · seed %d · %s" % [hero, seed_value, choices[0]]
+	var context := "%s · seed %d · alternative%d" % [hero, seed_value, alternative]
 	var path := "user://brass-depth-test-%d-%d.json" % [OS.get_process_id(), Time.get_ticks_usec()]
 	save_paths.append(path)
 	run.load_save(path)
@@ -92,11 +87,11 @@ func _draft_build(game: Control, hero: String, seed_value: int, choices: Array) 
 		return {}
 	if not _check(_finish_fight(run), context + " · win the opening battle"):
 		return {}
-	for direction: Array in DIRECTIONS[hero]:
-		if not _check(direction[0] in run.data.offers, context + " · offer both early directions"):
-			return {}
 	var opening_offers: Array = run.data.offers.duplicate()
 	var opening_hp: int = run.data.hp
+	var choices := [_discovery_pick(run, alternative)]
+	if not _check(not choices[0].is_empty(), context + " · actual class draft offers a legal alternative"):
+		return {}
 	if not _check(game.run_claim_reward(choices[0]), context + " · claim the first tile in the draft"):
 		return {}
 	var next: Array = run.available_nodes().filter(func(node: Dictionary) -> bool: return node.type == "battle")
@@ -104,24 +99,45 @@ func _draft_build(game: Control, hero: String, seed_value: int, choices: Array) 
 		return {}
 	if not _check(_finish_fight(run), context + " · win the next battle with the selected tile"):
 		return {}
+	choices.append(_discovery_pick(run, alternative))
+	if not _check(not choices[1].is_empty(), context + " · ordinary class draft offers a legal follow-up"):
+		return {}
 	if not _check(game.run_claim_reward(choices[1]),
-			context + " · claim the corresponding follow-up tile from the normal draft"):
+			context + " · choose a follow-up freely from the normal draft"):
 		return {}
 	var entries: Array = run.loadout.lanes[0]
-	var drafted: Array = entries.map(func(tile: Dictionary): return tile.id)
-	if not _check(drafted == [ClassDecks.starter(hero), choices[0], choices[1]],
-			context + " · equip both drafted rewards on the opening timeline"):
+	var owned: Array = []
+	for row: Array in run.loadout.lanes + run.loadout.storage:
+		owned.append_array(row.map(func(item: Dictionary): return item.id))
+	if not _check(owned.size() == 3 and choices.all(func(id: String): return id in owned),
+			context + " · retain both freely chosen rewards equipped or stored"):
 		return {}
 	var timeline := PackedStringArray()
 	for entry: Dictionary in entries:
 		var spec: Dictionary = ArenaSim.TILES[entry.id]
 		timeline.append("%s@%d" % [spec.label, int(entry.start) + int(spec.width)])
-	next = run.available_nodes().filter(func(node: Dictionary) -> bool: return node.type == "battle")
-	if not _check(not next.is_empty() and run.choose_node(next[0].id) and _finish_fight(run),
-			context + " · win a battle with both early direction tiles"):
-		return {}
 	return {"visited": run.data.visited.duplicate(), "gold": run.data.gold, "hp": run.data.hp, "timeline": timeline,
-		"opening_offers": opening_offers, "opening_hp": opening_hp}
+		"opening_offers": opening_offers, "opening_hp": opening_hp, "owned_count": owned.size()}
+
+
+func _discovery_pick(run: FrontierRun, alternative: int) -> String:
+	var owned: Array = []
+	var occupied := 0
+	for item: Dictionary in run.loadout.lanes[0]:
+		owned.append(item.id)
+		occupied += int(ArenaSim.TILES[item.id].width)
+	var choices: Array = run.data.offers.filter(func(id: String): return owned.count(id) < 2)
+	var fits := choices.filter(func(id: String): return occupied + int(ArenaSim.TILES[id].width) <= ArenaSim.BEATS)
+	if not fits.is_empty():
+		choices = fits
+	var attacks := choices.filter(func(id: String): return int(ArenaSim.TILES[id].damage) > 0)
+	if not attacks.is_empty():
+		choices = attacks
+	choices.sort_custom(func(a: String, b: String):
+		var left: float = float(ArenaSim.TILES[a].damage) / float(ArenaSim.TILES[a].width)
+		var right: float = float(ArenaSim.TILES[b].damage) / float(ArenaSim.TILES[b].width)
+		return left > right if left != right else a < b)
+	return "" if choices.is_empty() else str(choices[mini(alternative, choices.size() - 1)])
 
 
 func _finish_fight(run: FrontierRun) -> bool:

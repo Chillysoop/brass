@@ -1220,6 +1220,14 @@ func _check_artifice(path: String) -> void:
 			"A held pair takes priority in the deterministic normal draft.")
 		for id: String in rewards:
 			offered_normal[id] = true
+		# A held pair intentionally reserves one same-tier tree. Probe its base
+		# Common separately so lateral branches and higher-tier upgrades retain
+		# genuine draft coverage without requiring duplicate-tree choices.
+		var paired_inventory: Array = restored.loadout.lanes
+		restored.loadout.lanes = [[{"id": "bash"}, {"id": "blink"}]]
+		for id: String in restored._standard_rewards():
+			offered_normal[id] = true
+		restored.loadout.lanes = paired_inventory
 		var elite_pool := restored._tier_pool(1) + restored._tier_pool(2) + restored._tier_pool(3)
 		var elites := restored._tier_rewards(elite_pool, 3, 81)
 		check(elites.size() == 3 and "phase_cut" in elites and not elites.any(func(id: String): return id not in elite_pool),
@@ -1341,11 +1349,12 @@ func _check_rotating_lead_starters() -> void:
 	for hero: String in FrontierRun.HEROES:
 		var standard := ClassDecks.starter(hero)
 		var alternates := ClassDecks.alternate_starters(hero)
-		var alternate_count := 2 if hero in ["warden", "bulwark", "lancer"] else 4
+		var alternate_count := 5 if hero == "breaker" else (2 if hero in ["warden", "bulwark", "lancer"] else 4)
 		check(alternates.size() == alternate_count and alternates.all(func(id: String):
-			return id in ClassDecks.specialties(hero) and alternates.count(id) == 1 \
+			return id in ClassDecks.common(hero) and (id in ClassDecks.specialties(hero) or (hero == "breaker" and id == "iron_vow")) \
+				and alternates.count(id) == 1 \
 				and id not in [standard, "shot", "bash"] and ArenaSim.TILES[id].rarity == "common" \
-				and ArenaSim.TILES[id].damage > 0), "%s has %d distinct damaging Common starters in its specialties." % [hero, alternate_count])
+				and ArenaSim.TILES[id].damage > 0), "%s has %d distinct damaging Common alternate starters." % [hero, alternate_count])
 		for difficulty: String in ["medium", "hard"]:
 			var seen: Array[String] = []
 			var first_draft: Array = []
@@ -1463,7 +1472,6 @@ func _check_opening_specialty_rewards() -> void:
 	for difficulty: String in ["medium", "hard"]:
 		for hero_id: String in run.available_classes():
 			var specialty_mixes := {}
-			var directions: Array = FrontierRun.EARLY_BUILD_DIRECTIONS.get(hero_id, []) if difficulty == "medium" else []
 			for seed in range(1, 9):
 				if not _equip_gate_starter(run, seed, difficulty, hero_id):
 					check(false, "%s must reach the %s Gate Trial through the opening draft." % [hero_id, difficulty])
@@ -1481,8 +1489,10 @@ func _check_opening_specialty_rewards() -> void:
 				var families := specialties.map(_reward_tile_family)
 				families.sort()
 				specialty_mixes[str(families)] = true
-				check(directions.all(func(direction: Dictionary): return direction.opening in offers),
-					"%s must retain both authored opening directions when applicable." % context)
+				var same_tier_roots := offers.map(func(id: String):
+					return "%s:%s" % [_reward_tile_family(id), ArenaSim.TILES[id].rarity])
+				check(same_tier_roots.all(func(key: String): return same_tier_roots.count(key) == 1),
+					"%s must avoid redundant same-tier trees while allowing a newly rolled upgrade tier." % context)
 				if seed == 1:
 					check(run.load_save(path) and run.data.phase == "reward" and run.data.offers == offers,
 						"%s must reload the exact Gate Trial reward." % context)
@@ -1929,12 +1939,16 @@ func _check_rotating_shop(run: FrontierRun) -> void:
 	var deck_tiles := {"warden": "shield_ram", recruit: ClassDecks.specialties(recruit).back()}
 	for lane in range(run.data.heroes.size()):
 		run.loadout.lanes[lane] = _acquisition_pair(deck_tiles[run.data.heroes[lane].id])
+	var prior_shop_history: Array = run.data.get("recent_shop_offers", []).duplicate()
 	if not (run.choose_node("7-1") and run.finish_combat(true, [100, 100]) and _finish_rewards(run, "skip") \
 		and run.choose_node("8-0") and run.leave_node() and run.choose_node("9-1")):
 		check(false, "The seeded route must reach the first Act II shop.")
 		return
 	var stock := run.shop_stock().duplicate()
+	var displayed_shop_history: Array = run.data.recent_shop_offers.duplicate()
+	run.data.recent_shop_offers = prior_shop_history
 	var ordinary := run._shop_tiles()
+	run.data.recent_shop_offers = displayed_shop_history
 	var offer := run.shop_deck_offer_id()
 	var owner := run.shop_class_offer_owner(offer)
 	var lane := run.shop_class_offer_lane(offer)

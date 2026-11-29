@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs>
+<linearGradient id="brass" x2="1" y2="1"><stop stop-color="#fff0b1"/><stop offset=".5" stop-color="#d8a15e"/><stop offset="1" stop-color="#845339"/></linearGradient>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#e5fff6"/><stop offset=".5" stop-color="#8bd6d2"/><stop offset="1" stop-color="#447e97"/></linearGradient>
+<linearGradient id="violet" x2="1" y2="1"><stop stop-color="#f1ddff"/><stop offset=".5" stop-color="#b28bdd"/><stop offset="1" stop-color="#665184"/></linearGradient>
+<linearGradient id="green" x2="1" y2="1"><stop stop-color="#e1ffd6"/><stop offset=".5" stop-color="#8ed4b0"/><stop offset="1" stop-color="#428a80"/></linearGradient>
+<linearGradient id="rose" x2="1" y2="1"><stop stop-color="#ffe8ce"/><stop offset=".5" stop-color="#e3a4b5"/><stop offset="1" stop-color="#9c638c"/></linearGradient>
+</defs><g stroke="#24333d" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="m31 4 29 51H3Z" fill="none" stroke="#d6ac6f" stroke-width="5"/><path d="m30 13 13 17-11 20-14-19Z" fill="url(#violet)"/><path d="m30 13 2 22 11-5M18 31l14 4" fill="none" stroke="#f4dfff"/><path d="M41 32q17 2 12-12" fill="none" stroke="#b3cbe8" stroke-width="3"/><path d="m53 11 8 10-8 10-7-11Z" fill="url(#glass)"/><circle cx="31" cy="6" r="4" fill="url(#brass)"/></g></svg>

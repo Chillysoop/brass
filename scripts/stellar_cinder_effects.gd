@@ -66,6 +66,7 @@ static func finish_attack(sim, actor: Dictionary, target: Dictionary, tile_id: S
 			sim._guard_allies(actor, tile_id, count * int(tile.pyre_party_guard), INF, true)
 		if int(tile.get("pyre_heal_per_burning", 0)) > 0:
 			var restored := mini(count * int(tile.pyre_heal_per_burning), int(actor.max_hp) - int(actor.hp))
+			sim.DiscoveryRelicEffects.on_heal_attempt(sim, actor, actor, tile_id, count * int(tile.pyre_heal_per_burning), restored)
 			if restored > 0:
 				actor.hp += restored
 				sim._emit("heal", "%s restores %d HP." % [tile.label, restored], actor, actor, tile_id, restored)

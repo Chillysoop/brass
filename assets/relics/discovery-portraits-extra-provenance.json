@@ -1,0 +1,135 @@
+{
+  "date": "2026-11-28",
+  "mode": "built-in imagegen",
+  "style_reference": "assets/relics/windthread-spool.png",
+  "purpose": "Four additional painted discovery-relic portraits; root merges with its four portraits.",
+  "postprocessing": "None. Selected native PNG output was copied losslessly into the repository; SHA256 equality verified. Framing and censer haze corrections used built-in imagegen edits only.",
+  "validation": "All four inspected visually, complete object with generous margins. Native RGBA8 alpha has transparent and opaque pixels. Alpha4 bounding boxes show16–18% or greater margins; Sanctuary Censer has one imperceptible1/255 corner-alpha speck retained from native output.",
+  "assets": [
+    {
+      "id": "palimpsest-seal",
+      "path": "assets/relics/palimpsest-seal.png",
+      "selected_native_output": "C:/Users/conne/.codex/generated_images/01a22598-267e-7502-ba9d-c0430ad6f0dd/exec-c0d41c94-fb91-4a26-bdcf-fe133fa2910f.png",
+      "sha256": "107a00de97d2a1732641401495046de171055b3e4876a7b468dc7c4eb30fadd5",
+      "byte_identical_to_native_output": true,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "format": "RGBA8",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_fraction": 0.777757428223306,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_alpha4_bbox": [
+        228,
+        218,
+        1011,
+        1034
+      ],
+      "initial_prompt": "Use case: stylized-concept. Asset type: premium painted fantasy game relic portrait, single isolated artifact. Subject: Palimpsest Seal, a beautiful antique brass engraving stamp with two layered violet wax seals, one solid and one subtly ghostlike repeated impression. Rich hand-painted high-fantasy clockwork illustration, warm burnished brass, ornamental engraving, saturated violet jewel glow, crisp readable silhouette, painterly highlights from upper left and soft dark edge definition. Three-quarter view, complete object centered occupying about 70–75% of a square canvas, generous clear margins around every edge. Genuinely transparent background with native alpha; no ground, no cast shadow, no card, no border, no frame, no lettering, no numbers, no watermark. The object should feel like an ornate collectible alongside a golden filigree spool with teal jewels; not a flat icon or photoreal photograph.",
+      "initial_output": "C:/Users/conne/.codex/generated_images/01a22598-267e-7502-ba9d-c0430ad6f0dd/exec-841913af-a022-465f-af09-6b7b8465ccd1.png",
+      "edit_prompt": "Use case: precise-object-edit. Change only framing and transparent padding of this existing game relic portrait. Keep the artifact design, colors, jewelwork, hand-painted brass material, orientation and all decorative details unchanged. Zoom the WHOLE artifact out until its longest dimension occupies only 72% of the square canvas. Leave at least 14% truly empty transparent margin on every side, including above the top tip and below all wax/ribbons/ornaments. The whole object must be complete and not touch or cross any canvas edge. Do not add anything. Preserve genuine alpha transparency, no background, no shadow, no frame, no text. Composition must be visibly more spacious than the input.",
+      "iteration_reason": "Initial framing too tight; expanded transparent margins without changing artifact design."
+    },
+    {
+      "id": "cadence-wheel",
+      "path": "assets/relics/cadence-wheel.png",
+      "selected_native_output": "C:/Users/conne/.codex/generated_images/01a22598-267e-7502-ba9d-c0430ad6f0dd/exec-175bebd5-3572-41b3-89c4-6d643d508083.png",
+      "sha256": "be1a151bb4989773422e3f3d6a5e38e08d076baf6f98308b51d6540f7d9e2e11",
+      "byte_identical_to_native_output": true,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "format": "RGBA8",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_fraction": 0.745526277634059,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_alpha4_bbox": [
+        246,
+        210,
+        983,
+        1061
+      ],
+      "initial_prompt": "Use case: stylized-concept. Asset type: premium painted fantasy game relic portrait, single isolated artifact. Subject: Cadence Wheel, an ornate antique brass chronometer wheel with three clearly distinct inlaid segments marked only by one, two, and three small decorative gemstones (no actual digits or writing); a small luminous white-blue crystal at the center. Rich hand-painted high-fantasy clockwork illustration, warm burnished brass, visible fine gearwork, ornamental engraving, ivory/teal/blue inlays, crisp readable silhouette, painterly highlights from upper left and soft dark edge definition. Three-quarter view, complete object centered occupying about 70–75% of a square canvas, generous clear margins around every edge. Genuinely transparent background with native alpha; no ground, no cast shadow, no card, no border, no frame, no lettering, no numbers, no watermark. Match an ornate golden filigree collectible, not a flat icon or photoreal photograph.",
+      "initial_output": "C:/Users/conne/.codex/generated_images/01a22598-267e-7502-ba9d-c0430ad6f0dd/exec-c363ba49-ffcd-4847-9f0f-d38fcefe8b1f.png",
+      "edit_prompt": "Use case: precise-object-edit. Change only framing and transparent padding of this existing game relic portrait. Keep the artifact design, colors, jewelwork, hand-painted brass material, orientation and all decorative details unchanged. Zoom the WHOLE artifact out until its longest dimension occupies only 72% of the square canvas. Leave at least 14% truly empty transparent margin on every side, including above the top tip and below all wax/ribbons/ornaments. The whole object must be complete and not touch or cross any canvas edge. Do not add anything. Preserve genuine alpha transparency, no background, no shadow, no frame, no text. Composition must be visibly more spacious than the input.",
+      "iteration_reason": "Initial framing too tight; expanded transparent margins without changing artifact design."
+    },
+    {
+      "id": "breakwater-seed",
+      "path": "assets/relics/breakwater-seed.png",
+      "selected_native_output": "C:/Users/conne/.codex/generated_images/01a22598-267e-7502-ba9d-c0430ad6f0dd/exec-8f2da5af-cecc-4723-b1fd-5efdfb012fe7.png",
+      "sha256": "f72c60d1bd486b993031ee11ca1d7fdac29e9f4912ccdcc9577b85f041bdd587",
+      "byte_identical_to_native_output": true,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "format": "RGBA8",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_fraction": 0.735355315939552,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visible_alpha4_bbox": [
+        232,
+        209,
+        1020,
+        1044
+      ],
+      "initial_prompt": "Use case: stylized-concept. Asset type: hand-painted fantasy game relic portrait on genuine transparent alpha. Subject: Breakwater Seed, a small antique brass split seedpod holding a luminous green-teal crystal seed, surrounded by several open protective shield-shaped brass petals. Ornate but readable single collectible, warm burnished gold/brass with tiny engraved gear motifs, rich painterly lighting and jewel reflections, clear silhouette and soft dark edge definition, three-quarter view. COMPOSITION: keep the ENTIRE object and every magical glow inside the middle 65–70% of a square canvas. The outer15% on every side must be completely empty transparent padding. Show complete petals and seed, no cropped tip. A premium painted high-fantasy clockwork artifact matching gold filigree relic illustrations, not a flat icon or photograph. No ground, no cast shadow, no background, no card, no border/frame, no lettering/numbers, no watermark.",
+      "initial_output": "C:/Users/conne/.codex/generated_images/01a22598-267e-7502-ba9d-c0430ad6f0dd/exec-8f2da5af-cecc-4723-b1fd-5efdfb012fe7.png",
+      "edit_prompt": null,
+      "iteration_reason": "Accepted first output."
+    },
+    {
+      "id": "sanctuary-censer",
+      "path": "assets/relics/sanctuary-censer.png",
+      "selected_native_output": "C:/Users/conne/.codex/generated_images/01a22598-267e-7502-ba9d-c0430ad6f0dd/exec-80e374de-4735-45db-89be-8d42da1d6a73.png",
+      "sha256": "6ab6c48f3d05e041d5f312bec6e306da13d0deb8365eab225364ee99bf4901d6",
+      "byte_identical_to_native_output": true,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "format": "RGBA8",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_fraction": 0.897061778703683,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0.00392156885936856
+      ],
+      "visible_alpha4_bbox": [
+        399,
+        215,
+        852,
+        1031
+      ],
+      "initial_prompt": "Use case: stylized-concept. Asset type: hand-painted fantasy game relic portrait on genuine transparent alpha. Subject: Sanctuary Censer, one ornate ivory and burnished brass hanging incense censer, short complete chain with a small ring, carved protective petal/wing ornaments, gentle luminous rose-gold magical smoke curling just above its lid. Rich premium painted high-fantasy clockwork material, warm brass engraving, ivory enamel and small blush jewel accents, crisp readable silhouette with painterly upper-left highlights and soft dark edge definition, three-quarter view. COMPOSITION: small centered artifact, ENTIRE object including the ring, chain, hanging base and ALL smoke inside the middle65–70% of a square canvas. Leave the outer15% on every side completely transparent and empty. Do not crop any chain or smoke. No person/hand, no ground, no cast shadow, no card, no background, no border/frame, no text/numbers, no watermark. Ornate collectible illustration, not a flat icon or photograph.",
+      "initial_output": "C:/Users/conne/.codex/generated_images/01a22598-267e-7502-ba9d-c0430ad6f0dd/exec-dd32fd39-d880-47f5-b353-e8556a9ffa67.png",
+      "edit_prompt": "Use case: background-extraction and precise-object-edit. Preserve the beautifully painted ivory-and-brass Sanctuary Censer itself: complete bowl, lid, tiny pink jewels, chains, hanging ring and bottom finial unchanged. REMOVE the entire large cloudy white/gray oval haze or backdrop surrounding and behind it. All negative space, including between chains, must be genuinely transparent alpha. Keep only ONE narrow delicate rose-gold vapor ribbon curling immediately above the lid; no fog bank, white halo, environmental lighting cloud, or smoke touching an edge. Also zoom the complete isolated artifact out to occupy at most70% of the square canvas, with at least15% empty transparent margin on every side. No text, no frame, no shadow, no replacement background. Do not remove ivory enamel belonging to the solid censer body. Keep the original high-fantasy hand-painted gold filigree style.",
+      "iteration_reason": "Removed unwanted white haze and expanded native transparent margins."
+    }
+  ],
+  "audit_proof": "C:/Users/conne/AppData/Local/Temp/brass-viability-eb14ce27c4324085adeb99d6a2fb2232/portrait-alpha-audit.json"
+}
