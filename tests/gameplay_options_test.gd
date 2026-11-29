@@ -113,7 +113,7 @@ func _check_mastery_and_recruit(game: Control, hero_id: String) -> void:
 		return
 	await process_frame
 	var masteries := run.mastery_offers()
-	if not _check(run.data.phase == "relic" and run.data.hero == hero_id and masteries.size() == (2 if hero_id in ["warden", "bulwark", "lancer"] else 4)
+	if not _check(run.data.phase == "relic" and run.data.hero == hero_id and masteries.size() == 4
 		and masteries[0].id != masteries[1].id and run.selected_mastery().is_empty()
 		and game.frontier_screen.find_child("MasteryOption_" + str(masteries[0].id), true, false) != null,
 		"The mastered hero card selects the class and opens its optional mastery choices."):
@@ -129,7 +129,7 @@ func _check_mastery_and_recruit(game: Control, hero_id: String) -> void:
 		return
 	await process_frame
 	_check(run.load_save(save_path) and run.mastery_offers() == masteries and run.selected_mastery() == masteries[1].id,
-		"The selected optional mastery and both choices survive a saved draft restart.")
+		"The selected optional mastery and all four choices survive a saved draft restart.")
 	if not _check(run.choose_mastery("") and run.selected_mastery().is_empty() and run.choose_mastery(masteries[0].id)
 		and _finish_opening(run), "The player can clear or change the mastery before deploying."):
 		return
@@ -156,7 +156,7 @@ func _check_mastery_and_recruit(game: Control, hero_id: String) -> void:
 		return
 	await process_frame
 	var recruit_masteries := run.mastery_offers()
-	if not _check(run.data.phase == "recruit_starter" and recruit_masteries.size() == (2 if recruit in ["warden", "bulwark", "lancer"] else 4),
+	if not _check(run.data.phase == "recruit_starter" and recruit_masteries.size() == 4,
 		"The mastered recruit card opens mastery selection before loadouts."):
 		return
 	var recruit_mastery: String = recruit_masteries[0].id

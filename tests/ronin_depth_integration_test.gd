@@ -149,7 +149,7 @@ func _check_mastery_progression() -> void:
 	_check(run.choose_mastery("") and run.selected_mastery().is_empty(), "Masteries remain optional and removable before deployment.")
 	_check(not run.choose_mastery("brace_and_strike"), "An unrelated class mastery cannot enter the Duelist's save.")
 	for hero: String in FrontierRun.HEROES:
-		_check(ClassMasteries.options(hero).size() == (4 if hero in ["duelist", "starshot", "cinder_mage", "breaker", "hexwright", "wayfarer", "cantor", "apothecary", "rune_smith"] else 2),
+		_check(ClassMasteries.options(hero).size() == 4,
 			"%s keeps its intended mastery choice count." % hero)
 
 

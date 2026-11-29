@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs>
+<linearGradient id="brass" x2="1" y2="1"><stop stop-color="#fff0b3"/><stop offset=".5" stop-color="#d9a15c"/><stop offset="1" stop-color="#86503a"/></linearGradient>
+<linearGradient id="steel" x2="1" y2="1"><stop stop-color="#f3ffef"/><stop offset=".5" stop-color="#9ebfc6"/><stop offset="1" stop-color="#4e778a"/></linearGradient>
+<linearGradient id="teal" x2="1" y2="1"><stop stop-color="#d6fff2"/><stop offset=".5" stop-color="#65d6ce"/><stop offset="1" stop-color="#337c9b"/></linearGradient>
+<linearGradient id="rose" x2="1" y2="1"><stop stop-color="#ffe2ca"/><stop offset=".5" stop-color="#e8a3a0"/><stop offset="1" stop-color="#a5536e"/></linearGradient>
+</defs><g stroke="#253941" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22 32 14l18 8M14 42l18 8 18-8" fill="none" stroke="#a2e8d8" stroke-width="4"/><path d="m3 20 11-4 10 5-1 15-10 12L4 35Zm19-13 10-4 11 5-1 15-10 12-9-13Zm18 14 11-5 10 5-2 15-9 12-9-13Z" fill="url(#brass)"/><path d="m8 23 6-2 5 3-1 10-5 6-5-7Zm19-13 5-2 6 3-1 10-5 6-5-7Zm18 14 6-3 5 3-1 10-5 6-5-7Z" fill="url(#teal)"/><path d="m26 48 6-4 7 4-7 11Z" fill="url(#steel)"/></g></svg>

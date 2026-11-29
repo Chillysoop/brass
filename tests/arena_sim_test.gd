@@ -251,8 +251,8 @@ func _check_new_forge_families() -> void:
 	for frame in range(6 * ArenaSim.TICKS_PER_BEAT):
 		defense.step()
 	var counter := _event(defense, "hit", "riposte", 4 * ArenaSim.TICKS_PER_BEAT)
-	_check(counter.get("amount") == 23 and defense.units[0].guard == 21,
-		"Riposte should spend stored Guard for damage, gain its own Guard, and receive its ally's support")
+	_check(counter.get("amount") == 23 and defense.units[0].guard == ArenaSim.MAX_GUARD,
+		"Riposte should retain its stored Guard while scaling damage, gain its own Guard, and receive its ally's support")
 	_check(defense.units[1].guard == 13 and defense.activations[-1].target == "hero_1",
 		"Rally Guard should shield the caster and the other hero on the intended beat")
 	defense.start([[{"id": "riposte", "start": 0}]], "solo")

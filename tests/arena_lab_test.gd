@@ -525,7 +525,8 @@ func _check_storage_tile_geometry(lab: Control) -> void:
 
 
 func _check_keyword_hints() -> void:
-	for copy: String in ["Gain 10 Guard. Mark the first target.", "Primary hits. Primary kills."]:
+	for copy: String in ["Gain 10 Guard. Mark the first target.", "Primary hits. Primary kills.",
+			"Fixed damage. Guard.", "Fixed extra damage. Guard."]:
 		var description := TileKeywords.description(copy, 16, Color.WHITE)
 		root.add_child(description)
 		description.size = Vector2(420, 40)

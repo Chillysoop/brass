@@ -17,6 +17,7 @@ const DEFINITIONS := {
 	"critical hit": "The direct hit on the chosen target deals 1.5× damage before defenses. Most heroes have a 5% chance.",
 	"primary hit": "A combat tile's opening hit. Extra flurry cuts, echoes, splashes and relic strikes are not primary hits.",
 	"primary kill": "A defeat caused by a tile's opening hit. Extra strikes, echoes, splashes and Burn do not count.",
+	"fixed damage": "A separate hit that cannot critically strike or receive primary-hit bonuses. Guard and enemy defenses still apply.",
 	"interrupt": "Cancels the target's current windup.",
 	"windup": "The time an attack spends preparing before it hits.",
 	"reach": "How far a tile can hit when it fires.",
@@ -34,6 +35,7 @@ const VARIANTS := {
 	"burns": "burn", "burning": "burn", "interrupts": "interrupt", "windups": "windup",
 	"critical chance": "critical hit", "critical hits": "critical hit", "crit": "critical hit", "crits": "critical hit",
 	"primary hits": "primary hit", "primary kills": "primary kill",
+	"fixed extra damage": "fixed damage",
 	"ricochets": "ricochet", "volleys": "volley",
 	"beats": "beat", "loops": "loop",
 }

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs>
+<linearGradient id="brass" x2="1" y2="1"><stop stop-color="#fff0b3"/><stop offset=".5" stop-color="#d9a15c"/><stop offset="1" stop-color="#86503a"/></linearGradient>
+<linearGradient id="steel" x2="1" y2="1"><stop stop-color="#f3ffef"/><stop offset=".5" stop-color="#9ebfc6"/><stop offset="1" stop-color="#4e778a"/></linearGradient>
+<linearGradient id="teal" x2="1" y2="1"><stop stop-color="#d6fff2"/><stop offset=".5" stop-color="#65d6ce"/><stop offset="1" stop-color="#337c9b"/></linearGradient>
+<linearGradient id="rose" x2="1" y2="1"><stop stop-color="#ffe2ca"/><stop offset=".5" stop-color="#e8a3a0"/><stop offset="1" stop-color="#a5536e"/></linearGradient>
+</defs><g stroke="#253941" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 28 4l17 7-2 24-16 19L11 35Z" fill="url(#steel)"/><path d="m16 13 12-4 11 5-2 18-10 13-10-13Z" fill="url(#teal)"/><path d="M28 14v23m-8-14h16" stroke="#eafdf1" stroke-width="3"/><path d="M48 16v22m-7-16 14-4M47 36l-7 16 7 8 11-5-1-15Z" fill="url(#brass)"/><path d="m45 43 8 3m-11 5 11 4" stroke="#fff1b7"/></g></svg>

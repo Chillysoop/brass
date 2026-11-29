@@ -33,32 +33,33 @@ func _check_warden(choices: Array) -> void:
 	var counter_spec: Dictionary = ArenaSim.TILES[counter]
 	var edge: int = counter_spec.width * BEAT
 	var sim := _fixture([[_tile(counter, 0)]], ["warden"])
-	var hold := int(counter_spec.get("guard_spend", 0))
-	_check(hold >= 3, "%s should spend Guard." % counter)
+	var hold := int(counter_spec.get("guard_scaling_cap", 0))
+	_check(hold >= 3 and not counter_spec.has("guard_spend"), "%s should scale positively from retained Guard." % counter)
 	sim.units[0].guard = hold + 2
 	_advance(sim, edge - 1)
 	_check(sim.activations.is_empty() and sim.units[0].guard == hold + 2,
-		"%s must hold its Guard until the tile's right edge." % counter)
+		"%s must leave Guard unchanged before the tile's right edge." % counter)
 	sim.step()
-	_check(sim.units[0].guard == 2 and _damage_at(sim, counter, edge) ==
+	_check(sim.units[0].guard == hold + 2 and _damage_at(sim, counter, edge) ==
 		int(counter_spec.damage) + int(counter_spec.get("guard_bonus", 0)) + hold * 2,
-		"%s must spend up to its limit and add 2 damage for each Guard spent." % counter)
-	_check(sim.trace.any(func(event: Dictionary):
-		return event.kind == "guard_spent" and event.amount == hold and event.tick == edge),
-		"%s must record the Guard spent on its firing beat." % counter)
+		"%s adds2damage per current Guard up to its cap, without spending Guard." % counter)
+	_check(not sim.trace.any(func(event: Dictionary): return event.kind == "guard_spent")
+		and sim.trace.any(func(event: Dictionary):
+			return event.kind == "hit" and event.tile == counter and event.get("guard_scaling", 0) == hold * 2),
+		"%s records its positive damage scaling on the real hit without a false Guard-spending event." % counter)
 
 	var low := _fixture([[_tile(counter, 0)]], ["warden"])
 	low.units[0].guard = 2
 	_advance(low, edge)
-	_check(low.units[0].guard == 0 and _damage_at(low, counter, edge) ==
+	_check(low.units[0].guard == 2 and _damage_at(low, counter, edge) ==
 		int(counter_spec.damage) + int(counter_spec.get("guard_bonus", 0)) + 4,
-		"%s should spend the remaining Guard when it has less than its limit." % counter)
+		"%s scales from the available two Guard without consuming it." % counter)
 	var miss := _fixture([[_tile(counter, 0)]], ["warden"])
 	miss.units[0].guard = hold
 	_move(miss.units[1], Vector2(750, 250))
 	_advance(miss, edge)
 	_check(miss.units[0].guard == hold and _damage_at(miss, counter, edge) == 0,
-		"%s must save its Guard when the enemy is out of reach." % counter)
+		"%s leaves Guard intact when the enemy is out of reach." % counter)
 
 	var support: String = choices[1]
 	var support_spec: Dictionary = ArenaSim.TILES[support]

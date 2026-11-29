@@ -37,7 +37,7 @@ const FEATURE_FIELDS := {
 	"return": ["retreat", "dash_followup_damage", "ranged_followup_bonus", "lance_return_bonus"],
 	"mark": ["mark_bonus", "chorus_mark_bonus"],
 	"burn": ["ember_burn_damage", "burning_bonus", "pyre_bonus_per_burning"],
-	"pierce": ["guard_break", "splash_guard_break", "guard_spend"],
+	"pierce": ["guard_break", "splash_guard_break", "guard_scaling_cap"],
 	"pull": ["six_orbit_distance", "six_exchange_radius", "pull", "cluster_pull_radius", "convergence_damage_per_pull", "isolation_damage"],
 	"push": ["six_shunt_distance", "push", "sweep_push_radius", "displaced_bonus"],
 	"splash": ["six_line_damage", "six_path_damage", "six_tether_damage", "splash", "radius", "block_wave_damage", "stellar_fan_targets", "stellar_fan_damage"],

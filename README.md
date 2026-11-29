@@ -125,7 +125,21 @@ Defeat the Act I boss on Easy, either the Tollkeeper or the Bellmaker, to bank A
 
 Warden, Hexwright, Apothecary, Starshot, and Duelist are available from the start. In **Aether Chart → Class roster**, spend Marks between expeditions to unlock the other seven classes for future hero and recruit drafts. After your first Brass Frontier clear, **Choose from roster** on the opening draft lets you pick any class you have unlocked. Starter relic and tile drafts follow either choice.
 
-Clearing an expedition unlocks **Class mastery** options for each hero in your party: two for Warden, Bulwark and Lancer, and four for the other nine classes. In a later run, use **Choose mastery** on that hero's card or open the mastery options while equipping the hero. A mastery adds a bonus alongside the original passive, and the gold star next to the hero's name shows the active mastery. Only one mastery is active per hero. The selection shows complete descriptions in two columns.
+Clearing an expedition unlocks four **Class mastery** options for each hero in your party. All twelve classes now have four choices. In a later run, use **Choose mastery** on that hero's card or open the mastery options while equipping the hero. A mastery adds a bonus alongside the original passive, and the gold star next to the hero's name shows the active mastery. Only one mastery is active per hero. The selection shows complete descriptions in two columns.
+
+Warden, Bulwark and Lancer each add two masteries while retaining their original two IDs and order. Previously earned class-victory unlocks expose the additions automatically, with no new Mark purchase. Each hero still equips only one mastery.
+
+| Class | New masteries | Build possibilities |
+| --- | --- | --- |
+| Warden | **Counterweight**, **Shieldcast** | Store actual damage absorbed by Guard for a later heavy hit, or follow a non-damaging Guard tile with an extended melee strike and a hit behind its target. |
+| Bulwark | **Shelter Reprisal**, **Wardline** | Turn recipients blocking after your protection into a later counterattack, or time their attacks to relay Guard to another nearby hero. |
+| Lancer | **Farpoint**, **Escort Pennant** | Pierce a foe behind the target of a long charge, or protect heroes along the charge's actual route. |
+
+These bonuses use real Guard gains, blocked damage, finite preparation windows and actual charge paths. They never spend existing Guard. Fixed follow-up strikes cannot crit or recursively trigger additional effects, and stored effects retain the original tile's combat-stat credit. Six original SVG emblems and separate textured passive cues identify the choices without replacing heroes' normal attack animations. The [vanguard mastery record](tests/vanguard_mastery_playtest_2026_11_28.json) separates automated coverage from the informed UI attempt.
+
+Riposte, Counterwall, Iron Rebuke, Last Stand and Warden's three Reckoning signature upgrades now gain their damage bonus from current Guard without consuming it. Their damage multipliers, caps, timing, normal Guard gains, IDs and upgrade paths remain. The existing maximum of 28 Guard still applies. This removes the legacy resource tradeoff found during the UI playtest.
+
+An informed UI-only Hard run cleared all three Brass Frontier acts with Lancer (**Escort Pennant**), Warden (**Counterweight**) and Hexwright (no selected mastery), finishing at **100/12/54 HP**. It used a copy of earned progression without stat meta upgrades or forced seeds/offers. The other four masteries are covered by separate controlled combat/GPU fixtures. The final protection edge fixes and legacy Guard corrections were verified separately from that immutable live-play candidate; the linked record preserves the versions and coverage limits. All **95 regression suites** pass, alongside isolated exported-release GPU checks for mastery effects, progression, audio and the seven affected Guard tiles with full text.
 
 Duelist retains **Opening Feint** and **Final Flourish**, and adds **Flowing Steel** and **Measured Draw**. Flowing Steel adds 8 damage to your third primary tile hit on the same enemy in a loop, once per loop; a flurry counts as one attack and interleaved targets keep their own counts. Measured Draw adds 10 damage to your first hit from a tile at least four beats wide while the enemy is winding up, once per loop. Both use the existing earned mastery unlock, with no extra purchase.
 

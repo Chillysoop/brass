@@ -18,9 +18,9 @@ const TECHNIQUE_GAINS := {
 const AUTHORED_SIGNATURES := {
 	"rampart_counter": {
 		"power": [
-			{"label": "Shield Reckoning", "damage": 19, "range": 158.0, "guard_spend": 5, "icon": "battle"},
-			{"label": "Iron Reckoning", "damage": 22, "range": 164.0, "guard_spend": 8, "guard_break": 5, "icon": "battle"},
-			{"label": "Last Reckoning", "damage": 25, "range": 170.0, "guard_spend": 10, "guard_break": 5,
+			{"label": "Shield Reckoning", "damage": 19, "range": 158.0, "guard_scaling_cap": 5, "icon": "battle"},
+			{"label": "Iron Reckoning", "damage": 22, "range": 164.0, "guard_scaling_cap": 8, "guard_break": 5, "icon": "battle"},
+			{"label": "Last Reckoning", "damage": 25, "range": 170.0, "guard_scaling_cap": 10, "guard_break": 5,
 				"recent_block_damage": 5, "recent_block_beats": 3, "icon": "battle"},
 		],
 		"technique": [
@@ -368,8 +368,8 @@ static func _describe_upgrade(tile: Dictionary) -> String:
 			lines.append("Pull the target toward you with %d force before the hit." % int(tile.pull))
 		if tile.has("guard_break"):
 			lines.append("Strip up to %d Guard before the hit." % tile.guard_break)
-		if tile.has("guard_spend"):
-			lines.append("On hit, spend up to %d Guard for 2 extra damage per Guard spent." % tile.guard_spend)
+		if tile.has("guard_scaling_cap"):
+			lines.append("Deal 2 extra damage per current Guard, counting up to %d Guard. Keep your Guard." % tile.guard_scaling_cap)
 		for bonus in [
 			["guard_bonus", "while you have Guard"],
 			["displaced_bonus", "if the target was pushed or pulled in the last 3 beats"],

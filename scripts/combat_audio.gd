@@ -177,7 +177,15 @@ func present(units: Array, events: Array, cues: Array, tick: int, clips: Array =
 		var kind: String = event.get("kind", "")
 		var event_tick := int(event.get("tick", tick))
 		var group := "%s|%s|%d|" % [actor, tile, event_tick]
-		if kind == "relic_proc" and event.has("discovery_relic"):
+		if kind == "vanguard_mastery":
+			# Stored mastery readiness is a quiet utility note, not another body
+			# or weapon release. Actual hit/Guard events keep their normal sound.
+			var effect := str(event.get("mastery_effect", ""))
+			var sound: String = {"counterweight_ready": "charge_metal", "shieldcast_ready": "sigil_spark",
+				"shelter_reprisal_ready": "orbit_chime"}.get(effect, "")
+			if not sound.is_empty():
+				_group(planned, grouped, group + effect, sound, actor, event_tick, 2, -12.0)
+		elif kind == "relic_proc" and event.has("discovery_relic"):
 			# Quiet utility/readiness notes never cancel an attack's preparation.
 			# Actual relic damage/healing keeps the ordinary event-driven impact.
 			var effect := str(event.get("discovery_effect", ""))

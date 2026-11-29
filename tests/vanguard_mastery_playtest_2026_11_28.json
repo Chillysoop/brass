@@ -1,0 +1,279 @@
+{
+  "date": "2026-11-28",
+  "baseline_build": "3ee830539aa9cb6bfadef40ef9f0ed16e81c61b0",
+  "status": "validated",
+  "scope": "Two new masteries each for Warden, Bulwark and Lancer, plus removal of the seven legacy offensive Guard costs found during the live run. All twelve classes have four choices through existing victory unlocks.",
+  "constraints": [
+    "Map environmental work stays paused.",
+    "All original mastery IDs, ordering, selected saves, base passives and one-active-mastery rule remain.",
+    "No new unlock currency, enemy previews/tips, targeting controls or prescribed named-tile pairs.",
+    "Only positive effects: no Guard/HP spending or ability timing penalties.",
+    "Primary and fixed-secondary effects resolve at real tile endpoints, with finite state and honest source credit."
+  ],
+  "masteries": {
+    "counterweight": {
+      "class": "warden",
+      "rule": "Bank actual enemy damage absorbed by your Guard this loop, capped at ten. A later primary from a tile at least three wide releases that bank as a fixed hit against a surviving target; Guard remains intact.",
+      "description": "Bank enemy damage absorbed by your Guard this loop, up to 10. Your next primary hit from a tile at least 3 units wide releases that much fixed damage against a surviving target, once per loop.",
+      "icon": "counterweight"
+    },
+    "shieldcast": {
+      "class": "warden",
+      "rule": "A successful non-damaging Guard tile primes a later melee primary for extra reach and one fixed line hit behind its target, with a finite window.",
+      "description": "Your first non-damaging tile that actually grants Guard each loop readies your next non-ranged attack for 4 beats: 120 extra reach and 6 fixed damage to one other foe along a 150-unit line behind the target, 45 units to either side.",
+      "icon": "shieldcast"
+    },
+    "shelter_reprisal": {
+      "class": "bulwark",
+      "rule": "The first tile that actually grants Guard wards its recipients. A recipient blocking an enemy attack primes the Bulwark for a later fixed follow-up.",
+      "description": "Your first tile that actually grants Guard each loop protects its recipients for 4 beats. Their first enemy hit blocked with Guard readies your next primary hit within 4 beats to deal 8 fixed extra damage. One reprisal per loop.",
+      "icon": "shelter-reprisal"
+    },
+    "wardline": {
+      "class": "bulwark",
+      "rule": "The first tile that actually grants Guard readies each recipient to relay Guard on a later primary hit. Relays have one hop and cannot recursively prime more relays.",
+      "description": "Your first tile that actually grants Guard each loop readies each recipient's next primary hit for 4 beats. That hit gives 4 Guard to their nearest other living hero within 160 units, or themselves when alone. Each recipient relays once.",
+      "icon": "wardline"
+    },
+    "farpoint": {
+      "class": "lancer",
+      "rule": "An actual sufficiently long charge pierces one other foe behind the primary along the attack line.",
+      "description": "Once per loop, a successful charge that actually travels at least 90 units pierces one other foe behind its primary target for 7 fixed damage. The piercing line extends 150 units beyond the target and 45 units to either side.",
+      "icon": "farpoint"
+    },
+    "escort_pennant": {
+      "class": "lancer",
+      "rule": "An actual sufficiently long charge grants Guard to the Lancer and living allies close to its real route.",
+      "description": "Your first successful charge each loop that actually travels at least 90 units gives you 6 Guard and gives 6 Guard to living allies whose bodies pass within 60 units of its actual route. Each hero gains it once.",
+      "icon": "escort-pennant"
+    }
+  },
+  "implementation": {
+    "catalog": "48 unique choices: four per class. Warden, Bulwark and Lancer append two to their unchanged original two IDs/order. Six original code-native SVG emblems have a reproducible baker. No tile deck, passive, baseline health, enemy or targeting change.",
+    "runtime": "Actual Guard gains/absorption, finite four-beat stored windows, capped bank, actual polyline charge travel and behind-target line geometry. Fixed secondary strikes cannot crit or manufacture another primary/flurry/echo; stored damage/Guard keep their original activation ledger credit.",
+    "progression": "Existing class-level victory unlock; previously earned mastery saves expose the additions with no purchase or migration. One active choice per hero, optional removal, and saved recruit kits/order remain.",
+    "clarity": "Added separate fixed-damage keyword hover: primary bonuses and criticals do not apply, but Guard and enemy defenses still do."
+  },
+  "validation": {
+    "combat": {
+      "passed": true,
+      "seconds": 0.75,
+      "stderr_bytes": 0,
+      "coverage": "All six masteries at ordinary/final-slot endpoints; actual-resource caps, Counterweight surviving-target preservation, Shieldcast expiry/real Guard, Shelter recipients/block/readiness, Wardline party/solo/range/nonrecursive relays, Lancer curved/carry/retreat routes and far-edge line geometry.",
+      "initial_fixture_failure": "Eight initial assertions came from a Jab fixture 2 units beyond its118 reach and an ally blocking the expected curved-charge route. Fixture positions were corrected while retaining intended assertions; production was unchanged.",
+      "proof": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-masteries-be058284ac6c40fa89cd34a052138007/vanguard_mastery_combat_test-aa549fb5660540a5a7f99549ddef28dc",
+      "post_edge_fix_passed": true,
+      "post_edge_fix_seconds": 0.76,
+      "post_edge_fix_proof": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-masteries-be058284ac6c40fa89cd34a052138007/vanguard_mastery_combat_test-0496fde30be749dbada0d1741ed1c34b",
+      "final_source_seconds": 2.07,
+      "final_source_proof": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-masteries-be058284ac6c40fa89cd34a052138007/vanguard_mastery_combat_test-77973b0f215b45958fcfb911a429165a"
+    },
+    "progression_ui": {
+      "passed": true,
+      "gpu_seconds": 4.51,
+      "headless_seconds": 3.08,
+      "stderr_bytes": 0,
+      "coverage": "48 unique choices; original/selected IDs and one-choice replacement/removal; class victory vs defeat gates; six saved-recruit variants; nine real four-card layouts at 1280x800, 856x565 and 856x535 for all three classes; pointer equip of both new options; full 14px compact descriptions and visible buttons.",
+      "proof": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-masteries-be058284ac6c40fa89cd34a052138007/vanguard_mastery_progression_test-70b693847eba4ffa8a5d20f1f13980d2",
+      "final_packed_gpu_seconds": 4.77
+    },
+    "gpu_audio": {
+      "passed": true,
+      "actual_exported_package": true,
+      "seconds": 7.63,
+      "stderr_bytes": 0,
+      "coverage": "Ten actual ready/release motifs, six retained colored SVG textures, ordinary/final-slot endpoints at 1x/3x, finite fades/pause and native body/preparation isolation.",
+      "scenarios": 2,
+      "heroes_per_scenario": 3,
+      "one_mastery_per_hero": true,
+      "ordinary_guard_fixtures_within_maximum": 28,
+      "all_six_actually_procced": true,
+      "captured_frames": 268800,
+      "maximum_voices": 10,
+      "peak": 0.175803765654564,
+      "rms": 0.0201329193594981,
+      "discarded_frames": 0,
+      "limits": "Controlled qualifying sequences and actual enemy blocks/routes provide proc coverage. This is separate from the informed UI run and does not claim all-six natural acquisitions or visually isolated live pulses."
+    },
+    "broad_regressions": {
+      "expected": 95,
+      "completed": 95,
+      "passed": 95,
+      "failed": [],
+      "stderr_bytes": 0,
+      "method": "Complete serial isolated headless rerun after all runtime corrections, including the seven legacy Guard attacks. Final affected combat/progression/visual suites use legal28Guard fixtures. GPU-only rendering/audio paths are checked separately against the actual exported release.",
+      "summary": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-positive-guard-d74d444d8e7849a7b5f102e07a70ecbc/broad-summary.json",
+      "proof": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-positive-guard-d74d444d8e7849a7b5f102e07a70ecbc/broad-results.json"
+    },
+    "packed_runtime": {
+      "passed": true,
+      "method": "Actual immutable exported release, isolated APPDATA and working directory, no source path/fallback. Core runs latest mastery-edge and positive-Guard combat harnesses; progression, visual/mixer, filtered seven-tile contact and complete-copy GUI modes all pass.",
+      "sha256": "E9A70012EADAB163EE193935E48F30E90502EEBE7CD353F6F68364F1564552E1",
+      "bytes": 64951068,
+      "modes": [
+        {
+          "Mode": "export",
+          "Passed": true,
+          "Seconds": 13.26,
+          "StderrBytes": 0
+        },
+        {
+          "Mode": "core",
+          "Passed": true,
+          "Seconds": 10.06,
+          "StderrBytes": 0
+        },
+        {
+          "Mode": "progression",
+          "Passed": true,
+          "Seconds": 4.77,
+          "StderrBytes": 0
+        },
+        {
+          "Mode": "visual",
+          "Passed": true,
+          "Seconds": 7.63,
+          "StderrBytes": 0
+        },
+        {
+          "Mode": "guard_contact",
+          "Passed": true,
+          "Seconds": 1.58,
+          "StderrBytes": 0
+        },
+        {
+          "Mode": "guard_view",
+          "Passed": true,
+          "Seconds": 4.48,
+          "StderrBytes": 0
+        }
+      ],
+      "catalog": {
+        "classes": 12,
+        "masteries_per_class": 4,
+        "total_masteries": 48,
+        "new_masteries": 6,
+        "new_icons": 6,
+        "passive_motifs": 10,
+        "positive_guard_tiles": 7,
+        "tiles": 1249,
+        "authored_roots": 185,
+        "native_motions": 116,
+        "native_textures": 114,
+        "original_audio_instruments": 36
+      },
+      "runtime_changes_since_export_preparation": [],
+      "source_delta_from_ui_candidate": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-vanguard-release-z5xwmxw1\\source-delta-from-ui-candidate.json",
+      "retained_full_catalog_gpu": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-vanguard-release-z5xwmxw1\\retained-catalog-proof.json",
+      "initial_external_harness_issue": "One multiline lambda parse typo in a temporary verifier was corrected before any product assertion ran; failed harness logs retained. No product or PCK change."
+    },
+    "previous_mastery_only_regressions": {
+      "expected": 94,
+      "completed": 94,
+      "passed": 94,
+      "failed": [],
+      "stderr_bytes": 0,
+      "proof": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-masteries-be058284ac6c40fa89cd34a052138007/broad-results.json",
+      "summary": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-masteries-be058284ac6c40fa89cd34a052138007/broad-summary.json",
+      "method": "Serial isolated headless suite run, paused safely between suites for the two new-effect edge corrections. The three new Vanguard suites ran after the final source freeze. Existing baseline-only cases are unchanged. GPU-only paths are covered separately in actual exported-package modes."
+    },
+    "positive_guard_gpu": {
+      "passed": true,
+      "stderr_bytes": 0,
+      "contact_seconds": 1.58,
+      "full_copy_seconds": 4.48,
+      "coverage": "All seven affected old tile IDs render real contact/miss pixels at 26/55px. Compact illustrated reward cards and matching hover previews retain complete text and visible controls with one/two/three heroes. Signature cap field renaming preserves piercing-feature amounts."
+    }
+  },
+  "live_ui": {
+    "method": "One informed UI-only full Brass Frontier Hard attempt in an immutable exported candidate. Every live choice used visible Windows game controls. This was not a blind first-time-player test. Save inspection occurred only after the completed victory to verify exact factual results.",
+    "status": "completed",
+    "profile": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-live-060f60b476b14714ad99b27f77dd4aa3",
+    "source_copy_sha256": "16DA47EEF5B94F74708D0AF33EBCE467DE3C03FA880FC8CFD5E223D9E39D9ABB",
+    "copy_state": "183 Marks, empty run, all twelve classes unlocked and these three classes mastered through earlier victories. Content-only class/folio meta; no stat meta bought. Source and copy were byte-identical before play.",
+    "selected_masteries": {
+      "lancer": "escort_pennant",
+      "warden": "counterweight",
+      "hexwright": ""
+    },
+    "stat_meta_upgrades_used": false,
+    "outcome": "victory",
+    "difficulty": "hard",
+    "seed": 2234856767,
+    "final_hp": {
+      "lancer": 100,
+      "warden": 12,
+      "hexwright": 54
+    },
+    "marks": {
+      "before": 183,
+      "earned": 52,
+      "after": 235
+    },
+    "detailed_record": "tests/vanguard_mastery_live_playtest_2026_11_28.json",
+    "snapshot": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-live-060f60b476b14714ad99b27f77dd4aa3/completed-hard-result-snapshot.json",
+    "game_closed_after_playtest": true,
+    "coverage_limits": "One informed UI-only three-act Hard victory in an immutable candidate, not a blind first-time-player test or a win-rate estimate. New Lancer/Warden choices were selected; Bulwark was absent from natural recruit offers. No all-six live proc claim; controlled combat/GPU fixtures prove actual proc mechanics. The later protection-edge and legacy Guard fixes are verified separately in the exported release.",
+    "individual_proc_claim": {
+      "selection_and_persistence_verified": [
+        "escort_pennant",
+        "counterweight"
+      ],
+      "individually_isolated_live_proc_claim": false,
+      "reason": "Live fights showed Guard gains and supplemental impacts among several concurrent tile/relic effects, but the snapshots did not cleanly identify the two mastery pulses. The completed save retains aggregate tile damage/assists/kills/healing rows only, with no mastery event trace or Guard-source decomposition. Selecting a mastery or seeing a +6Guard number is not used as proc proof.",
+      "all_six_effects": "Separate controlled combat and GPU fixtures provide actual activation coverage. Bulwark was not naturally offered for either recruit and was not forced."
+    },
+    "runtime_log_check": {
+      "stderr_bytes": 0,
+      "script_errors_or_warnings": []
+    },
+    "minor_existing_ui_observation": "After a storage discard, actual drawer capacity updated correctly but the top storage badge lagged until screen refresh. This pre-existing nonblocking display observation is retained in the detailed live record; no mastery or capacity blocker was observed."
+  },
+  "evidence": {
+    "checks": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-masteries-be058284ac6c40fa89cd34a052138007",
+    "ui_tested_package": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-packed-wfucmbtm/result.json",
+    "final_package_root": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-release-z5xwmxw1",
+    "final_broad": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-positive-guard-d74d444d8e7849a7b5f102e07a70ecbc",
+    "packed_runtime": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-release-z5xwmxw1/result.json",
+    "packed_mixer": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-release-z5xwmxw1/evidence/vanguard-mastery-runtime-mix.json",
+    "passive_gallery": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-release-z5xwmxw1/evidence/vanguard-mastery-ten-motifs.png",
+    "guard_text_proof": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-release-z5xwmxw1/evidence/positive-guard-compact-cards.json",
+    "positive_guard_legendary_cards": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-release-z5xwmxw1/evidence/positive-guard-rewards-3-heroes-6.png"
+  },
+  "independent_review": {
+    "findings": [
+      "A live protection mark from the preceding loop must not suppress the next loop first actual Guard tile: refresh its expiry and original source unless it is a duplicate from the same activation.",
+      "A protected recipient can block positive enemy damage and die to the overflow. The surviving Bulwark should still earn Shelter Reprisal; Counterweight still requires its own living Warden."
+    ],
+    "status": "Both findings corrected with narrow runtime changes and explicit combat regressions. New-loop grants refresh source/window but same-activation repeats remain suppressed; lethal-overflow blocks ready a surviving Bulwark while a fallen Counterweight owner stays inactive.",
+    "focused_seconds": 0.76,
+    "stderr_bytes": 0,
+    "proof": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-masteries-be058284ac6c40fa89cd34a052138007/vanguard_mastery_combat_test-0496fde30be749dbada0d1741ed1c34b",
+    "remaining_blockers": [],
+    "post_fix_read_only_review": "Independent re-review confirmed both findings resolved without a remaining blocker; focused combat and subsequent broad Vanguard suites passed."
+  },
+  "legacy_positive_guard_correction": {
+    "reason": "The live Warden elite draft exposed Shield Reckoning still consuming player Guard, conflicting with the standing positive-only/no-tradeoff direction. The same remaining cost also affected two later Reckoning forms and four core counters.",
+    "tile_ids": [
+      "riposte",
+      "counterwall",
+      "iron_rebuke",
+      "last_stand",
+      "rampart_counter_upgrade_rare_power",
+      "rampart_counter_upgrade_epic_power",
+      "rampart_counter_upgrade_legendary_power"
+    ],
+    "rules": "All seven retain current Guard. Core counters keep a 1x min(current Guard, cap) bonus with caps of 10/14/18/22 and their normal Guard grants. Reckoning forms keep a 2x bonus with caps of 5/8/10. Base damage, timing, other effects, IDs/order and the 28 Guard maximum remain. Enemy attacks still absorb Guard normally. No false Guard-spending event is emitted.",
+    "catalog_audit": "All1249 active tile definitions have no guard_spend field; no new HP/Burn costs were added.",
+    "focused_passes": {
+      "positive_guard_scaling_test": 3.31,
+      "signature_upgrade_test": 4.86,
+      "arena_sim_test": 3.1,
+      "vanguard_mastery_combat_test": 2.07
+    },
+    "stderr_bytes": 0,
+    "coverage": "All seven IDs at zero/low/over-scaling-cap/MAXGuard, ordinary/final edges and misses; normal critical policy, actual enemy absorption/recent-block conditions, second loop, Last Stand ward and global catalog no-cost audit.",
+    "fixture_corrections": "Guard retention remains capped at28. Initial assertions expecting31 or37 were corrected to the existing cap. Ordinary Counterweight fixtures now start atMAX_GUARD28 rather than30.",
+    "independent_review": "Read-only independent review found no blocker in snapshots, multipliers, caps, criticals, normal gains, IDs or positive-only behavior."
+  }
+}

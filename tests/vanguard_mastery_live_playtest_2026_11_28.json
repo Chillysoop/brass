@@ -1,0 +1,510 @@
+{
+  "date": "2026-11-28",
+  "status": "complete",
+  "method": "One informed UI-only full Brass Frontier Hard attempt in an immutable exported candidate. Every live choice used visible Windows game controls. This was not a blind first-time-player test. Save inspection occurred only after the completed victory to verify exact factual results.",
+  "candidate": {
+    "pck": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-packed-wfucmbtm/BrassVanguardCandidate.pck",
+    "sha256": "4A1BCE1E04873532583FB01E0C0C7C65BE368164A7174B3A7B990C63447C856A",
+    "bytes": 64951228,
+    "source_fallback": false
+  },
+  "profile": {
+    "appdata": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-live-060f60b476b14714ad99b27f77dd4aa3",
+    "source": "C:/Users/conne/AppData/Local/Temp/brass-relic-viability-live-6b397f076e304afebd51573f2ef20dff",
+    "copied_save_sha256": "16DA47EEF5B94F74708D0AF33EBCE467DE3C03FA880FC8CFD5E223D9E39D9ABB",
+    "byte_identical_before_launch": true,
+    "earned_progression_copy": true,
+    "opening_marks": 183,
+    "stat_meta_upgrades_used": false,
+    "meta": [
+      "class_unlock_bulwark",
+      "class_unlock_lancer",
+      "class_unlock_rune_smith",
+      "class_unlock_cinder_mage",
+      "class_unlock_breaker",
+      "class_unlock_wayfarer",
+      "class_unlock_cantor",
+      "motion_folio",
+      "restoration_folio",
+      "resonance_folio",
+      "cadence_folio"
+    ],
+    "user_saves_edited": false
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "region": "brass",
+      "difficulty": "hard",
+      "seed": 2234856767,
+      "seed_input_left_blank": true,
+      "result": "victory",
+      "bosses": [
+        "Tollkeeper",
+        "Gilded Marshal",
+        "Siege Vanguard"
+      ],
+      "heroes": [
+        {
+          "hp": 100,
+          "id": "lancer",
+          "mastery": "escort_pennant",
+          "max_hp": 100
+        },
+        {
+          "hp": 12,
+          "id": "warden",
+          "mastery": "counterweight",
+          "max_hp": 100
+        },
+        {
+          "hp": 54,
+          "id": "hexwright",
+          "max_hp": 100
+        }
+      ],
+      "final_hp": {
+        "lancer": 100,
+        "warden": 12,
+        "hexwright": 54
+      },
+      "selected_masteries": {
+        "lancer": "escort_pennant",
+        "warden": "counterweight",
+        "hexwright": ""
+      },
+      "opening_hero_offers": [
+        "bulwark",
+        "cantor",
+        "duelist"
+      ],
+      "lead_selection": "Used the existing unlocked Choose from roster control to select Lancer and Escort Pennant.",
+      "natural_second_recruit_offers": [
+        "breaker",
+        "starshot",
+        "warden"
+      ],
+      "natural_third_recruit_offers": [
+        "hexwright",
+        "breaker",
+        "duelist"
+      ],
+      "recruit_choices": [
+        {
+          "hero": "warden",
+          "mastery": "counterweight",
+          "kit": "Vanguard"
+        },
+        {
+          "hero": "hexwright",
+          "mastery": "",
+          "kit": "Guard the Line"
+        }
+      ],
+      "relics": [
+        "pocket_bell",
+        "breakwater_seed",
+        "bastion_medal",
+        "echo_prism",
+        "lancer_trail_spur",
+        "barrage_rack"
+      ],
+      "trophies": {
+        "hexwright": "worldbreaker",
+        "lancer": "event_horizon",
+        "warden": "meteor_seal"
+      },
+      "marks_earned": 52,
+      "marks_after_run": 235,
+      "health_checkpoints": [
+        {
+          "point": "Opening victory",
+          "lancer": 99
+        },
+        {
+          "point": "Act I Gate Watch victory",
+          "lancer": 99
+        },
+        {
+          "point": "Act I Brass Vanguard elite victory",
+          "lancer": 99
+        },
+        {
+          "point": "Tollkeeper entry",
+          "lancer": 99
+        },
+        {
+          "point": "Tollkeeper victory",
+          "lancer": 86
+        },
+        {
+          "point": "Upper Gate Patrol victory",
+          "lancer": 86,
+          "warden": 100
+        },
+        {
+          "point": "Act II Dust Patrol victory",
+          "lancer": 80,
+          "warden": 100
+        },
+        {
+          "point": "First Act II shop recovery",
+          "lancer": 95,
+          "warden": 100
+        },
+        {
+          "point": "Act II Brass Vanguard elite victory",
+          "lancer": 95,
+          "warden": 98
+        },
+        {
+          "point": "Second Act II shop recovery / Marshal entry",
+          "lancer": 100,
+          "warden": 100
+        },
+        {
+          "point": "Gilded Marshal victory",
+          "lancer": 64,
+          "warden": 38
+        },
+        {
+          "point": "Regent Outer Guard victory",
+          "lancer": 64,
+          "warden": 38,
+          "hexwright": 100
+        },
+        {
+          "point": "Act III Relay Duel victory",
+          "lancer": 64,
+          "warden": 46,
+          "hexwright": 98
+        },
+        {
+          "point": "Act III shop recovery",
+          "lancer": 79,
+          "warden": 61,
+          "hexwright": 100
+        },
+        {
+          "point": "Act III Gate Watch and Scrap Brigade victories",
+          "lancer": 79,
+          "warden": 61,
+          "hexwright": 100
+        },
+        {
+          "point": "Final rest / Siege Vanguard entry",
+          "lancer": 100,
+          "warden": 91,
+          "hexwright": 100
+        },
+        {
+          "point": "Siege Vanguard victory, exact completed-save values",
+          "lancer": 100,
+          "warden": 12,
+          "hexwright": 54
+        }
+      ],
+      "observed_choices": [
+        "Selected Pocket Bell through the visible Classic relics menu and Recoil Thrust as the naturally offered alternate starter.",
+        "Opening reward naturally offered Uncommon Lance Tip. The Class Cache Guard/healing category supplied Shoulder Check.",
+        "Chose Retreat Shot and swapped it into the first position before the charge tiles using the existing equal-width drag swap.",
+        "First elite supplied Breakwater Seed and Epic Shoulder Check Stagger Strike. Bought Sundering Bolt for28gold.",
+        "At camp, moved Recoil Thrust into storage, equipped the stronger stored tiles, and upgraded Epic Stagger Strike directly to Legendary Backstep.",
+        "After Tollkeeper, chose Legendary Part the Ranks and Bastion Medal. Naturally recruited Warden with Counterweight and its Vanguard kit.",
+        "Shared spare Shoulder Check and Lance Tip through storage; later used Warden Shieldwheel, Epic Aegis Relay and an Epic Meteor Run reward.",
+        "Purchased shop Recover for12gold three times in total. Purchased Echo Prism and Barrage Rack for30gold each.",
+        "The Act II elite supplied the Lancer-only Trail Spur. The second camp advanced Meteor Run to Legendary Thunder Gallop.",
+        "After Marshal, chose Legendary Sundering Bolt Return Fire and Crowded Orbit. Storage fragmentation prevented a three-wide pickup despite four free cells, so discarded weaker spare Pike Thrust and Lance Tip using the existing storage-only confirmation.",
+        "Naturally recruited Hexwright without an additional mastery, choosing Guard the Line and sharing spare Sundering Bolt and Rare Comet Lance.",
+        "A natural Twin Hex reward auto-equipped the remaining two timeline units. Dragging it beside Grapple slid the later three-wide attacks to the right and retained a valid full timeline.",
+        "Before the final boss, swapped in Uncommon Line Guard Bastion, used the existing All Lowest HP targeting control on Hexwright, and took the final rest heal rather than a forge upgrade.",
+        "Watched the start of Siege Vanguard at1x; earlier fights used3x. Recorded one final trophy per hero after the victory."
+      ],
+      "final_equipped_ids": [
+        [
+          {
+            "id": "retreat_shot",
+            "start": 0,
+            "target": "nearest"
+          },
+          {
+            "id": "phalanx_charge_upgrade_legendary_technique",
+            "start": 2,
+            "target": "nearest"
+          },
+          {
+            "id": "shoulder_check_upgrade_legendary_technique",
+            "start": 5,
+            "target": "nearest"
+          },
+          {
+            "id": "sundering_bolt_upgrade_legendary_technique",
+            "start": 8,
+            "target": "nearest"
+          }
+        ],
+        [
+          {
+            "id": "shieldwheel_upgrade_legendary_power",
+            "start": 0,
+            "target": "nearest"
+          },
+          {
+            "id": "rampart_counter_upgrade_epic_technique",
+            "start": 3,
+            "target": "nearest"
+          },
+          {
+            "id": "shoulder_check",
+            "start": 5,
+            "target": "nearest"
+          },
+          {
+            "id": "comet_charge_upgrade_legendary_power",
+            "start": 8,
+            "target": "nearest"
+          }
+        ],
+        [
+          {
+            "id": "line_guard_upgrade_uncommon_power",
+            "start": 0,
+            "target": "self"
+          },
+          {
+            "id": "grapple",
+            "start": 2,
+            "target": "lowest_hp"
+          },
+          {
+            "id": "twin_hex",
+            "start": 4,
+            "target": "lowest_hp"
+          },
+          {
+            "id": "sundering_bolt",
+            "start": 6,
+            "target": "lowest_hp"
+          },
+          {
+            "id": "comet_charge_upgrade_rare_power",
+            "start": 9,
+            "target": "lowest_hp"
+          }
+        ]
+      ],
+      "final_sequence_labels": {
+        "lancer": [
+          "Retreat Shot",
+          "Part the Ranks",
+          "Shoulder Check Backstep",
+          "Sundering Bolt Return Fire"
+        ],
+        "warden": [
+          "Crowded Orbit",
+          "Aegis Relay",
+          "Shoulder Check",
+          "Thunder Gallop"
+        ],
+        "hexwright": [
+          "Line Guard Bastion",
+          "Grapple",
+          "Twin Hex",
+          "Sundering Bolt",
+          "Comet Lance"
+        ]
+      },
+      "final_boss_combat_stats": [
+        {
+          "actor": "hero_1",
+          "assists": 2,
+          "class_id": "lancer",
+          "damage": 97,
+          "healing": 0,
+          "hero": "Lancer",
+          "kills": 0,
+          "lane": 0,
+          "tile": "retreat_shot"
+        },
+        {
+          "actor": "hero_2",
+          "assists": 2,
+          "class_id": "warden",
+          "damage": 121,
+          "healing": 0,
+          "hero": "Warden",
+          "kills": 0,
+          "lane": 1,
+          "tile": "shieldwheel_upgrade_legendary_power"
+        },
+        {
+          "actor": "hero_3",
+          "assists": 2,
+          "class_id": "hexwright",
+          "damage": 59,
+          "healing": 0,
+          "hero": "Hexwright",
+          "kills": 0,
+          "lane": 2,
+          "tile": "grapple"
+        },
+        {
+          "actor": "hero_2",
+          "assists": 1,
+          "class_id": "warden",
+          "damage": 128,
+          "healing": 0,
+          "hero": "Warden",
+          "kills": 1,
+          "lane": 1,
+          "tile": "rampart_counter_upgrade_epic_technique"
+        },
+        {
+          "actor": "hero_3",
+          "assists": 2,
+          "class_id": "hexwright",
+          "damage": 110,
+          "healing": 0,
+          "hero": "Hexwright",
+          "kills": 0,
+          "lane": 2,
+          "tile": "twin_hex"
+        },
+        {
+          "actor": "hero_1",
+          "assists": 2,
+          "class_id": "lancer",
+          "damage": 89,
+          "healing": 0,
+          "hero": "Lancer",
+          "kills": 0,
+          "lane": 0,
+          "tile": "shoulder_check_upgrade_legendary_technique"
+        },
+        {
+          "actor": "hero_2",
+          "assists": 1,
+          "class_id": "warden",
+          "damage": 68,
+          "healing": 0,
+          "hero": "Warden",
+          "kills": 1,
+          "lane": 1,
+          "tile": "shoulder_check"
+        },
+        {
+          "actor": "hero_3",
+          "assists": 1,
+          "class_id": "hexwright",
+          "damage": 60,
+          "healing": 0,
+          "hero": "Hexwright",
+          "kills": 0,
+          "lane": 2,
+          "tile": "sundering_bolt"
+        },
+        {
+          "actor": "hero_1",
+          "assists": 2,
+          "class_id": "lancer",
+          "damage": 96,
+          "healing": 0,
+          "hero": "Lancer",
+          "kills": 0,
+          "lane": 0,
+          "tile": "sundering_bolt_upgrade_legendary_technique"
+        },
+        {
+          "actor": "hero_2",
+          "assists": 2,
+          "class_id": "warden",
+          "damage": 185,
+          "healing": 0,
+          "hero": "Warden",
+          "kills": 0,
+          "lane": 1,
+          "tile": "comet_charge_upgrade_legendary_power"
+        },
+        {
+          "actor": "hero_3",
+          "assists": 2,
+          "class_id": "hexwright",
+          "damage": 93,
+          "healing": 0,
+          "hero": "Hexwright",
+          "kills": 0,
+          "lane": 2,
+          "tile": "comet_charge_upgrade_rare_power"
+        },
+        {
+          "actor": "hero_1",
+          "assists": 2,
+          "class_id": "lancer",
+          "damage": 104,
+          "healing": 0,
+          "hero": "Lancer",
+          "kills": 0,
+          "lane": 0,
+          "tile": "phalanx_charge_upgrade_legendary_technique"
+        }
+      ],
+      "snapshot": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-live-060f60b476b14714ad99b27f77dd4aa3/completed-hard-result-snapshot.json"
+    }
+  ],
+  "mastery_activation_claim": {
+    "selection_and_persistence_verified": [
+      "escort_pennant",
+      "counterweight"
+    ],
+    "individually_isolated_live_proc_claim": false,
+    "reason": "Live fights showed Guard gains and supplemental impacts among several concurrent tile/relic effects, but the snapshots did not cleanly identify the two mastery pulses. The completed save retains aggregate tile damage/assists/kills/healing rows only, with no mastery event trace or Guard-source decomposition. Selecting a mastery or seeing a +6Guard number is not used as proc proof.",
+    "all_six_effects": "Separate controlled combat and GPU fixtures provide actual activation coverage. Bulwark was not naturally offered for either recruit and was not forced."
+  },
+  "ui_findings": [
+    {
+      "kind": "worked",
+      "detail": "All four mastery options were readable and selectable for both the roster-selected lead and naturally offered recruit. Their chosen IDs survived the completed run."
+    },
+    {
+      "kind": "worked",
+      "detail": "Equal-width swaps, cross-hero storage transfers, different-width slide packing, auto-equip of a fitting reward and direct one-tile rest upgrades worked without a blocker."
+    },
+    {
+      "kind": "worked",
+      "detail": "Three-hero timelines remained visible, final-slot Twin Hex resolved without a stuck fight, full descriptions were available, and top-right Continue/Leave actions remained consistent."
+    },
+    {
+      "kind": "worked",
+      "detail": "Storage capacity and adjacency constrained pickups. A failed three-wide claim explained the required adjacent spaces and left the draft accessible; storage discards freed a valid placement."
+    },
+    {
+      "kind": "legacy_policy_violation",
+      "detail": "The immutable candidate offered Rare Shield Reckoning and Legendary Last Reckoning with Guard-spending descriptions. Neither was selected. Root independently corrected those legacy costs and verified the separate final build; this live attempt does not verify that later correction."
+    },
+    {
+      "kind": "nonblocking_legacy_ui_observation",
+      "detail": "After discarding in the reward sidebar, its capacity count updated while the top storage button retained the earlier22/24 count until the next screen refresh."
+    },
+    {
+      "kind": "observation",
+      "detail": "Several Act III regular encounters had one enemy and ended quickly with unchanged party HP, while Marshal and Siege Vanguard put substantial pressure on Warden. Different bodies appeared under the repeated Brass Vanguard elite label."
+    },
+    {
+      "kind": "player_choice_limit",
+      "detail": "Many late drafts were passed after acquiring powerful equipment. Earlier Epic Aegis Relay duplicates were skipped, so this player also passed a potential later combine opportunity; the observations do not establish that repeats or common rewards lack value."
+    }
+  ],
+  "limits": [
+    "Exactly one attempt; no extra runs, seed fishing, forced offers, enemy previews or injected wins.",
+    "An informed test on copied earned progression, not a fresh level-one onboarding or controlled baseline comparison.",
+    "No new targeting control was added; the final fight used the existing lowest-HP option.",
+    "The UI-tested candidate was preserved unchanged. Later Bulwark edge-case and legacy Guard-cost corrections were tested separately in the final package.",
+    "A single victory does not establish class balance or prove that either new mastery caused the win."
+  ],
+  "runtime_log_check": {
+    "stderr_bytes": 0,
+    "script_errors_or_warnings": []
+  },
+  "game_closed_after_playtest": true,
+  "closure_verification": "Closed via Alt+F4 after the victory; a subsequent fresh Sky window inventory returned no Brass or Godot game windows."
+}

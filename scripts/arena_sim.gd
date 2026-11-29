@@ -17,6 +17,7 @@ const BrassVarietyEnemies = preload("res://scripts/brass_variety_enemies.gd")
 const CrownVarietyEnemies = preload("res://scripts/crown_variety_enemies.gd")
 const TileEnchantments = preload("res://scripts/tile_enchantments.gd")
 const ClassMasteries = preload("res://scripts/class_masteries.gd")
+const VanguardMasteryEffects = preload("res://scripts/vanguard_mastery_effects.gd")
 const StarterSpecialtyEffects = preload("res://scripts/starter_specialty_effects.gd")
 const ApothecaryTiles = preload("res://scripts/apothecary_tiles.gd")
 const VanguardSpecialties = preload("res://scripts/vanguard_specialties.gd")
@@ -338,7 +339,7 @@ const CORE_TILES := {
 	"riposte": {
 		"label": "Riposte", "width": 2, "range": 150.0, "damage": 13,
 		"family": "guard", "rarity": "uncommon", "guard": 8, "guard_bonus_cap": 10,
-		"targets": TARGET_RULES, "description": "Strike and spend up to 10 guard for extra damage. Gain 8 guard even if no target is in range."
+		"targets": TARGET_RULES, "description": "Add your current Guard as extra damage, up to 10. Keep that Guard. Gain 8 Guard even if no target is in range."
 	},
 	"rally_guard": {
 		"label": "Rally Guard", "width": 2, "range": 0.0, "damage": 0,
@@ -349,7 +350,7 @@ const CORE_TILES := {
 		"label": "Counterwall", "width": 3, "range": 175.0, "damage": 20,
 		"family": "guard", "rarity": "rare", "guard": 12, "guard_bonus_cap": 14,
 		"recent_block_damage": 5, "recent_block_beats": 3,
-		"targets": TARGET_RULES, "description": "Strike and spend up to 14 Guard for extra damage. Deal 5 more damage if your Guard absorbed a hit in the last 3 beats. Gain 12 Guard even if no target is in range."
+		"targets": TARGET_RULES, "description": "Add your current Guard as extra damage, up to 14. Keep that Guard. Deal 5 more damage if your Guard absorbed a hit in the last 3 beats. Gain 12 Guard even if no target is in range."
 	},
 	"ward_link": {
 		"label": "Ward Link", "width": 3, "range": 0.0, "damage": 0,
@@ -360,7 +361,7 @@ const CORE_TILES := {
 		"label": "Iron Rebuke", "width": 4, "range": 200.0, "damage": 27,
 		"family": "guard", "rarity": "epic", "guard": 16, "guard_bonus_cap": 18, "push": 620.0,
 		"recent_block_damage": 5, "recent_block_beats": 3,
-		"targets": TARGET_RULES, "description": "Strike and push. Spend up to 18 Guard for extra damage. Deal 5 more damage if your Guard absorbed a hit in the last 3 beats. Gain 16 Guard even if no target is in range."
+		"targets": TARGET_RULES, "description": "Strike and push. Add your current Guard as extra damage, up to 18. Keep that Guard. Deal 5 more damage if your Guard absorbed a hit in the last 3 beats. Gain 16 Guard even if no target is in range."
 	},
 	"shield_chorus": {
 		"label": "Shield Chorus", "width": 4, "range": 0.0, "damage": 0,
@@ -372,7 +373,7 @@ const CORE_TILES := {
 		"family": "guard", "rarity": "legendary", "guard": 21, "guard_bonus_cap": 22, "push": 810.0,
 		"recent_block_damage": 5, "recent_block_beats": 3,
 		"bastion_block_threshold": 6, "bastion_party_guard": 5, "bastion_beats": 4,
-		"targets": TARGET_RULES, "description": "Strike and push, spending up to 22 Guard for extra damage. Deal 5 more damage after blocking within 3 beats. Always gain 21 Guard. Within 4 beats, absorb at least 6 damage from one hit to give each living hero 5 Guard once."
+		"targets": TARGET_RULES, "description": "Strike and push. Add your current Guard as extra damage, up to 22. Keep that Guard. Deal 5 more damage after blocking within 3 beats. Always gain 21 Guard. Within 4 beats, absorb at least 6 damage from one hit to give each living hero 5 Guard once."
 	},
 	"aegis_network": {
 		"label": "Aegis Network", "width": 5, "range": 0.0, "damage": 0,
@@ -1129,6 +1130,7 @@ func target_for(lane: int, tile_id: String, rule: String, enchantment := "") -> 
 		return _guard_recipient(actor, tile)
 	var eligible := TileEnchantments.is_eligible(enchantment, tile, tile_id)
 	var base_reach := _tile_reach(tile_id, enchantment if eligible else "", actor.get("mastery", {}))
+	base_reach = VanguardMasteryEffects.attack_reach(self, actor, tile_id, base_reach)
 	var target := _select(actor, rule, DiscoveryRelicEffects.attack_reach(self, actor, tile_id,
 		SixClassEffects.attack_reach(self, actor, tile_id, base_reach)))
 	return actor if target.is_empty() and tile.get("family") == "guard" else target
@@ -1470,6 +1472,7 @@ func _activate_lanes() -> void:
 				var origin: Vector2 = actor.pos
 				var first_event := _events.size()
 				SixClassEffects.begin_activation(self, actor, tile.id)
+				VanguardMasteryEffects.begin_activation(self, actor, tile.id)
 				_cast(actor, tile.id, tile.target, tile.reach)
 				SixClassEffects.finish_activation(self, actor, tile.id)
 				_apply_enchantment(actor, tile)
@@ -1481,6 +1484,7 @@ func _activate_lanes() -> void:
 				_apply_guard_relay(actor, tile.id)
 				_apply_starshot_critical_step(actor, tile.id)
 				DiscoveryRelicEffects.finish_activation(self, actor, tile.id)
+				VanguardMasteryEffects.finish_activation(self, actor, tile.id)
 				_add_tile_visual_cue(actor, tile.id, origin, first_event)
 				if actor.get("class") == "rune_smith" and TILES[tile.id].width >= 3:
 					actor["rune_charged"] = true
@@ -1562,6 +1566,8 @@ func _mastery_hit(actor: Dictionary, target: Dictionary, tile_id: String) -> int
 	if actor.get("mastery_loop", -1) == _loop_index():
 		return 0
 	var mastery: Dictionary = actor.mastery
+	if mastery.trigger in VanguardMasteryEffects.TRIGGERS:
+		return 0
 	if mastery.trigger in SixClassEffects.NEW_MASTERY_TRIGGERS:
 		return SixClassEffects.mastery_bonus(self, actor, target, tile_id, mastery)
 	if mastery.trigger in StellarCinderEffects.NEW_MASTERY_TRIGGERS:
@@ -1604,6 +1610,8 @@ func _apply_mastery(actor: Dictionary, tile_id: String) -> void:
 	if actor.hp <= 0 or actor.get("mastery_loop", -1) == _loop_index():
 		return
 	var mastery: Dictionary = actor.mastery
+	if mastery.trigger in VanguardMasteryEffects.TRIGGERS:
+		return
 	var ready := not target_id.is_empty()
 	match mastery.trigger:
 		"wide_tile": ready = TILES[tile_id].width >= 3
@@ -1681,7 +1689,7 @@ func _add_tile_visual_cue(actor: Dictionary, tile_id: String, origin: Vector2, f
 	for index in range(first_event, _events.size()):
 		var event: Dictionary = _events[index]
 		if event.actor != actor.id or event.tile != tile_id or event.kind not in ["hit", "guard", "heal", "pull", "push"] \
-				or event.has("discovery_relic") \
+				or event.has("discovery_relic") or event.has("vanguard_mastery") \
 				or int(event.get("six_origin_order", _activation.order)) != int(_activation.order):
 			continue
 		var point: Vector2 = event.from if event.kind in ["push", "pull"] else event.to
@@ -1715,7 +1723,7 @@ func _add_tile_visual_cue(actor: Dictionary, tile_id: String, origin: Vector2, f
 			six_paths.append(PackedVector2Array([path.from, path.to]))
 		cue["six_kind"] = tile.six_kind
 		cue["six_paths"] = six_paths
-		cue["six_contact_count"] = _events.slice(first_event).filter(func(event: Dictionary): return event.kind == "hit" and event.actor == actor.id and event.tile == tile_id and not event.has("discovery_relic") and int(event.get("six_origin_order", _activation.order)) == int(_activation.order)).size()
+		cue["six_contact_count"] = _events.slice(first_event).filter(func(event: Dictionary): return event.kind == "hit" and event.actor == actor.id and event.tile == tile_id and not event.has("discovery_relic") and not event.has("vanguard_mastery") and int(event.get("six_origin_order", _activation.order)) == int(_activation.order)).size()
 	visual_cues.append(cue)
 
 
@@ -1725,6 +1733,7 @@ func _cast(actor: Dictionary, tile_id: String, rule: String, reach := -1.0) -> v
 		reach = tile.range
 	reach = SixClassEffects.attack_reach(self, actor, tile_id, reach)
 	reach = DiscoveryRelicEffects.attack_reach(self, actor, tile_id, reach)
+	reach = VanguardMasteryEffects.attack_reach(self, actor, tile_id, reach)
 	var arsenal := _arsenal_tiles.has(tile_id)
 	if arsenal and tile.damage == 0:
 		var recipient := _arsenal_support_target(actor, tile)
@@ -1990,13 +1999,13 @@ func _cast_arsenal_attack(actor: Dictionary, target: Dictionary, tile_id: String
 		damage += int(tile.get("guard_bonus", 0))
 	if tick <= target.get("displaced_until", -1):
 		damage += int(tile.get("displaced_bonus", 0))
-	var spent_guard := mini(actor.guard, int(tile.get("guard_spend", 0)))
-	if spent_guard > 0:
-		actor.guard -= spent_guard
-		var bonus := spent_guard * 2
+	var scaling_guard := mini(actor.guard, int(tile.get("guard_scaling_cap", 0)))
+	if scaling_guard > 0:
+		var bonus := scaling_guard * 2
 		damage += bonus
-		_emit("guard_spent", "%s spends %d Guard for %d extra damage." % [actor.name, spent_guard, bonus],
-			actor, actor, tile_id, spent_guard)
+		burn_details["guard_scaling"] = bonus
+		burn_details["guard_scaling_guard"] = scaling_guard
+		_activation.get_or_add("effect_details", []).append("Current Guard adds %d damage." % bonus)
 	var pull_first: bool = tile.get("pull_before_hit", false)
 	if pull_first:
 		_pull_toward(actor, target, tile_id, _attack_origin(actor), tile.pull)
@@ -2268,9 +2277,8 @@ func _cast_guard(actor: Dictionary, tile_id: String, tile: Dictionary, rule: Str
 		_review_activation_target(actor if target.is_empty() else target)
 		if not target.is_empty():
 			_prepare_siege_fuse(actor, target, tile_id)
-			var spent := mini(actor.guard, tile.guard_bonus_cap)
-			actor.guard -= spent
-			var damage: int = tile.damage + spent + _recent_guard_hit_bonus(actor, tile)
+			var guard_bonus := mini(actor.guard, tile.guard_bonus_cap)
+			var damage: int = tile.damage + guard_bonus + _recent_guard_hit_bonus(actor, tile)
 			if tile.has("push"):
 				_strike_and_push(actor, target, tile_id, damage, tile.push)
 			else:
@@ -2411,6 +2419,7 @@ func _guard_allies(actor: Dictionary, tile_id: String, amount: int, radius: floa
 func _guard_from_tile(actor: Dictionary, recipient: Dictionary, amount: int, tile_id: String) -> void:
 	var previous_guard: int = recipient.guard
 	_guard(recipient, amount, tile_id, actor)
+	VanguardMasteryEffects.on_tile_guard(self, actor, recipient, tile_id, int(recipient.guard) - previous_guard)
 	if recipient.guard > previous_guard and actor.get("class_relic") == ClassRelicEffects.BULWARK:
 		ClassRelicEffects.on_ally_guard(self, actor, recipient, tile_id)
 	if amount > 0 and not _activation.is_empty() and _has_relic(actor, "bastion_medal"):
@@ -3822,6 +3831,8 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 		impact_details["pierced_guard"] = pierced_guard
 	var strike_origin: Vector2 = source_details.get("strike_origin", _attack_origin(actor))
 	_emit("hit", hit_message, actor, target, tile_id, dealt, strike_origin, Vector2.INF, impact_details)
+	if blocked > 0 and actor.side == "enemy" and target.side == "hero":
+		VanguardMasteryEffects.on_guard_block(self, target, blocked)
 	if blocked > 0 and actor.side == "enemy" and target.get("class_relic") == ClassRelicEffects.WARDEN:
 		ClassRelicEffects.on_guard_block(self, target, tile_id)
 	if source_details.has("echo_trigger") and actor.get("class_relic") == ClassRelicEffects.CANTOR:
@@ -3921,6 +3932,7 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 		SixClassEffects.on_primary_hit(self, actor, target, tile_id, dealt, blocked)
 		StellarCinderEffects.on_primary_hit(self, actor, tile_id, critical)
 		RoninDepthEffects.finish_primary(self, actor, target, tile_id)
+		VanguardMasteryEffects.on_primary_hit(self, actor, target, tile_id)
 
 
 func _prime_bastion_ward(actor: Dictionary, tile_id: String, tile: Dictionary) -> void:

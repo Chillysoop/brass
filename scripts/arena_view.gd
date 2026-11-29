@@ -10,6 +10,7 @@ const CombatSpritePose = preload("res://scripts/combat_sprite_pose.gd")
 const CombatSpriteSheet = preload("res://scripts/combat_sprite_sheet.gd")
 const CombatAudio = preload("res://scripts/combat_audio.gd")
 const DiscoveryRelicVisuals = preload("res://scripts/discovery_relic_visuals.gd")
+const VanguardMasteryVisuals = preload("res://scripts/vanguard_mastery_visuals.gd")
 const WORLD_SIZE := Vector2(1000.0, 520.0)
 const MAX_CASTS := 48
 const MAX_COMBAT_NUMBERS := 64
@@ -90,6 +91,7 @@ const EFFECT_LENGTHS := {
 	"class_relic": 0.52,
 	"class_relic_ready": 0.52,
 	"discovery_relic": 0.52,
+	"vanguard_mastery": 0.54,
 	"class_relic_wave": 0.44,
 	"retreat": 0.46,
 	"charge": 0.50,
@@ -1878,6 +1880,14 @@ func _draw_ground_effect(effect: Dictionary, field: Rect2) -> void:
 	if kind == "discovery_relic":
 		var size_scale := clampf(minf(field.size.x / WORLD_SIZE.x, field.size.y / WORLD_SIZE.y), 0.52, 1.3)
 		DiscoveryRelicVisuals.draw(self, effect, from_point, to_point, progress, size_scale)
+		return
+	if kind == "vanguard_mastery":
+		var size_scale := clampf(minf(field.size.x / WORLD_SIZE.x, field.size.y / WORLD_SIZE.y), 0.52, 1.3)
+		var route := PackedVector2Array()
+		for point: Vector2 in effect.get("mastery_path", PackedVector2Array()):
+			route.append(_project(point, field))
+		VanguardMasteryVisuals.draw(self, effect, from_point, to_point, progress, size_scale,
+			_emission_sockets.get(effect.actor, {}), route)
 		return
 	var opacity := 1.0 - progress
 	var status_center := from_point.lerp(to_point, 0.5) if kind == "hammer_collision" else to_point
