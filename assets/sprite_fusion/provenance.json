@@ -2357,6 +2357,182 @@
         }
       ],
       "path": "res://assets/sprite_fusion/animations/hero_duelist_ronin_draw.png"
+    },
+    {
+      "name": "hero:starshot:stellar_volley_pose",
+      "request_id": "req_dac0712a-82e1-45dd-ae72-67b25544d4bf",
+      "operation": "edit",
+      "prompt": "Hold the rifle firmly at shoulder level with both hands, bend both knees into a wide balanced firing stance and lean slightly forward, ready to sweep the muzzle through a narrow fan of shots to the right. Preserve this exact auburn-haired riflewoman, teal feathered hat and long teal coat, brass details, boots, long physical brass-and-steel rifle, right-facing three-quarter view, original pixel scale and recognizable face. Keep the complete body and equipment inside the roomy canvas. No scenery, text, glowing projectiles, trails or detached weapons.",
+      "inputs": [
+        {
+          "source_sha256": "2128a23584a78e355999ac43ebe1dc704766437983701cbd43051b67590331bb",
+          "preparation": "roomy transparent animation canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "7f917af1-1b69-4927-aae6-40b787e17502",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/7f917af1-1b69-4927-aae6-40b787e17502/image.png?v=1795916030918"
+        },
+        {
+          "index": 1,
+          "asset_id": "f4dbe7e9-9a64-46f6-ba99-02f0cd3b2176",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/f4dbe7e9-9a64-46f6-ba99-02f0cd3b2176/image.png?v=1795916031486"
+        }
+      ]
+    },
+    {
+      "name": "hero:cinder_mage:cinder_advance_pose",
+      "request_id": "req_a8d97adf-bf66-4bec-b37a-5086af323f0b",
+      "operation": "edit",
+      "prompt": "Lean forward in an athletic running lunge with the rear boot pushing off, keep the ornate staff angled forward in one hand and the free hand extended forward at chest level with an open palm, ready to cast while advancing to the right. Preserve this exact red-haired young fire mage, red robe panels, tan trousers, brass details, boots and complete tall ornate brass staff, right-facing three-quarter view, original pixel scale and recognizable face. Keep the complete body and equipment inside the roomy canvas. No scenery, text, glowing projectiles, trails or detached weapons.",
+      "inputs": [
+        {
+          "source_sha256": "d50cb36b963b194376d468cd8f0ebb31591fde2437cdc2617ecfa19e2018a9fc",
+          "preparation": "roomy transparent animation canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "113b005b-cbd6-4a19-a716-e0bb695d7deb",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/113b005b-cbd6-4a19-a716-e0bb695d7deb/image.png?v=1795916030041"
+        },
+        {
+          "index": 1,
+          "asset_id": "8ac8990e-8416-41c9-84f9-4144154bc683",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/8ac8990e-8416-41c9-84f9-4144154bc683/image.png?v=1795916030689"
+        }
+      ]
+    },
+    {
+      "name": "hero:starshot:stellar_aim_pose",
+      "request_id": "req_fadfdda0-dbb1-4832-a0c8-8ef46b6711b6",
+      "operation": "edit",
+      "prompt": "Drop into a low marksman kneel on the rear knee with the front boot planted, raise the rifle scope to the eye and point the full rifle horizontally to the right. The stock rests securely at the shoulder and both hands hold the rifle. Preserve this exact auburn-haired riflewoman, teal feathered hat and long teal coat, brass details, boots, long physical brass-and-steel rifle, right-facing three-quarter view, original pixel scale and recognizable face. Keep the complete body and equipment inside the roomy canvas. No scenery, text, glowing projectiles, trails or detached weapons.",
+      "inputs": [
+        {
+          "source_sha256": "2128a23584a78e355999ac43ebe1dc704766437983701cbd43051b67590331bb",
+          "preparation": "roomy transparent animation canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "df4e15e6-0856-4686-9624-0653f768ed2b",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/df4e15e6-0856-4686-9624-0653f768ed2b/image.png?v=1795916031327"
+        },
+        {
+          "index": 1,
+          "asset_id": "93b24f95-3d5a-4bfa-8507-07323b0c3237",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/93b24f95-3d5a-4bfa-8507-07323b0c3237/image.png?v=1795916031897"
+        }
+      ]
+    },
+    {
+      "name": "hero:cinder_mage:cinder_orb_pose",
+      "request_id": "req_abc50133-cf72-4d64-b3ce-42652e6489e2",
+      "operation": "edit",
+      "prompt": "Plant the feet wide and hold the ornate staff vertical at the rear side with one hand. Raise the free hand cupped above shoulder level, palm forward, with the torso leaning back slightly to prepare a large fire spell. Keep both arms and the whole staff clearly visible. Preserve this exact red-haired young fire mage, red robe panels, tan trousers, brass details, boots and complete tall ornate brass staff, right-facing three-quarter view, original pixel scale and recognizable face. Keep the complete body and equipment inside the roomy canvas. No scenery, text, glowing projectiles, trails or detached weapons.",
+      "inputs": [
+        {
+          "source_sha256": "d50cb36b963b194376d468cd8f0ebb31591fde2437cdc2617ecfa19e2018a9fc",
+          "preparation": "roomy transparent animation canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "8246f833-53b6-41b1-b2d3-c88bb2b0d070",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/8246f833-53b6-41b1-b2d3-c88bb2b0d070/image.png?v=1795916073990"
+        },
+        {
+          "index": 1,
+          "asset_id": "b0278ea8-1070-496e-a41c-591e1432b543",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/b0278ea8-1070-496e-a41c-591e1432b543/image.png?v=1795916074601"
+        }
+      ]
+    },
+    {
+      "name": "hero:starshot:stellar_volley",
+      "request_id": "req_eae9fb84-2ab6-419f-bbdd-005d0b03cc29",
+      "operation": "animate",
+      "prompt": "Settle the rifle firmly against the shoulder, tighten the front arm, then fire a brisk three-round burst with three distinct compact shoulder recoils while sweeping the muzzle only a little up and down. Recover to the same planted aiming stance. Keep the rifle physically attached to both hands and pointed to the right throughout. One complete action with clear preparation, release and recovery; do not loop. Preserve this exact character identity, face, outfit, physical equipment, original pixel scale and right-facing view. Keep every part of the character, the rifle or tall staff inside the roomy canvas. Plain body animation only; no flying projectiles, no magic flames, no energy trails, no motion blur, no scenery or text.",
+      "inputs": [
+        {
+          "source_sha256": "0957cd64c9a876d6a5600def8ede4870811d6512925d761cbfe73e132cc004b6",
+          "preparation": "roomy transparent animation canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "82c1fc9c-4039-4a8c-9f9a-adec3edfecd2",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/82c1fc9c-4039-4a8c-9f9a-adec3edfecd2/animation.webp?v=1795916169326"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_starshot_stellar_volley.png"
+    },
+    {
+      "name": "hero:cinder_mage:cinder_advance",
+      "request_id": "req_394a2055-0734-4a82-b42e-b24605e2286e",
+      "operation": "animate",
+      "prompt": "Coil the rear leg and shoulders, then make one fast forward casting lunge to the right, driving the open palm and ornate staff forward together. Push off through the boots and let the robe tails follow. Recover into a forward balanced stance while staying near the original center; do not travel across the canvas. One complete action with clear preparation, release and recovery; do not loop. Preserve this exact character identity, face, outfit, physical equipment, original pixel scale and right-facing view. Keep every part of the character, the rifle or tall staff inside the roomy canvas. Plain body animation only; no flying projectiles, no magic flames, no energy trails, no motion blur, no scenery or text.",
+      "inputs": [
+        {
+          "source_sha256": "61e5f20cfc24bfda5f51865a3f90f9af483590cf5da070bd77d74d8985e84bca",
+          "preparation": "roomy transparent animation canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "75c855e4-f29b-4c30-ae43-849a39ee7de4",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/75c855e4-f29b-4c30-ae43-849a39ee7de4/animation.webp?v=1795916180647"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_cinder_mage_cinder_advance.png"
+    },
+    {
+      "name": "hero:starshot:stellar_aim",
+      "request_id": "req_63059e52-5fa7-4826-8049-a9cca947c317",
+      "operation": "animate",
+      "prompt": "Settle deeper into this one-knee marksman stance, bring the scope exactly to the eye and hold a deliberate steady aim, then fire one powerful shot with a strong shoulder recoil and recover in the low aiming stance. Keep the complete rifle held by both hands and pointed right throughout. One complete action with clear preparation, release and recovery; do not loop. Preserve this exact character identity, face, outfit, physical equipment, original pixel scale and right-facing view. Keep every part of the character, the rifle or tall staff inside the roomy canvas. Plain body animation only; no flying projectiles, no magic flames, no energy trails, no motion blur, no scenery or text.",
+      "inputs": [
+        {
+          "source_sha256": "a3c62348f225765f614b1a5090b52bdfa1a0a68b293e4ca465673d8389d1321f",
+          "preparation": "roomy transparent animation canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "10df0144-a52e-4223-88ec-3aa02c48c96e",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/10df0144-a52e-4223-88ec-3aa02c48c96e/animation.webp?v=1795916156879"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_starshot_stellar_aim.png"
+    },
+    {
+      "name": "hero:cinder_mage:cinder_orb",
+      "request_id": "req_f6053667-22a2-4af5-9cb0-e57f73e2eb18",
+      "operation": "animate",
+      "prompt": "Draw the free open hand back and high while coiling the shoulders, hold a deliberate raised casting preparation, then drive the palm forcefully forward to the right with a planted whole-body follow-through and recover. The other hand securely keeps the complete ornate staff upright throughout. The action is in the arms, torso and knees. One complete action with clear preparation, release and recovery; do not loop. Preserve this exact character identity, face, outfit, physical equipment, original pixel scale and right-facing view. Keep every part of the character, the rifle or tall staff inside the roomy canvas. Plain body animation only; no flying projectiles, no magic flames, no energy trails, no motion blur, no scenery or text.",
+      "inputs": [
+        {
+          "source_sha256": "e212ebf5d534bd9ba67b24fd90bd2a8b6f41ab1d15ebb143ee13d944b8c3c6c7",
+          "preparation": "roomy transparent animation canvas; source pixels preserved"
+        }
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "asset_id": "aae883d2-75c5-4a87-8e2b-6de0ce50969a",
+          "asset_url": "https://media.spritefusion.com/pixel-art-assets/774843fd-f725-457b-862c-1f4e2e0598a3/aae883d2-75c5-4a87-8e2b-6de0ce50969a/animation.webp?v=1795916193422"
+        }
+      ],
+      "path": "res://assets/sprite_fusion/animations/hero_cinder_mage_cinder_orb.png"
     }
   ]
 }

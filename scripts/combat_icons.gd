@@ -98,18 +98,20 @@ static func tile_attack_damage(spec: Dictionary) -> int:
 	if damage == 0:
 		return 0
 	var extra_cuts := maxi(0, int(spec.get("slash_hits", 1)) - 1)
-	return damage + extra_cuts * maxi(0, int(spec.get("slash_damage", 0)))
+	var extra_rounds := maxi(0, int(spec.get("volley_hits", 1)) - 1)
+	return damage + extra_cuts * maxi(0, int(spec.get("slash_damage", 0))) + extra_rounds * maxi(0, int(spec.get("volley_damage", 0)))
 
 
 static func tile_attack_detail(spec: Dictionary) -> String:
 	var damage := maxi(0, int(spec.get("damage", 0)))
-	var hits := maxi(1, int(spec.get("slash_hits", 1)))
+	var volley := int(spec.get("volley_hits", 1)) > 1
+	var hits := maxi(1, int(spec.get("volley_hits" if volley else "slash_hits", 1)))
 	if hits <= 1 or damage == 0:
 		return "Base attack damage: %d" % damage
-	var followup := maxi(0, int(spec.get("slash_damage", 0)))
+	var followup := maxi(0, int(spec.get("volley_damage" if volley else "slash_damage", 0)))
 	var split := "%d × %d" % [hits, damage] if damage == followup else "%d + %d × %d" % [damage, hits - 1, followup]
-	return "Base attack damage: %d total across %d slashes (%s). Before bonuses, criticals, and defenses." % [
-		tile_attack_damage(spec), hits, split]
+	return "Base attack damage: %d total across %d %s (%s). Before bonuses, criticals, and defenses." % [
+		tile_attack_damage(spec), hits, "rounds" if volley else "slashes", split]
 
 
 static func add_tile_corner(button: Button, metric: Dictionary) -> void:

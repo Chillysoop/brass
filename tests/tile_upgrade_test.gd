@@ -9,7 +9,7 @@ const TILE_TUNING := [
 	"base_tile", "damage", "description", "family", "forge_name", "icon", "label", "range",
 	"rarity", "short_label", "targets", "upgrade_path", "width",
 ]
-const COMBAT_COUNTS := ["chorus_echo_charges", "collision_chain_hops", "convergence_targets", "rune_quick_hits", "slash_hits"]
+const COMBAT_COUNTS := ["chorus_echo_charges", "collision_chain_hops", "convergence_targets", "rune_quick_hits", "slash_hits", "volley_hits", "ricochet_targets", "stellar_fan_targets", "ember_chain_targets"]
 
 var failures: Array[String] = []
 var save_path := "user://tile-upgrade-test-%d.json" % Time.get_ticks_usec()

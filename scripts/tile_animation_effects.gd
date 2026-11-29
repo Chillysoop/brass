@@ -34,6 +34,13 @@ static func draw_release(canvas: CanvasItem, recipe: Dictionary, start: Vector2,
 	var prescription: Dictionary = recipe.get("particles", recipe.get("motif", {}).get("particles", {}))
 	if prescription.is_empty():
 		return
+	if recipe.get("stellar_cinder_root", "") == "slipstream_volley":
+		# The actual endpoint cue can shorten this burst on an early kill. Keep
+		# that per-cast detail out of the cached authored recipe.
+		prescription = prescription.duplicate()
+		var landed_rounds := clampi(int(recipe.get("stellar_hits", 1)), 1, 6)
+		prescription.streams = mini(5, landed_rounds)
+		prescription.pulses = mini(4, landed_rounds)
 	var direction := start.direction_to(target) if start.distance_squared_to(target) > 0.01 else Vector2.RIGHT
 	var family: String = recipe.get("family", "")
 	var socket_name: String = SOURCE_SOCKETS.get(family, "hand")
@@ -328,6 +335,12 @@ static func draw_secondary_contact(canvas: CanvasItem, profile: Dictionary, at: 
 		progress: float, size: float) -> void:
 	var color: Color = profile.get("color", Color.WHITE)
 	var material := "heal" if profile.get("style", "") == "heal" else "spark"
+	if profile.get("stellar_cinder_root", "") in ["cinder_dash", "ember_chain", "furnace_orb", "pyreheart"]:
+		material = "ember"
+	elif profile.get("stellar_cinder_root", "") in ["comet_fan", "slipstream_volley"]:
+		material = "crystal"
+	elif profile.get("stellar_cinder_root", "") == "ricochet_round":
+		material = "brass"
 	for index in range(5):
 		var theta := index * GOLDEN_ANGLE
 		var pos := at + Vector2.RIGHT.rotated(theta) * Vector2(1.0, 0.65) * size * progress * 0.7

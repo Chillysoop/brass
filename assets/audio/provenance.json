@@ -1,0 +1,222 @@
+{
+  "authoring": "Original deterministic procedural synthesis; no recordings or external samples.",
+  "generator": "tools/bake_combat_audio.py",
+  "sample_rate": 44100,
+  "channels": 1,
+  "pcm_bits": 16,
+  "runtime_mix": {
+    "max_voices": 10,
+    "max_voice_db": -18.5,
+    "default_volume_percent": 55,
+    "worst_case_linear_peak_at_100_percent": 0.974572
+  },
+  "sounds": [
+    {
+      "file": "blade_swish.wav",
+      "recipe": "swish",
+      "seed": 723110,
+      "duration_seconds": 0.22,
+      "peak": 0.82,
+      "rms": 0.228401,
+      "sha256": "9791c5613776fc71c011086ca54bf9a25d143046efcb5ed34bf3eae2a8d752b3"
+    },
+    {
+      "file": "blade_heavy.wav",
+      "recipe": "blade_heavy",
+      "seed": 723211,
+      "duration_seconds": 0.4,
+      "peak": 0.82,
+      "rms": 0.192167,
+      "sha256": "fb7b7d7b050a817a6b7eb1a4d8c15b2ce8212dfcacb49dfb870f8487922e68cb"
+    },
+    {
+      "file": "rifle_shot.wav",
+      "recipe": "shot",
+      "seed": 723312,
+      "duration_seconds": 0.22,
+      "peak": 0.82,
+      "rms": 0.088709,
+      "sha256": "05eae282c35801430d4343ed7ac7da9515526902a4b1c434138430df416a0e2c"
+    },
+    {
+      "file": "volley_shot.wav",
+      "recipe": "volley3",
+      "seed": 723413,
+      "duration_seconds": 0.32,
+      "peak": 0.82,
+      "rms": 0.095348,
+      "sha256": "96fa513040f75e2c2e4ed3b156a1ae69bd67b2ad709e380c5b8b4021b27bec26"
+    },
+    {
+      "file": "double_shot.wav",
+      "recipe": "volley2",
+      "seed": 723514,
+      "duration_seconds": 0.28002267573696143,
+      "peak": 0.82,
+      "rms": 0.103969,
+      "sha256": "83f10c069524bcc49f8b0eb646e1ce14436a0e6f1d0e327ac01da7ccb6f5df0c"
+    },
+    {
+      "file": "volley_four.wav",
+      "recipe": "volley4",
+      "seed": 723615,
+      "duration_seconds": 0.36,
+      "peak": 0.82,
+      "rms": 0.090854,
+      "sha256": "06766dc9020b78cd450fe9a26d7c021725c6d329c5707465b521ed943172f23b"
+    },
+    {
+      "file": "volley_five.wav",
+      "recipe": "volley5",
+      "seed": 723716,
+      "duration_seconds": 0.4,
+      "peak": 0.82,
+      "rms": 0.10034,
+      "sha256": "c78890348cb387efadce6768ae10aeeaf225e16c312fdfef47ba9e57d07d9199"
+    },
+    {
+      "file": "volley_six.wav",
+      "recipe": "volley6",
+      "seed": 723817,
+      "duration_seconds": 0.44,
+      "peak": 0.82,
+      "rms": 0.098067,
+      "sha256": "edc58aad694efcd6f52fee16c6b64e457a30543c49e861ac15fcf5a5e31adf9e"
+    },
+    {
+      "file": "flame_whoosh.wav",
+      "recipe": "fire",
+      "seed": 723918,
+      "duration_seconds": 0.58,
+      "peak": 0.82,
+      "rms": 0.137426,
+      "sha256": "ac81d5cf7afcd8769a6699bcc6cfe218fa43a1f92c3dbc926fea8e8ff0e280cc"
+    },
+    {
+      "file": "flame_burst.wav",
+      "recipe": "explosion",
+      "seed": 724019,
+      "duration_seconds": 0.64,
+      "peak": 0.82,
+      "rms": 0.125343,
+      "sha256": "2862e0c9354ab53ffdd81a8bc112c305be6c98b489f6d6b4dad8a078070c1c3d"
+    },
+    {
+      "file": "metal_impact.wav",
+      "recipe": "metal",
+      "seed": 724120,
+      "duration_seconds": 0.21,
+      "peak": 0.82,
+      "rms": 0.123681,
+      "sha256": "53927f989a6bdd363781646ff94a173a2efef67448a663fc5b32af3884c736cd"
+    },
+    {
+      "file": "body_impact.wav",
+      "recipe": "body",
+      "seed": 724221,
+      "duration_seconds": 0.18,
+      "peak": 0.82,
+      "rms": 0.154899,
+      "sha256": "4703d54705dc90b930e0ad93f8936ab956b01e1ab4451e7acdeb2e7bcaf3a66e"
+    },
+    {
+      "file": "heavy_impact.wav",
+      "recipe": "heavy",
+      "seed": 724322,
+      "duration_seconds": 0.48,
+      "peak": 0.82,
+      "rms": 0.147193,
+      "sha256": "5d54942c0c85c3161d458b164ea76e966fe1218c71a1168908e8257a1480cf30"
+    },
+    {
+      "file": "shield_block.wav",
+      "recipe": "shield",
+      "seed": 724423,
+      "duration_seconds": 0.38,
+      "peak": 0.82,
+      "rms": 0.155942,
+      "sha256": "c6c4159114ab353562f5b45e267c6ca3cdf23a43d772ce8e09d4e0e4b3d810d7"
+    },
+    {
+      "file": "ward_gain.wav",
+      "recipe": "ward",
+      "seed": 724524,
+      "duration_seconds": 0.4,
+      "peak": 0.82,
+      "rms": 0.194478,
+      "sha256": "20ce3f84a1d138d0eab0df559d6eade772b6499e11325a20fbb051f128835410"
+    },
+    {
+      "file": "critical.wav",
+      "recipe": "critical",
+      "seed": 724625,
+      "duration_seconds": 0.32,
+      "peak": 0.82,
+      "rms": 0.155662,
+      "sha256": "04bc770af39971cae5041e93cab4f2e1ded0b24affa6cecbb9cacd711650cbf8"
+    },
+    {
+      "file": "teleport.wav",
+      "recipe": "teleport",
+      "seed": 724726,
+      "duration_seconds": 0.38,
+      "peak": 0.82,
+      "rms": 0.22238,
+      "sha256": "223690fd0c78c0452398158cee4f3be37d1a285c5d3e741f60f56989eeae5b2e"
+    },
+    {
+      "file": "dash.wav",
+      "recipe": "dash",
+      "seed": 724827,
+      "duration_seconds": 0.25,
+      "peak": 0.82,
+      "rms": 0.191075,
+      "sha256": "51010e1fbd779a374e2b10b365464e43b54e0d2ce61ddd67c647eb52fe3f2a92"
+    },
+    {
+      "file": "tether.wav",
+      "recipe": "tether",
+      "seed": 724928,
+      "duration_seconds": 0.36,
+      "peak": 0.82,
+      "rms": 0.238289,
+      "sha256": "4a35ce413fc21d007451880a4124ef84a640ef7ab0ca1a6db2f4c257ec082071"
+    },
+    {
+      "file": "heal.wav",
+      "recipe": "heal",
+      "seed": 725029,
+      "duration_seconds": 0.48,
+      "peak": 0.82,
+      "rms": 0.182513,
+      "sha256": "15322a83919b0b3e215201ebe6acb9285ef12eca0e2c6ff8db696f08f2c55b65"
+    },
+    {
+      "file": "charge_metal.wav",
+      "recipe": "charge_metal",
+      "seed": 725130,
+      "duration_seconds": 0.6,
+      "peak": 0.82,
+      "rms": 0.285248,
+      "sha256": "a5fd4afe52e96a52d116914b29a226a9eff7bb7f39f6f2057f617c5842af377b"
+    },
+    {
+      "file": "charge_magic.wav",
+      "recipe": "charge_magic",
+      "seed": 725231,
+      "duration_seconds": 0.72,
+      "peak": 0.82,
+      "rms": 0.293066,
+      "sha256": "d1e40ed3eae53ae92e3697db608a13c6d31fecb134713b1dfd0ba6b8affe9de2"
+    },
+    {
+      "file": "burn_tick.wav",
+      "recipe": "burn",
+      "seed": 725332,
+      "duration_seconds": 0.18,
+      "peak": 0.82,
+      "rms": 0.11418,
+      "sha256": "b71f0ee1483c8ea4ec520d188e19a162f6a434bd03ba59a44547832426516e75"
+    }
+  ]
+}

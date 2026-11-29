@@ -5,6 +5,8 @@ const ClassExpansionTiles = preload("res://scripts/class_expansion_tiles.gd")
 const ShieldIdentityTiles = preload("res://scripts/shield_identity_tiles.gd")
 const MobileIdentityTiles = preload("res://scripts/mobile_identity_tiles.gd")
 const RoninTiles = preload("res://scripts/ronin_tiles.gd")
+const StellarCinderTiles = preload("res://scripts/stellar_cinder_tiles.gd")
+const StellarCinderEffects = preload("res://scripts/stellar_cinder_effects.gd")
 const UniversalTileUpgrades = preload("res://scripts/universal_tile_upgrades.gd")
 const GlassPilotEnemies = preload("res://scripts/glass_pilot_enemies.gd")
 const MoonPilotEnemies = preload("res://scripts/moon_pilot_enemies.gd")
@@ -518,7 +520,7 @@ const CORE_TILES := {
 }
 
 static var _arsenal_tiles: Dictionary = ArsenalTiles.SPECS.merged(ClassExpansionTiles.SPECS).merged(
-	VanguardSpecialties.SPECS).merged(ArtificeSpecialties.SPECS).merged(ShieldIdentityTiles.SPECS).merged(MobileIdentityTiles.SPECS).merged(RoninTiles.SPECS)
+	VanguardSpecialties.SPECS).merged(ArtificeSpecialties.SPECS).merged(ShieldIdentityTiles.SPECS).merged(MobileIdentityTiles.SPECS).merged(RoninTiles.SPECS).merged(StellarCinderTiles.SPECS)
 static var TILES: Dictionary = CORE_TILES.merged(_arsenal_tiles)
 static var FORGE_FAMILIES: Dictionary = CORE_FORGE_FAMILIES.duplicate()
 
@@ -1464,6 +1466,7 @@ func _activate_lanes() -> void:
 				_cast(actor, tile.id, tile.target, tile.reach)
 				_apply_enchantment(actor, tile)
 				if actor.has("mastery"):
+					StellarCinderEffects.finish_mastery(self, actor, tile.id)
 					_apply_mastery(actor, tile.id)
 				_apply_bastion_medal(actor, tile.id)
 				_apply_bellmaker_finishes(actor, tile.id)
@@ -1549,6 +1552,8 @@ func _mastery_hit(actor: Dictionary, target: Dictionary, tile_id: String) -> int
 	if actor.get("mastery_loop", -1) == _loop_index():
 		return 0
 	var mastery: Dictionary = actor.mastery
+	if mastery.trigger in StellarCinderEffects.NEW_MASTERY_TRIGGERS:
+		return StellarCinderEffects.mastery_bonus(self, actor, target, tile_id, mastery)
 	if mastery.trigger in ["same_target_third", "prepared_windup"]:
 		return RoninDepthEffects.mastery_bonus(self, actor, target, tile_id, mastery)
 	if not _matches_mastery_hit(mastery.trigger, actor, target, TILES[tile_id].width):
@@ -1659,6 +1664,7 @@ func _add_tile_visual_cue(actor: Dictionary, tile_id: String, origin: Vector2, f
 	var anchored := false
 	var contact_points: Array[Vector2] = []
 	var landed_cuts := 0
+	var landed_rounds := 0
 	for index in range(first_event, _events.size()):
 		var event: Dictionary = _events[index]
 		if event.actor != actor.id or event.tile != tile_id or event.kind not in ["hit", "guard", "heal", "pull", "push"]:
@@ -1666,6 +1672,7 @@ func _add_tile_visual_cue(actor: Dictionary, tile_id: String, origin: Vector2, f
 		var point: Vector2 = event.from if event.kind in ["push", "pull"] else event.to
 		if event.kind == "hit" and event.target == _activation.target:
 			landed_cuts = maxi(landed_cuts, int(event.get("cut_index", 1)))
+			landed_rounds = maxi(landed_rounds, int(event.get("volley_index", 1)))
 		if not anchored and event.target == _activation.target:
 			impact = point
 			anchored = true
@@ -1680,6 +1687,8 @@ func _add_tile_visual_cue(actor: Dictionary, tile_id: String, origin: Vector2, f
 	}
 	if tile.get("base_tile", tile_id) in RoninTiles.ROOTS or int(tile.get("slash_hits", 1)) > 1:
 		cue["slash_hits_landed"] = landed_cuts
+	if int(tile.get("volley_hits", 1)) > 1:
+		cue["volley_hits_landed"] = landed_rounds
 	visual_cues.append(cue)
 
 
@@ -1931,6 +1940,8 @@ func _cast_arsenal_attack(actor: Dictionary, target: Dictionary, tile_id: String
 	if int(tile.get("slash_hits", 1)) > 1:
 		burn_details["cut_index"] = 1
 		burn_details["slash_hits"] = int(tile.slash_hits)
+	if int(tile.get("volley_hits", 1)) > 1:
+		burn_details["volley_index"] = 1
 	var healing_bonus := int(tile.get("healing_damage_bonus", 0)) if _last_party_heal_loop == _loop_index() else 0
 	damage += healing_bonus
 	damage += _recent_guard_hit_bonus(actor, tile)
@@ -1959,9 +1970,11 @@ func _cast_arsenal_attack(actor: Dictionary, target: Dictionary, tile_id: String
 	if pull_first:
 		_pull_toward(actor, target, tile_id, _attack_origin(actor), tile.pull)
 	damage += StarterSpecialtyEffects.hexwright_pull_bonus(self, actor, target, tile_id, tile)
+	damage += StellarCinderEffects.begin_attack(self, actor, target, tile, prior_dash_tick, prior_teleport_tick)
 	_strip_guard(actor, target, tile_id, int(tile.get("guard_break", 0)))
 	_damage(actor, target, damage, tile_id, "", burn_details)
 	_apply_slash_hits(actor, target, tile_id, tile)
+	StellarCinderEffects.after_opening(self, actor, target, tile_id, tile)
 	if tile.get("charge_carry", false) and actor.hp > 0:
 		_carry_charge_past_target(actor, target, tile_id, impact, charge)
 	VanguardSpecialties.apply_attack_followup(self, actor, target, tile_id, tile, impact,
@@ -2011,6 +2024,7 @@ func _cast_arsenal_attack(actor: Dictionary, target: Dictionary, tile_id: String
 			VanguardSpecialties.prime_intercept(self, actor, tile_id, tile)
 	_apply_arsenal_guard_followups(actor, tile_id, tile)
 	_warden_guard(actor, tile_id)
+	StellarCinderEffects.finish_attack(self, actor, target, tile_id, tile, charge.get("route", PackedVector2Array()))
 
 
 func _apply_slash_hits(actor: Dictionary, target: Dictionary, tile_id: String, tile: Dictionary) -> void:
@@ -3851,6 +3865,7 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 	if amount > 0:
 		RoninDepthEffects.on_contact(self, actor, target, tile_id, primary_tile, source_details)
 	if primary_tile:
+		StellarCinderEffects.on_primary_hit(self, actor, tile_id, critical)
 		RoninDepthEffects.finish_primary(self, actor, target, tile_id)
 
 

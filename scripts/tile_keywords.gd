@@ -11,6 +11,8 @@ const DEFINITIONS := {
 	"teleport": "Instantly moves to another point in the arena.",
 	"retreat": "Moves the attacker away from the target.",
 	"splash": "Deals damage to other enemies near the target.",
+	"ricochet": "Bounces to other enemies for the listed fixed damage. Each jump needs a new living target within reach.",
+	"volley": "Several rounds hit at the tile's right edge. Only the first rolls for a critical hit; stop firing if the target falls.",
 	"burn": "Deals damage over the following beats.",
 	"critical hit": "The direct hit on the chosen target deals 1.5× damage before defenses. Most heroes have a 5% chance.",
 	"interrupt": "Cancels the target's current windup.",
@@ -29,6 +31,7 @@ const VARIANTS := {
 	"retreats": "retreat", "back away": "retreat",
 	"burns": "burn", "burning": "burn", "interrupts": "interrupt", "windups": "windup",
 	"critical chance": "critical hit", "critical hits": "critical hit", "crit": "critical hit", "crits": "critical hit",
+	"ricochets": "ricochet", "volleys": "volley",
 	"beats": "beat", "loops": "loop",
 }
 

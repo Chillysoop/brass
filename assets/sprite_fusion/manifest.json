@@ -20461,6 +20461,1104 @@
           "action_family": "mobility",
           "reference_height": 78.0,
           "socket_source": "reviewed character landmarks tracked on native frame pixels"
+        },
+        "stellar_volley": {
+          "texture": "res://assets/sprite_fusion/animations/hero_starshot_stellar_volley.png",
+          "fps": 8,
+          "loop": false,
+          "contact_frame": 2,
+          "reference_height": 80,
+          "frames": [
+            {
+              "rect": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  82.5,
+                  73.5
+                ],
+                "cast": [
+                  103.5,
+                  70.5
+                ],
+                "blade": [
+                  103.5,
+                  70.5
+                ],
+                "muzzle": [
+                  103.5,
+                  70.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  82.5,
+                  73.5
+                ],
+                "cast": [
+                  103.5,
+                  70.5
+                ],
+                "blade": [
+                  103.5,
+                  70.5
+                ],
+                "muzzle": [
+                  103.5,
+                  70.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                256,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  82.5,
+                  73.5
+                ],
+                "cast": [
+                  102.5,
+                  71.5
+                ],
+                "blade": [
+                  102.5,
+                  71.5
+                ],
+                "muzzle": [
+                  102.5,
+                  71.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                384,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  78.5,
+                  73.5
+                ],
+                "cast": [
+                  102.5,
+                  69.5
+                ],
+                "blade": [
+                  102.5,
+                  69.5
+                ],
+                "muzzle": [
+                  102.5,
+                  69.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                512,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  80.5,
+                  73.5
+                ],
+                "cast": [
+                  99.5,
+                  72.5
+                ],
+                "blade": [
+                  99.5,
+                  72.5
+                ],
+                "muzzle": [
+                  99.5,
+                  72.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                640,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  77.5,
+                  73.5
+                ],
+                "cast": [
+                  97.5,
+                  71.5
+                ],
+                "blade": [
+                  97.5,
+                  71.5
+                ],
+                "muzzle": [
+                  97.5,
+                  71.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                768,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  80.5,
+                  71.5
+                ],
+                "cast": [
+                  98.5,
+                  71.5
+                ],
+                "blade": [
+                  98.5,
+                  71.5
+                ],
+                "muzzle": [
+                  98.5,
+                  71.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                896,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  77.5,
+                  73.5
+                ],
+                "cast": [
+                  96.5,
+                  72.5
+                ],
+                "blade": [
+                  96.5,
+                  72.5
+                ],
+                "muzzle": [
+                  96.5,
+                  72.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                1024,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  74.5,
+                  73.5
+                ],
+                "cast": [
+                  97.5,
+                  72.5
+                ],
+                "blade": [
+                  97.5,
+                  72.5
+                ],
+                "muzzle": [
+                  97.5,
+                  72.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                1152,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  78.5,
+                  73.5
+                ],
+                "cast": [
+                  101.5,
+                  72.5
+                ],
+                "blade": [
+                  101.5,
+                  72.5
+                ],
+                "muzzle": [
+                  101.5,
+                  72.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                1280,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  79.5,
+                  73.5
+                ],
+                "cast": [
+                  103.5,
+                  71.5
+                ],
+                "blade": [
+                  103.5,
+                  71.5
+                ],
+                "muzzle": [
+                  103.5,
+                  71.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                1408,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  79.5,
+                  73.5
+                ],
+                "cast": [
+                  103.5,
+                  71.5
+                ],
+                "blade": [
+                  103.5,
+                  71.5
+                ],
+                "muzzle": [
+                  103.5,
+                  71.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            }
+          ],
+          "source": {
+            "provider": "Sprite Fusion",
+            "asset_id": "82c1fc9c-4039-4a8c-9f9a-adec3edfecd2",
+            "request_id": "req_eae9fb84-2ab6-419f-bbdd-005d0b03cc29",
+            "job": "hero:starshot:stellar_volley",
+            "source_sha256": "7cb1c1aa1a666e19c4235e65d636930e88e7e8fbe395f8878d2e760aac8e87cb",
+            "pose_asset_id": "7f917af1-1b69-4927-aae6-40b787e17502"
+          },
+          "socket_source": "reviewed native rifle muzzle / casting palm tracks snapped to actual frame pixels"
+        },
+        "stellar_aim": {
+          "texture": "res://assets/sprite_fusion/animations/hero_starshot_stellar_aim.png",
+          "fps": 8,
+          "loop": false,
+          "contact_frame": 3,
+          "reference_height": 80,
+          "frames": [
+            {
+              "rect": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                54,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  82.5,
+                  73.5
+                ],
+                "cast": [
+                  106.5,
+                  69.5
+                ],
+                "blade": [
+                  106.5,
+                  69.5
+                ],
+                "muzzle": [
+                  106.5,
+                  69.5
+                ],
+                "feet": [
+                  54,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                54,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  82.5,
+                  73.5
+                ],
+                "cast": [
+                  106.5,
+                  69.5
+                ],
+                "blade": [
+                  106.5,
+                  69.5
+                ],
+                "muzzle": [
+                  106.5,
+                  69.5
+                ],
+                "feet": [
+                  54,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                256,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                54,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  82.5,
+                  73.5
+                ],
+                "cast": [
+                  106.5,
+                  69.5
+                ],
+                "blade": [
+                  106.5,
+                  69.5
+                ],
+                "muzzle": [
+                  106.5,
+                  69.5
+                ],
+                "feet": [
+                  54,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                384,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                54,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  83.5,
+                  73.5
+                ],
+                "cast": [
+                  104.5,
+                  69.5
+                ],
+                "blade": [
+                  104.5,
+                  69.5
+                ],
+                "muzzle": [
+                  104.5,
+                  69.5
+                ],
+                "feet": [
+                  54,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                512,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                54,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  77.5,
+                  73.5
+                ],
+                "cast": [
+                  102.5,
+                  70.5
+                ],
+                "blade": [
+                  102.5,
+                  70.5
+                ],
+                "muzzle": [
+                  102.5,
+                  70.5
+                ],
+                "feet": [
+                  54,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                640,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                54,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  80.5,
+                  73.5
+                ],
+                "cast": [
+                  103.5,
+                  69.5
+                ],
+                "blade": [
+                  103.5,
+                  69.5
+                ],
+                "muzzle": [
+                  103.5,
+                  69.5
+                ],
+                "feet": [
+                  54,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                768,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                54,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  79.5,
+                  73.5
+                ],
+                "cast": [
+                  103.5,
+                  69.5
+                ],
+                "blade": [
+                  103.5,
+                  69.5
+                ],
+                "muzzle": [
+                  103.5,
+                  69.5
+                ],
+                "feet": [
+                  54,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                896,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                54,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  83.5,
+                  72.5
+                ],
+                "cast": [
+                  103.5,
+                  69.5
+                ],
+                "blade": [
+                  103.5,
+                  69.5
+                ],
+                "muzzle": [
+                  103.5,
+                  69.5
+                ],
+                "feet": [
+                  54,
+                  120
+                ]
+              }
+            }
+          ],
+          "source": {
+            "provider": "Sprite Fusion",
+            "asset_id": "10df0144-a52e-4223-88ec-3aa02c48c96e",
+            "request_id": "req_63059e52-5fa7-4826-8049-a9cca947c317",
+            "job": "hero:starshot:stellar_aim",
+            "source_sha256": "1a033211b5cb3e2c7ed2f9c369c21519c79df78dcf71b2a7e91dfd536eec1f2d",
+            "pose_asset_id": "df4e15e6-0856-4686-9624-0653f768ed2b",
+            "frame_selection": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "selection_reason": "Single-shot action excludes a second baked muzzle flash in later source recovery; only the first physical shot and its complete recovery are played."
+          },
+          "socket_source": "reviewed native rifle muzzle / casting palm tracks snapped to actual frame pixels"
+        },
+        "stellar_volley_short": {
+          "texture": "res://assets/sprite_fusion/animations/hero_starshot_stellar_volley.png",
+          "fps": 8,
+          "loop": false,
+          "contact_frame": 2,
+          "reference_height": 80,
+          "frames": [
+            {
+              "rect": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  82.5,
+                  73.5
+                ],
+                "cast": [
+                  103.5,
+                  70.5
+                ],
+                "blade": [
+                  103.5,
+                  70.5
+                ],
+                "muzzle": [
+                  103.5,
+                  70.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  82.5,
+                  73.5
+                ],
+                "cast": [
+                  103.5,
+                  70.5
+                ],
+                "blade": [
+                  103.5,
+                  70.5
+                ],
+                "muzzle": [
+                  103.5,
+                  70.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                256,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  82.5,
+                  73.5
+                ],
+                "cast": [
+                  102.5,
+                  71.5
+                ],
+                "blade": [
+                  102.5,
+                  71.5
+                ],
+                "muzzle": [
+                  102.5,
+                  71.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                384,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  78.5,
+                  73.5
+                ],
+                "cast": [
+                  102.5,
+                  69.5
+                ],
+                "blade": [
+                  102.5,
+                  69.5
+                ],
+                "muzzle": [
+                  102.5,
+                  69.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                512,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  80.5,
+                  73.5
+                ],
+                "cast": [
+                  99.5,
+                  72.5
+                ],
+                "blade": [
+                  99.5,
+                  72.5
+                ],
+                "muzzle": [
+                  99.5,
+                  72.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                896,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  77.5,
+                  73.5
+                ],
+                "cast": [
+                  96.5,
+                  72.5
+                ],
+                "blade": [
+                  96.5,
+                  72.5
+                ],
+                "muzzle": [
+                  96.5,
+                  72.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                1024,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  74.5,
+                  73.5
+                ],
+                "cast": [
+                  97.5,
+                  72.5
+                ],
+                "blade": [
+                  97.5,
+                  72.5
+                ],
+                "muzzle": [
+                  97.5,
+                  72.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                1152,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  78.5,
+                  73.5
+                ],
+                "cast": [
+                  101.5,
+                  72.5
+                ],
+                "blade": [
+                  101.5,
+                  72.5
+                ],
+                "muzzle": [
+                  101.5,
+                  72.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                1280,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  79.5,
+                  73.5
+                ],
+                "cast": [
+                  103.5,
+                  71.5
+                ],
+                "blade": [
+                  103.5,
+                  71.5
+                ],
+                "muzzle": [
+                  103.5,
+                  71.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                1408,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                51,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  79.5,
+                  73.5
+                ],
+                "cast": [
+                  103.5,
+                  71.5
+                ],
+                "blade": [
+                  103.5,
+                  71.5
+                ],
+                "muzzle": [
+                  103.5,
+                  71.5
+                ],
+                "feet": [
+                  51,
+                  120
+                ]
+              }
+            }
+          ],
+          "source": {
+            "provider": "Sprite Fusion",
+            "asset_id": "82c1fc9c-4039-4a8c-9f9a-adec3edfecd2",
+            "request_id": "req_eae9fb84-2ab6-419f-bbdd-005d0b03cc29",
+            "job": "hero:starshot:stellar_volley",
+            "source_sha256": "7cb1c1aa1a666e19c4235e65d636930e88e7e8fbe395f8878d2e760aac8e87cb",
+            "pose_asset_id": "7f917af1-1b69-4927-aae6-40b787e17502",
+            "frame_selection": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "selection_reason": "Two actual rounds use the first two bursts and genuine recovery frames, excluding the remaining source muzzle flash."
+          },
+          "socket_source": "reviewed native rifle muzzle / casting palm tracks snapped to actual frame pixels"
         }
       },
       "source": {
@@ -22295,6 +23393,858 @@
           },
           "reference_height": 80.0,
           "socket_source": "reviewed character landmarks tracked on native frame pixels"
+        },
+        "cinder_advance": {
+          "texture": "res://assets/sprite_fusion/animations/hero_cinder_mage_cinder_advance.png",
+          "fps": 8,
+          "loop": false,
+          "contact_frame": 7,
+          "reference_height": 80,
+          "frames": [
+            {
+              "rect": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                50,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  103.5,
+                  74.5
+                ],
+                "cast": [
+                  103.5,
+                  74.5
+                ],
+                "blade": [
+                  48.5,
+                  54.5
+                ],
+                "muzzle": [
+                  103.5,
+                  74.5
+                ],
+                "feet": [
+                  50,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                50,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  102.5,
+                  74.5
+                ],
+                "cast": [
+                  102.5,
+                  74.5
+                ],
+                "blade": [
+                  48.5,
+                  54.5
+                ],
+                "muzzle": [
+                  102.5,
+                  74.5
+                ],
+                "feet": [
+                  50,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                256,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                50,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  90.5,
+                  72.5
+                ],
+                "cast": [
+                  90.5,
+                  72.5
+                ],
+                "blade": [
+                  47.5,
+                  49.5
+                ],
+                "muzzle": [
+                  90.5,
+                  72.5
+                ],
+                "feet": [
+                  50,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                384,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                50,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  67.5,
+                  72.5
+                ],
+                "cast": [
+                  67.5,
+                  72.5
+                ],
+                "blade": [
+                  41.5,
+                  44.5
+                ],
+                "muzzle": [
+                  67.5,
+                  72.5
+                ],
+                "feet": [
+                  50,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                512,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                50,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  72.5,
+                  81.5
+                ],
+                "cast": [
+                  72.5,
+                  81.5
+                ],
+                "blade": [
+                  43.5,
+                  57.5
+                ],
+                "muzzle": [
+                  72.5,
+                  81.5
+                ],
+                "feet": [
+                  50,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                640,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                50,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  74.5,
+                  85.5
+                ],
+                "cast": [
+                  74.5,
+                  85.5
+                ],
+                "blade": [
+                  31.5,
+                  49.5
+                ],
+                "muzzle": [
+                  74.5,
+                  85.5
+                ],
+                "feet": [
+                  50,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                768,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                50,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  59.5,
+                  83.5
+                ],
+                "cast": [
+                  59.5,
+                  83.5
+                ],
+                "blade": [
+                  16.5,
+                  46.5
+                ],
+                "muzzle": [
+                  59.5,
+                  83.5
+                ],
+                "feet": [
+                  50,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                896,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                50,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  99.5,
+                  79.5
+                ],
+                "cast": [
+                  99.5,
+                  79.5
+                ],
+                "blade": [
+                  108.5,
+                  54.5
+                ],
+                "muzzle": [
+                  99.5,
+                  79.5
+                ],
+                "feet": [
+                  50,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                1024,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                50,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  82.5,
+                  91.5
+                ],
+                "cast": [
+                  82.5,
+                  91.5
+                ],
+                "blade": [
+                  106.5,
+                  52.5
+                ],
+                "muzzle": [
+                  82.5,
+                  91.5
+                ],
+                "feet": [
+                  50,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                1152,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                50,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  82.5,
+                  92.5
+                ],
+                "cast": [
+                  82.5,
+                  92.5
+                ],
+                "blade": [
+                  103.5,
+                  52.5
+                ],
+                "muzzle": [
+                  82.5,
+                  92.5
+                ],
+                "feet": [
+                  50,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                1280,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                50,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  79.5,
+                  86.5
+                ],
+                "cast": [
+                  79.5,
+                  86.5
+                ],
+                "blade": [
+                  98.5,
+                  46.5
+                ],
+                "muzzle": [
+                  79.5,
+                  86.5
+                ],
+                "feet": [
+                  50,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                1408,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                50,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  87.5,
+                  72.5
+                ],
+                "cast": [
+                  87.5,
+                  72.5
+                ],
+                "blade": [
+                  64.5,
+                  55.5
+                ],
+                "muzzle": [
+                  87.5,
+                  72.5
+                ],
+                "feet": [
+                  50,
+                  120
+                ]
+              }
+            }
+          ],
+          "source": {
+            "provider": "Sprite Fusion",
+            "asset_id": "75c855e4-f29b-4c30-ae43-849a39ee7de4",
+            "request_id": "req_394a2055-0734-4a82-b42e-b24605e2286e",
+            "job": "hero:cinder_mage:cinder_advance",
+            "source_sha256": "6362accb0e9a7167786a5fa201f8db8485a0bd942b8e7ef37e5e3b2a178722b1",
+            "pose_asset_id": "113b005b-cbd6-4a19-a716-e0bb695d7deb"
+          },
+          "socket_source": "reviewed native rifle muzzle / casting palm tracks snapped to actual frame pixels"
+        },
+        "cinder_orb": {
+          "texture": "res://assets/sprite_fusion/animations/hero_cinder_mage_cinder_orb.png",
+          "fps": 8,
+          "loop": false,
+          "contact_frame": 6,
+          "reference_height": 80,
+          "frames": [
+            {
+              "rect": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                58,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  34.5,
+                  57.5
+                ],
+                "cast": [
+                  34.5,
+                  57.5
+                ],
+                "blade": [
+                  91.5,
+                  42.5
+                ],
+                "muzzle": [
+                  34.5,
+                  57.5
+                ],
+                "feet": [
+                  58,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                58,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  34.5,
+                  57.5
+                ],
+                "cast": [
+                  34.5,
+                  57.5
+                ],
+                "blade": [
+                  91.5,
+                  42.5
+                ],
+                "muzzle": [
+                  34.5,
+                  57.5
+                ],
+                "feet": [
+                  58,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                256,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                58,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  34.5,
+                  50.5
+                ],
+                "cast": [
+                  34.5,
+                  50.5
+                ],
+                "blade": [
+                  91.5,
+                  42.5
+                ],
+                "muzzle": [
+                  34.5,
+                  50.5
+                ],
+                "feet": [
+                  58,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                384,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                58,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  31.5,
+                  47.5
+                ],
+                "cast": [
+                  31.5,
+                  47.5
+                ],
+                "blade": [
+                  89.5,
+                  42.5
+                ],
+                "muzzle": [
+                  31.5,
+                  47.5
+                ],
+                "feet": [
+                  58,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                512,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                58,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  30.5,
+                  39.5
+                ],
+                "cast": [
+                  30.5,
+                  39.5
+                ],
+                "blade": [
+                  86.5,
+                  43.5
+                ],
+                "muzzle": [
+                  30.5,
+                  39.5
+                ],
+                "feet": [
+                  58,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                640,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                58,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  65.5,
+                  46.5
+                ],
+                "cast": [
+                  65.5,
+                  46.5
+                ],
+                "blade": [
+                  85.5,
+                  43.5
+                ],
+                "muzzle": [
+                  65.5,
+                  46.5
+                ],
+                "feet": [
+                  58,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                768,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                58,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  97.5,
+                  63.5
+                ],
+                "cast": [
+                  97.5,
+                  63.5
+                ],
+                "blade": [
+                  86.5,
+                  46.5
+                ],
+                "muzzle": [
+                  97.5,
+                  63.5
+                ],
+                "feet": [
+                  58,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                896,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                58,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  97.5,
+                  65.5
+                ],
+                "cast": [
+                  97.5,
+                  65.5
+                ],
+                "blade": [
+                  81.5,
+                  47.5
+                ],
+                "muzzle": [
+                  97.5,
+                  65.5
+                ],
+                "feet": [
+                  58,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                1024,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                58,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  93.5,
+                  65.5
+                ],
+                "cast": [
+                  93.5,
+                  65.5
+                ],
+                "blade": [
+                  81.5,
+                  47.5
+                ],
+                "muzzle": [
+                  93.5,
+                  65.5
+                ],
+                "feet": [
+                  58,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                1152,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                58,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  77.5,
+                  71.5
+                ],
+                "cast": [
+                  77.5,
+                  71.5
+                ],
+                "blade": [
+                  87.5,
+                  47.5
+                ],
+                "muzzle": [
+                  77.5,
+                  71.5
+                ],
+                "feet": [
+                  58,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                1280,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                58,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  49.5,
+                  67.5
+                ],
+                "cast": [
+                  49.5,
+                  67.5
+                ],
+                "blade": [
+                  84.5,
+                  47.5
+                ],
+                "muzzle": [
+                  49.5,
+                  67.5
+                ],
+                "feet": [
+                  58,
+                  120
+                ]
+              }
+            },
+            {
+              "rect": [
+                1408,
+                0,
+                128,
+                128
+              ],
+              "pivot": [
+                58,
+                120
+              ],
+              "sockets": {
+                "hand": [
+                  47.5,
+                  60.5
+                ],
+                "cast": [
+                  47.5,
+                  60.5
+                ],
+                "blade": [
+                  86.5,
+                  46.5
+                ],
+                "muzzle": [
+                  47.5,
+                  60.5
+                ],
+                "feet": [
+                  58,
+                  120
+                ]
+              }
+            }
+          ],
+          "source": {
+            "provider": "Sprite Fusion",
+            "asset_id": "aae883d2-75c5-4a87-8e2b-6de0ce50969a",
+            "request_id": "req_f6053667-22a2-4af5-9cb0-e57f73e2eb18",
+            "job": "hero:cinder_mage:cinder_orb",
+            "source_sha256": "e13d839bcdb87b0bf7008670fe67a03f8f8fde2eb90302f00c5a4c94fb57fbf5",
+            "pose_asset_id": "8246f833-53b6-41b1-b2d3-c88bb2b0d070"
+          },
+          "socket_source": "reviewed native rifle muzzle / casting palm tracks snapped to actual frame pixels"
         }
       },
       "source": {

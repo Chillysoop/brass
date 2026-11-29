@@ -1,0 +1,465 @@
+{
+  "date": "2026-11-28",
+  "baseline_build": "89010a3b0106c4db27436011d1ad2a2d8262d3fa",
+  "status": "complete",
+  "scope": "Starshot and Cinder Mage exclusive tile families, masteries, native action clips, original combat audio, pacing comparison and live UI playtesting. Includes the live-discovered reward action visibility fix.",
+  "constraints": [
+    "Map environmental work paused",
+    "12-class roster retained",
+    "Existing targeting retained without expansion",
+    "No previews, enemy tips or prescribed combos",
+    "Positive bonuses only",
+    "Primary and fixed secondary contacts at the exact tile right edge, including beat 12",
+    "Existing saves, owned tiles and old recruit-kit IDs retained"
+  ],
+  "implementation": {
+    "families": {
+      "starshot": [
+        "ricochet_round",
+        "comet_fan",
+        "slipstream_volley",
+        "killshot"
+      ],
+      "cinder_mage": [
+        "cinder_dash",
+        "ember_chain",
+        "furnace_orb",
+        "pyreheart"
+      ]
+    },
+    "forms": 72,
+    "forge_shape": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "deck_sizes": {
+      "starshot": 20,
+      "cinder_mage": 21
+    },
+    "masteries": {
+      "starshot": [
+        "starfall_cadence",
+        "crosswind_discipline"
+      ],
+      "cinder_mage": [
+        "ember_conduit",
+        "living_furnace"
+      ]
+    },
+    "recruit_kits": {
+      "starshot": "starfall",
+      "cinder_mage": "firebrand"
+    },
+    "art": "Eight original SVG tile icons and four new native Sprite Fusion body sheets, with anchored textured effects; existing native states are semantically unchanged.",
+    "audio": "23 original deterministic synthesized WAV instruments, separate saved mute/volume controls in the existing top-right menu, bounded voice mixing and actual-event playback.",
+    "timing": "Volley rounds, ricochets, fans, critical follow-ups and ignitions resolve at the tile endpoint. Burn damage proceeds on later beats. Only the opening round receives primary-hit bonuses and rolls criticals. Early kills stop extra rounds."
+  },
+  "integration_checks": {
+    "headless": "passed",
+    "gpu": "passed",
+    "forms": 72,
+    "viewports": [
+      "1280x800",
+      "856x535"
+    ],
+    "root_visual_inspection": [
+      "Compact four-choice Starshot mastery page",
+      "Compact four-choice Cinder Mage mastery page",
+      "Compact top-right sound menu",
+      "Four new native body-action gallery",
+      "Eight-root textured effect gallery"
+    ],
+    "coverage": [
+      "Full shared reward/hover text and correct total volley damage",
+      "Distinct owner badges and imported ability icons",
+      "Class-exclusive reward/shop pools",
+      "All upgrade paths and branch switching",
+      "Third-reward combine and single-tile rest advancement through Legendary",
+      "Legacy equipment and new pending recruit kit save/reload",
+      "Earned mastery gating and real fourth-choice buttons",
+      "Mute/volume controls remain open and fit the viewport"
+    ]
+  },
+  "ui_method": {
+    "knowledge": "Informed implementation test, not a blind first-time-player evaluation.",
+    "controls": "All live gameplay choices and combat through visible UI using computer-use skill.",
+    "progression": "Separate copy of earlier UI-earned Hard progression: 117 Marks, four mastered classes, only three class unlocks, no stat meta upgrades. Cinder Mage unlocked through the UI for 12 Marks before the new run; no mastery selected for any party member.",
+    "randomness": "No forced seeds, offers, stats, wins or advancement.",
+    "user_saves": "Untouched.",
+    "appdata": "C:/Users/conne/AppData/Local/Temp/brass-stellar-live-9ebee5a0085340099aa2c4e91a8bc06d"
+  },
+  "ui_attempts": [
+    {
+      "region": "Brass Frontier",
+      "difficulty": "Hard",
+      "seed": 628829712,
+      "result": "Victory: all three acts cleared and Iron Regent defeated",
+      "party": [
+        "Starshot",
+        "Cinder Mage",
+        "Bulwark"
+      ],
+      "final_hp": {
+        "starshot": 100,
+        "cinder_mage": 100,
+        "bulwark": 73
+      },
+      "final_gold": 27,
+      "marks_earned": 52,
+      "marks_after_run": 157,
+      "selected_masteries": [],
+      "stat_meta_upgrades": [],
+      "starting_relic": "Pocket Bell",
+      "starting_tile": "Parallax Shot",
+      "battles_completed": 14,
+      "act_1": {
+        "route": [
+          "Gate Trial",
+          "Piston Guard",
+          "Dust Patrol",
+          "Tempered Guard elite",
+          "Roadside Shop",
+          "Rest forge",
+          "Tollkeeper"
+        ],
+        "boss_result": "Victory; Starshot 72 HP",
+        "relics_acquired": [
+          "Flurry Spindle",
+          "Riposte Charm",
+          "Bastion Medal"
+        ],
+        "rest_upgrade": "Parallax Shot to Rangefinder Shot",
+        "boss_tile": "Daybreak Shot",
+        "recruit": "Cinder Mage",
+        "recruit_kit": "Firebrand"
+      },
+      "act_2": {
+        "route": [
+          "Upper Gate Patrol",
+          "Scrap Brigade",
+          "Gate Watch",
+          "Tempered Guard elite",
+          "Roadside Shop",
+          "Rest forge",
+          "Repairmaster"
+        ],
+        "boss_result": "Victory; Starshot 100 HP, Cinder Mage fallen at 0 HP",
+        "relic_acquired": "Guard Relay",
+        "reward_combine": "Three Plate-Skipping Round Uncommons combined to Lucky Bank Shot Rare",
+        "rest_upgrade": "Pyreheart Common to Pyreheart Shelter Uncommon without duplicates",
+        "shop_purchase": "Cinder Dash Common for 21 gold; Purchased stock remained visible",
+        "boss_tiles": [
+          "Daybreak Shot",
+          "Recovery Ward"
+        ],
+        "recruit": "Bulwark",
+        "recruit_kit": "Heavy Weapons"
+      },
+      "act_3": {
+        "route": [
+          "Regent's Outer Guard",
+          "Relay Duel",
+          "Relay Market",
+          "Dust Patrol",
+          "Roadside Shop",
+          "Lantern Camp heal",
+          "Iron Regent"
+        ],
+        "recovery": "Relay Market Recover revived Cinder Mage from 0 to 15 HP for 12 gold. Party healing raised her to 49 after Dust Patrol; another shop Recover to 64, rest to 94, final combat to 100.",
+        "reward_combines": [
+          "Third Cinder Dash plus equipped and stored copies to Cinder Shelter Uncommon",
+          "Third Field Clinic for Bulwark to Chorus Clinic Legendary, preserving Starshot's equipped Field Clinic"
+        ],
+        "new_tiles_equipped": [
+          "Sheltered Aim",
+          "Slipstream Volley"
+        ],
+        "shop_relic": "Mercy Seal",
+        "boss_speed": "1x; preceding encounters mostly 3x",
+        "final_trophies": {
+          "starshot": "Four-Round Slipstream",
+          "cinder_mage": "Meteor Seal",
+          "bulwark": "Skybreaker"
+        },
+        "earned_masteries_visible_on_result": [
+          "Starshot",
+          "Cinder Mage",
+          "Bulwark"
+        ]
+      },
+      "new_families_acquired": [
+        "Ricochet Round",
+        "Slipstream Volley",
+        "Killshot",
+        "Cinder Dash",
+        "Ember Chain",
+        "Furnace Orb",
+        "Pyreheart"
+      ],
+      "new_families_equipped_in_live_combat": [
+        "Ricochet Round",
+        "Slipstream Volley",
+        "Killshot",
+        "Cinder Dash",
+        "Ember Chain",
+        "Pyreheart"
+      ],
+      "coverage_limits": "Comet Fan was not acquired. Furnace Orb was stored but not equipped. All eight roots and all 72 forms have separate mechanics/GPU fixture coverage.",
+      "ui_checks": [
+        "Click-to-equip and fallback to storage; drag rewards to replace covered tiles",
+        "Sequence slide insertion, exact-width swaps, storage repacking, and storage-to-sequence exchanges",
+        "Rest forge uses empty arena and upgrades a single owned tile",
+        "New-family reward combines save and advance to the next party reward",
+        "Save and title then Continue retained recruited party, kit, layout, health and gold",
+        "Combat volume changed from 55 to 40 percent, menu remained open, setting persisted after title",
+        "Three hero lanes, fallen state, shop revival and all three final trophy picks",
+        "Victory result showed all three new mastery unlocks and banked 52 Marks"
+      ],
+      "live_engine_log": "Godot/NVIDIA startup only; no errors or warnings",
+      "process_closed_after_result": true
+    }
+  ],
+  "evidence": {
+    "integration": "C:/Users/conne/AppData/Local/Temp/brass-stellar-integration-0fbb27e446564c5bb69af486976d694a",
+    "model_comparison": "C:/Users/conne/AppData/Local/Temp/brass-stellar-baseline-054ff90e97cd495288faf0df5da65062",
+    "native_visuals": "C:/Users/conne/AppData/Local/Temp/brass-stellar-cinder-native-20261128",
+    "audio": "C:/Users/conne/AppData/Local/Temp/brass-audio-proof-20261128",
+    "broad_regression": "C:/Users/conne/AppData/Local/Temp/brass-stellar-cinder-regression-dbf57975093c4cc8b7331256a0610fe7",
+    "final_resolution": "C:/Users/conne/AppData/Local/Temp/brass-stellar-cinder-regression-dbf57975093c4cc8b7331256a0610fe7/final-resolution.json",
+    "packed_runtime": "C:/Users/conne/AppData/Local/Temp/brass-stellar-cinder-finalpack-b4fc1693d692407bb29a2910b475e34f",
+    "targeted_mechanics": "C:/Users/conne/AppData/Local/Temp/brass-stellar-cinder-targeted-f4da6ef8c6db4f32bd016702c27438f4",
+    "packed_runtime_before_reward_fix": "C:/Users/conne/AppData/Local/Temp/brass-stellar-cinder-candidate-e5c3f485b961426d90b544064240ce49",
+    "reward_ui_gpu": "C:/Users/conne/AppData/Local/Temp/brass-hud-reward_shop_layout_test-c2029e9d07724bcab660e80fc2ba45b9",
+    "reward_ui_interaction": "C:/Users/conne/AppData/Local/Temp/brass-hud-reward_interaction_test-0cbb82d5c45042209bc07cfdbb941ed1"
+  },
+  "model_audits": {
+    "attempts": 192,
+    "comparison": {
+      "baseline": {
+        "medium": {
+          "starshot": {
+            "wins": 14,
+            "attempts": 16,
+            "repairmaster_fights": 2,
+            "repairmaster_wins": 2,
+            "repairmaster_median_ticks": 745.5,
+            "new_family_picks": 0,
+            "paired_different_final_families": 8
+          },
+          "cinder_mage": {
+            "wins": 12,
+            "attempts": 16,
+            "repairmaster_fights": 2,
+            "repairmaster_wins": 1,
+            "repairmaster_median_ticks": 1015.0,
+            "new_family_picks": 0,
+            "paired_different_final_families": 7
+          },
+          "warden": {
+            "wins": 15,
+            "attempts": 16,
+            "repairmaster_fights": 2,
+            "repairmaster_wins": 2,
+            "repairmaster_median_ticks": 1533.0,
+            "new_family_picks": 0,
+            "paired_different_final_families": 8
+          }
+        },
+        "hard": {
+          "starshot": {
+            "wins": 5,
+            "attempts": 16,
+            "repairmaster_fights": 2,
+            "repairmaster_wins": 1,
+            "repairmaster_median_ticks": 1087.5,
+            "new_family_picks": 0,
+            "paired_different_final_families": 8
+          },
+          "cinder_mage": {
+            "wins": 2,
+            "attempts": 16,
+            "repairmaster_fights": 1,
+            "repairmaster_wins": 0,
+            "repairmaster_median_ticks": 642,
+            "new_family_picks": 0,
+            "paired_different_final_families": 7
+          },
+          "warden": {
+            "wins": 8,
+            "attempts": 16,
+            "repairmaster_fights": 2,
+            "repairmaster_wins": 2,
+            "repairmaster_median_ticks": 2205.0,
+            "new_family_picks": 0,
+            "paired_different_final_families": 7
+          }
+        }
+      },
+      "candidate": {
+        "medium": {
+          "starshot": {
+            "wins": 14,
+            "attempts": 16,
+            "repairmaster_fights": 2,
+            "repairmaster_wins": 2,
+            "repairmaster_median_ticks": 840.0,
+            "new_family_picks": 25,
+            "paired_different_final_families": 8
+          },
+          "cinder_mage": {
+            "wins": 9,
+            "attempts": 16,
+            "repairmaster_fights": 2,
+            "repairmaster_wins": 1,
+            "repairmaster_median_ticks": 1015.0,
+            "new_family_picks": 9,
+            "paired_different_final_families": 7
+          },
+          "warden": {
+            "wins": 15,
+            "attempts": 16,
+            "repairmaster_fights": 2,
+            "repairmaster_wins": 2,
+            "repairmaster_median_ticks": 1533.0,
+            "new_family_picks": 0,
+            "paired_different_final_families": 8
+          }
+        },
+        "hard": {
+          "starshot": {
+            "wins": 3,
+            "attempts": 16,
+            "repairmaster_fights": 2,
+            "repairmaster_wins": 1,
+            "repairmaster_median_ticks": 906.5,
+            "new_family_picks": 30,
+            "paired_different_final_families": 8
+          },
+          "cinder_mage": {
+            "wins": 2,
+            "attempts": 16,
+            "repairmaster_fights": 1,
+            "repairmaster_wins": 0,
+            "repairmaster_median_ticks": 642,
+            "new_family_picks": 24,
+            "paired_different_final_families": 7
+          },
+          "warden": {
+            "wins": 8,
+            "attempts": 16,
+            "repairmaster_fights": 2,
+            "repairmaster_wins": 2,
+            "repairmaster_median_ticks": 2205.0,
+            "new_family_picks": 0,
+            "paired_different_final_families": 7
+          }
+        }
+      }
+    },
+    "method": "Unchanged heuristic bot; three classes, eight seeds, two policies each; same seeds on baseline and candidate, Medium and Hard through final boss; legal upgrade rules and no stat meta or selected masteries. New mechanics are not fully valued by its primary-damage scoring. These are stability, draft-availability and comparative pacing observations, not a human balance verdict.",
+    "repairmaster_review": "No automatic balance change: one boss seed in this limited model sample, finite repair charges, interruptible healing, and losses concentrated in attrited builds without sustain. Zero/low misses do not establish a boss timing bug. Medium candidate Cinder wins were 9/16 versus baseline 12/16; Hard Starshot 3/16 versus 5/16. Unchanged damage-first policies under-value the new mechanics; retain these outcomes as follow-up pacing evidence."
+  },
+  "validation": {
+    "regression_suites": 81,
+    "passed": 81,
+    "engine_errors": 0,
+    "warnings_or_leaks": 0,
+    "initial_results": {
+      "passed": 76,
+      "stale_fixture_failures": 3,
+      "timeouts": 2
+    },
+    "resolution": "Updated stale starter-kit/catalog fixtures, including choosing a kit actually offered by the seeded draft. No progression rules changed. Both timeout suites passed on serial reruns with unchanged assertions; forge presentation used fixed-fps 600 and disabled rendering for all 3099 full-text cases.",
+    "targeted_mechanics_suites": 10,
+    "visuals": {
+      "new_forms": 72,
+      "all_tiles": 1033,
+      "visual_roots": 161,
+      "actors": 104,
+      "animated_states": 104,
+      "distinct_motion_textures": 102,
+      "new_native_sheets": 4,
+      "source_frames_reviewed": 48,
+      "primary_runtime_frames": 44,
+      "derived_two_round_volley_frames": 10,
+      "sprite_fusion_credits_used": 120,
+      "credits_remaining_after_generation": 3408,
+      "gpu_checks": "All new forms at 1x, 3x and beat-12 endpoints; actual 1/2/3 volley contacts; all 1033 tiles contact and miss at 26px/55px; all 44 new anchors."
+    },
+    "audio": {
+      "original_synthesized_assets": 23,
+      "voice_cap": 10,
+      "default_volume_percent": 55,
+      "stress_volume_percent": 100,
+      "measured_runtime_peak": 0.3236,
+      "measured_runtime_rms": 0.0328,
+      "dropped_frames": 0,
+      "method": "Real AudioServer capture of a three-hero 3x fight plus worst-case numerical mixing; event checks on 72 new forms and six legacy families. Not a human listening review."
+    },
+    "packed_runtime": {
+      "passed": true,
+      "pack_bytes": 56521708,
+      "isolated_cwd_and_appdata": true,
+      "source_fallback": false,
+      "coverage": "1033 tiles, 72 new forms, 144 normal/beat-12 contacts, native sheets/anchors/short variant, eight SVG icons, old mastery IDs, 23 audio assets and title/menu controls. Old recruit-kit IDs are covered by integration tests, not explicit packed assertions.",
+      "export_stderr_bytes": 0,
+      "verify_stderr_bytes": 0,
+      "after_final_reward_ui_fix": true
+    },
+    "independent_read_only_review": "No concrete release-blocking findings in simulation, secondary-hit isolation, mastery timing, animation/audio events, catalogs, saves or recruit kits.",
+    "reward_ui_followup": {
+      "passed_suites": [
+        "reward_shop_layout_test",
+        "reward_interaction_test",
+        "party_reward_test",
+        "arena_checkpoint_test",
+        "hud_reward_drawer_test"
+      ],
+      "viewports": [
+        "2560x1440",
+        "1280x800",
+        "856x565",
+        "856x535"
+      ],
+      "stress": "One to three heroes, longest complete Legendary descriptions, full storage and timeline, twelve one-width targeting tiles, and four pending Combine prompts.",
+      "real_click_checks": "Failed placement shows adjacent-space feedback; reroll spends gold and doubles the next price; Skip pays gold and advances without discarding.",
+      "root_visual_inspection": [
+        "visible-reward-actions-1440p.png",
+        "full-storage-long-choice-feedback-compact.png"
+      ],
+      "readability_limit": "Normal compact dense descriptions use 12px; exceptionally long descriptions in an arena shorter than 370px use an 11px floor. Full text and existing controls remain visible.",
+      "independent_review": "No concrete findings; existing callbacks, affordability, save-error precedence and checkpoints preserved."
+    }
+  },
+  "findings": [
+    {
+      "severity": "usability",
+      "status": "fixed_and_verified",
+      "finding": "Skip for gold, paid reroll and failed-placement notice were hidden inside the closed utility menu on reward screens.",
+      "change": "Dedicated visible strip immediately below reward cards; inline adjacent-space feedback. Full storage must allow Skip without discarding."
+    },
+    {
+      "severity": "observation",
+      "status": "retained_spatial_rule",
+      "finding": "At 18/24 storage use, a 5-wide tile could not fit because six free cells were split 2+4. Three legal drags repacked storage and allowed Sheltered Aim; wide tiles remain single unbroken blocks."
+    },
+    {
+      "severity": "follow_up",
+      "status": "no_balance_change",
+      "finding": "Repairmaster caused a Cinder Mage casualty while Iron Regent and some later regular encounters were less taxing for this Guard/healing build. One informed run does not establish general boss balance."
+    },
+    {
+      "severity": "follow_up",
+      "status": "recorded",
+      "finding": "At 3x, many simultaneous Guard and damage numbers can crowd the center of three-hero combat. Effects and actual outcomes remained readable at 1x; no new visual suppression introduced in this batch."
+    }
+  ],
+  "release": {
+    "channel": "GitHub main and the existing single auto-updating desktop launcher",
+    "user_saves": "Preserved",
+    "map_environmental_work": "Paused"
+  }
+}

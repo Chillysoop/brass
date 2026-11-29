@@ -89,7 +89,11 @@ func _check_kit_catalog() -> void:
 		var kits := RecruitLoadouts.choices(hero)
 		var ids := kits.map(func(kit: Dictionary): return kit.id)
 		var expected := ["assault", "support", "specialty", "ronin"] if hero == "duelist" else ["assault", "support", "specialty"]
-		_check(ids == expected, "%s preserves its stable kit IDs and only Duelist adds a fourth choice." % hero)
+		if hero == "starshot":
+			expected.append("starfall")
+		elif hero == "cinder_mage":
+			expected.append("firebrand")
+		_check(ids == expected, "%s preserves its stable kit IDs alongside its added archetype choice." % hero)
 	var duelist := RecruitLoadouts.choices("duelist")
 	_check(duelist[0].tiles == ["jab", "finishing_cut"] and duelist[1].tiles == ["shield_tap", "jab"]
 		and duelist[2].tiles == ["pinpoint_lunge", "vanishing_cut"], "All three existing Duelist kit sequences stay intact.")

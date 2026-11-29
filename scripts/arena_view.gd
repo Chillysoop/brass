@@ -8,6 +8,7 @@ const HeroChoreography = preload("res://scripts/hero_attack_choreography.gd")
 const EnemyChoreography = preload("res://scripts/enemy_attack_choreography.gd")
 const CombatSpritePose = preload("res://scripts/combat_sprite_pose.gd")
 const CombatSpriteSheet = preload("res://scripts/combat_sprite_sheet.gd")
+const CombatAudio = preload("res://scripts/combat_audio.gd")
 const WORLD_SIZE := Vector2(1000.0, 520.0)
 const MAX_CASTS := 48
 const MAX_COMBAT_NUMBERS := 64
@@ -218,6 +219,11 @@ var _hero_profiles: Dictionary = {}
 var _enemy_profiles: Dictionary = {}
 var _attack_rate := 1.0
 var _animation_time := 0.0
+var _combat_audio := CombatAudio.new()
+
+
+func _init() -> void:
+	add_child(_combat_audio)
 
 
 func _ready() -> void:
@@ -238,6 +244,7 @@ func _ready() -> void:
 
 
 func reset_view(units_data: Array, lanes: Array = [], reinforcement: Dictionary = {}) -> void:
+	_combat_audio.reset()
 	units = units_data
 	combat_tick = 0
 	_reinforcement_warning = reinforcement
@@ -295,6 +302,11 @@ func present(units_data: Array, events: Array, tick := 0, attack_cues: Array = [
 				_windups[unit.id] = Vector2i(started, finish)
 	for cue: Dictionary in attack_cues:
 		var profile := _hero_profile(cue.tile) if cue.kind == "hero_cast" else _enemy_profile(cue.tile, cue.get("attack", {}))
+		if profile.has("stellar_cinder_root") and cue.has("volley_hits_landed"):
+			profile = profile.duplicate()
+			var stellar_recipe: Dictionary = profile.tile_animation.duplicate()
+			stellar_recipe["stellar_hits"] = maxi(0, int(cue.volley_hits_landed))
+			profile["tile_animation"] = stellar_recipe
 		if profile.has("ronin_root") and cue.has("slash_hits_landed"):
 			# Keep the cached authored card unchanged. A defeated target can stop a
 			# burst early, so its cosmetic cut wakes follow only actual contacts.
@@ -370,10 +382,13 @@ func present(units_data: Array, events: Array, tick := 0, attack_cues: Array = [
 					effect["slam_radius"] = _dock_sweep_radius(unit)
 					break
 		_effects.append(effect)
+	_combat_audio.set_paused(playback_paused)
+	_combat_audio.present(units_data, events, attack_cues, tick, _hero_clips)
 	queue_redraw()
 
 
 func _process(delta: float) -> void:
+	_combat_audio.set_paused(playback_paused)
 	if playback_paused:
 		return
 	_animation_time += delta

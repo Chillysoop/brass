@@ -874,7 +874,11 @@ func _reward() -> void:
 		wrapping = _scrolling_card_rows()
 	else:
 		cards = _cards_row()
+		cards.name = "RewardChoices"
+		if _battle_overlay:
+			cards.size_flags_vertical = SIZE_SHRINK_BEGIN
 	var notice := _notice()
+	notice.name = "RewardNotice"
 	for index in range(offers.size()):
 		if wrapping != null and index % 3 == 0:
 			cards = _cards_row(wrapping)
@@ -890,20 +894,27 @@ func _reward() -> void:
 		_enable_reward_card_click(card, select_tile)
 		if place_by_drag:
 			_enable_reward_card_drag(card, id, select_tile)
-	if not _battle_overlay:
-		_layout.add_child(notice)
-	var actions := _footer_actions()
+	var resolution := VBoxContainer.new()
+	resolution.name = "RewardResolution"
+	resolution.add_theme_constant_override("separation", 5)
+	_layout.add_child(resolution)
+	var actions := HBoxContainer.new()
+	actions.name = "RewardActions"
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	actions.add_theme_constant_override("separation", 12)
+	resolution.add_child(actions)
 	if _battle_overlay:
 		notice.text = ""
-		notice.autowrap_mode = TextServer.AUTOWRAP_OFF
-		notice.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		notice.size_flags_horizontal = SIZE_EXPAND_FILL
-		actions.add_child(notice)
+		notice.hide()
+	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	resolution.add_child(notice)
 	if not final_boss and not place_by_drag:
-		actions.add_child(_button("Manage tiles", func(): _host.run_show_arena()))
+		_footer_actions().add_child(_button("Manage tiles", func(): _host.run_show_arena()))
 	var bonus: int = _run.reward_skip_gold()
 	var skip := _coin_button("Skip", "+%d" % bonus, func(): _claim_reward("skip", notice)) if bonus > 0 else _button("Skip reward", func(): _claim_reward("skip", notice))
 	skip.name = "SkipReward"
+	skip.custom_minimum_size.x = 132
+	skip.tooltip_text = "Pass on this tile reward and gain %d gold." % bonus if bonus > 0 else "Pass on this tile reward."
 	if bonus == 0 and not final_boss and _run.reward_count() > 1:
 		skip.tooltip_text = "The gold bonus is paid once per fight."
 	actions.add_child(skip)
@@ -911,11 +922,17 @@ func _reward() -> void:
 	if price > 0:
 		var reroll := _coin_button("Reroll", str(price), func(): _reroll_reward(notice))
 		reroll.name = "RerollReward"
+		reroll.custom_minimum_size.x = 132
 		reroll.disabled = int(_run.data.gold) < price
 		reroll.tooltip_text = "The price doubles each time you reroll in this act."
 		if _run.reward_reroll_prefers_copy():
 			reroll.tooltip_text = "This reroll favors a tile you already own. " + reroll.tooltip_text
 		actions.add_child(reroll)
+	if _battle_overlay:
+		var space := Control.new()
+		space.mouse_filter = MOUSE_FILTER_IGNORE
+		space.size_flags_vertical = SIZE_EXPAND_FILL
+		_layout.add_child(space)
 
 
 func _add_reward_copy_pips(header: HBoxContainer, action: Button, id: String) -> void:
@@ -1033,6 +1050,7 @@ func _reward_owner(lane: int, party: Array) -> String:
 
 func _reward_heading(title: String, milestone: String, hero_id: String) -> void:
 	var row := HBoxContainer.new()
+	row.name = "RewardHeading"
 	row.add_theme_constant_override("separation", 13)
 	_layout.add_child(row)
 	var art := GameIcons.hero_art(hero_id)
@@ -1303,9 +1321,10 @@ func _claim_reward(id: String, notice: Label) -> void:
 	if _host.run_claim_reward(id):
 		_host.run_return()
 	else:
-		notice.text = _run.save_error if not _run.save_error.is_empty() else "No room. Move or discard a tile in storage and choose again."
-		notice.show()
-		notice.tooltip_text = notice.text
+		var width: int = ArenaSim.TILES.get(id, {}).get("width", 1)
+		notice.text = _run.save_error if not _run.save_error.is_empty() else "Needs %d adjacent empty spaces in a timeline or storage row. Rearrange tiles or Skip." % width
+		notice.add_theme_color_override("font_color", RUST)
+		_show_reward_notice(notice)
 
 
 func _reroll_reward(notice: Label) -> void:
@@ -1313,7 +1332,20 @@ func _reroll_reward(notice: Label) -> void:
 		_host.run_return()
 	else:
 		notice.text = _run.save_error if not _run.save_error.is_empty() else "No new selection is available for this reward."
-		notice.tooltip_text = notice.text
+		_show_reward_notice(notice)
+
+
+func _show_reward_notice(notice: Label) -> void:
+	if _battle_overlay:
+		var heading := _layout.find_child("RewardHeading", true, false) as Control
+		if heading != null:
+			if notice.get_parent() != _layout:
+				notice.reparent(_layout, false)
+			_layout.move_child(notice, heading.get_index())
+			heading.hide()
+		notice.add_theme_font_size_override("font_size", 14)
+	notice.show()
+	notice.tooltip_text = notice.text
 
 
 func _shop() -> void:
@@ -1926,9 +1958,10 @@ func _add_tile_header(card: VBoxContainer, id: String, spec: Dictionary, owner :
 func _style_tile_choice(card: VBoxContainer, id: String, compact: bool, hover_preview := false) -> void:
 	var panel := card.get_parent() as PanelContainer
 	var spec: Dictionary = ArenaSim.TILES[id]
+	var frame_margin := 5 if compact else 15
 	panel.name = "TileChoice_" + id
 	panel.set_meta("grounded_tile_choice", true)
-	panel.add_theme_stylebox_override("panel", _tile_card_frame(spec, false, 6 if compact else 15))
+	panel.add_theme_stylebox_override("panel", _tile_card_frame(spec, false, frame_margin))
 	panel.size_flags_vertical = SIZE_SHRINK_BEGIN
 	var choice_row := panel.get_parent() as HBoxContainer
 	if choice_row != null and not choice_row.has_meta("equal_tile_widths"):
@@ -1965,7 +1998,7 @@ func _style_tile_choice(card: VBoxContainer, id: String, compact: bool, hover_pr
 	card.move_child(identity, 1)
 	var art := TileChoiceArt.new()
 	art.name = "TileChoiceArtwork"
-	var art_height := 48 if hover_preview else (28 if compact else 58)
+	var art_height := 48 if hover_preview else (24 if compact else 58)
 	art.configure(GameIcons.icon(GameIcons.tile(id, spec)), GameIcons.rarity(spec), art_height)
 	art.custom_minimum_size = Vector2.ONE * art_height
 	identity.add_child(art)
@@ -1987,8 +2020,10 @@ func _style_tile_choice(card: VBoxContainer, id: String, compact: bool, hover_pr
 		details.size_flags_vertical = SIZE_SHRINK_BEGIN
 		var fit_copy := func():
 			var dense := compact and not hover_preview and size.x < 1000 and str(spec.description).length() > 380
-			details.add_theme_font_size_override("normal_font_size", 13 if dense else (14 if compact else 15))
-			details.add_theme_constant_override("line_separation", -3 if dense else 0)
+			var cramped := dense and size.y < 370
+			var points := (11 if cramped else 12) if dense else (14 if compact else 15)
+			details.add_theme_font_size_override("normal_font_size", points)
+			details.add_theme_constant_override("line_separation", -5 if cramped else (-3 if dense else 0))
 		_responsive(fit_copy, details)
 	var stats := card.find_child("TileStats", true, false) as HBoxContainer
 	if stats != null:
@@ -2016,7 +2051,7 @@ func _style_tile_choice(card: VBoxContainer, id: String, compact: bool, hover_pr
 		panel.move_child(action, 0)
 		var highlight := func(active: bool):
 			art.highlight(active)
-			panel.add_theme_stylebox_override("panel", _tile_card_frame(spec, active, 6 if compact else 15))
+			panel.add_theme_stylebox_override("panel", _tile_card_frame(spec, active, frame_margin))
 		panel.mouse_entered.connect(func(): highlight.call(true))
 		panel.mouse_exited.connect(func(): highlight.call(false))
 		action.focus_entered.connect(func(): highlight.call(true))

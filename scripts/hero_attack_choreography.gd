@@ -12,6 +12,14 @@ const RONIN_ACTION_CLIPS := {
 	"windstep_cut": "ronin_quick", "counterdraw": "ronin_counter", "still_moon": "ronin_draw",
 	"petal_storm": "ronin_flurry", "moonfall": "ronin_heavy",
 }
+const STELLAR_CINDER_STYLES := {
+	"ricochet_round": "shot", "comet_fan": "shot", "slipstream_volley": "shot", "killshot": "shot",
+	"cinder_dash": "dash", "ember_chain": "bolt", "furnace_orb": "burst", "pyreheart": "burst",
+}
+const STELLAR_CINDER_CLIPS := {
+	"ricochet_round": "attack_ranged", "comet_fan": "attack_ranged", "slipstream_volley": "stellar_volley", "killshot": "stellar_aim",
+	"cinder_dash": "cinder_advance", "ember_chain": "attack_cast", "furnace_orb": "cinder_orb", "pyreheart": "cinder_orb",
+}
 const PALETTES := {
 	"slash": [Color("#eed9ad"), Color("#fff8df")],
 	"thrust": [Color("#e9dcaa"), Color("#fffbe8")],
@@ -32,6 +40,10 @@ const PALETTES := {
 
 # Keep the familiar family readable while giving recognizable equipment its own accent.
 const MOTIF_COLORS := {
+	"ricochet_round": Color("#e4c17b"), "comet_fan": Color("#a8d8ff"),
+	"slipstream_volley": Color("#a5eee2"), "killshot": Color("#f4d99a"),
+	"cinder_dash": Color("#f28e4c"), "ember_chain": Color("#f5b74e"),
+	"furnace_orb": Color("#ff8b45"), "pyreheart": Color("#ffdf8f"),
 	"bash": Color("#e7c382"), "slam": Color("#e88e52"), "shockwave": Color("#f3c556"),
 	"fault_line": Color("#f49a67"), "skybreaker": Color("#eebc8d"),
 	"dawn_bastion": Color("#f5bf5c"), "sunwall": Color("#edcb7c"), "event_horizon": Color("#aa86e5"),
@@ -89,6 +101,8 @@ const SIGNATURE_EFFECTS := {
 # Select reviewed native body clips independently of the contact effect family.
 # A heavy protective rush still emits a dash wake, without borrowing a quick jab pose.
 const AUTHORED_ACTION_FAMILIES := {
+	"ricochet_round": "attack_ranged", "comet_fan": "attack_ranged", "slipstream_volley": "attack_mobility", "killshot": "attack_ranged",
+	"cinder_dash": "attack_mobility", "ember_chain": "attack_cast", "furnace_orb": "attack_cast", "pyreheart": "attack_cast",
 	"rivet_rebuke": "attack_quick", "shieldwheel": "attack_heavy", "gatecrash": "attack_heavy", "oathstrike": "attack_guard",
 	"shelter_blow": "attack_guard", "bastion_pulse": "attack_guard", "guardian_hook": "attack_guard", "citadel_step": "attack_heavy",
 	"running_lance": "attack_quick", "vaulting_spear": "attack_heavy", "turning_spear": "attack_quick", "banner_pierce": "attack_heavy",
@@ -134,6 +148,11 @@ static func profile(id: String, tile: Dictionary) -> Dictionary:
 	if AUTHORED_ACTION_FAMILIES.has(base_id):
 		result["action_family"] = AUTHORED_ACTION_FAMILIES[base_id]
 	result["tile_animation"] = TileAnimation.recipe(id, tile, result)
+	if STELLAR_CINDER_STYLES.has(base_id):
+		result["stellar_cinder_root"] = base_id
+		result["action_clip"] = STELLAR_CINDER_CLIPS[base_id]
+		result.tile_animation["stellar_cinder_root"] = base_id
+		result.tile_animation["stellar_hits"] = clampi(int(tile.get("volley_hits", 1)), 1, 6)
 	if RONIN_STYLES.has(base_id):
 		# This tag selects textured steel blade art instead of the shared blue slash
 		# or blunt impact foundation. It never schedules a combat hit.
@@ -145,6 +164,8 @@ static func profile(id: String, tile: Dictionary) -> Dictionary:
 
 
 static func _sprite_fusion(base_id: String, tile: Dictionary, style: String) -> String:
+	if base_id in ["cinder_dash", "ember_chain", "furnace_orb", "pyreheart"]:
+		return "fire"
 	if RONIN_STYLES.has(base_id):
 		# Retain the established short slash lifetime; the tagged renderer owns art.
 		return "slash"
@@ -176,6 +197,8 @@ static func _sprite_fusion(base_id: String, tile: Dictionary, style: String) -> 
 
 
 static func _style(base_id: String, tile: Dictionary) -> String:
+	if STELLAR_CINDER_STYLES.has(base_id):
+		return STELLAR_CINDER_STYLES[base_id]
 	if RONIN_STYLES.has(base_id):
 		return RONIN_STYLES[base_id]
 	if int(tile.get("damage", 0)) <= 0:

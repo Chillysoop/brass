@@ -3,7 +3,12 @@ extends RefCounted
 const MANIFEST := "res://assets/sprite_fusion/manifest.json"
 const STATES := ["idle", "run", "backpedal", "strafe", "sprint", "dash", "recover", "attack", "attack_quick",
 	"attack_heavy", "attack_ranged", "attack_cast", "attack_guard", "attack_mobility", "block", "hit", "death",
-	"ronin_quick", "ronin_flurry", "ronin_flurry_short", "ronin_heavy", "ronin_counter", "ronin_draw", "ronin_ready"]
+	"ronin_quick", "ronin_flurry", "ronin_flurry_short", "ronin_heavy", "ronin_counter", "ronin_draw", "ronin_ready",
+	"stellar_volley", "stellar_volley_short", "stellar_aim", "cinder_advance", "cinder_orb"]
+const STELLAR_CINDER_NATIVE := {
+	"starshot": {"slipstream_volley": "stellar_volley", "killshot": "stellar_aim"},
+	"cinder_mage": {"cinder_dash": "cinder_advance", "furnace_orb": "cinder_orb", "pyreheart": "cinder_orb"},
+}
 const RONIN_ACTION_CLIPS := ["ronin_quick", "ronin_flurry", "ronin_flurry_short", "ronin_heavy", "ronin_counter", "ronin_draw"]
 const RONIN_ROOTS := ["reed_cut", "crossed_steel", "crescent_cut", "windstep_cut", "counterdraw", "still_moon", "petal_storm", "moonfall"]
 const SOCKETS := ["hand", "blade", "muzzle", "cast", "feet"]
@@ -146,6 +151,18 @@ static func action_family(profile: Dictionary, identity := "") -> String:
 
 
 func action_for(profile: Dictionary, identity := "") -> String:
+	var native_map: Dictionary = STELLAR_CINDER_NATIVE.get(identity, {})
+	var native: String = native_map.get(profile.get("stellar_cinder_root", ""), "")
+	if not native.is_empty() and profile.get("action_clip", "") == native and is_animated(native):
+		if native == "stellar_volley":
+			var rounds := int(profile.get("tile_animation", {}).get("stellar_hits", 3))
+			if rounds <= 1:
+				var single: String = _record.get("action_families", {}).get("attack_ranged", "attack")
+				if is_animated(single):
+					return single
+			if rounds <= 2 and is_animated("stellar_volley_short"):
+				return "stellar_volley_short"
+		return native
 	# A sword-school tile may select a reviewed native katana clip without
 	# replacing the Duelist's ordinary rapier actions or another hero's body art.
 	var specific: String = profile.get("action_clip", "")

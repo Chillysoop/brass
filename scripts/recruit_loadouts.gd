@@ -62,12 +62,16 @@ const OPTIONS := {
 		"support": {"label": "Covering Fire", "description": "Protect the most injured hero, then fire at range.", "companion": "cover"},
 		"specialty": {"label": "Long Sight", "description": "Backstep after firing and land more critical hits at long range.",
 			"tiles": ["backdraft_bolt", "parallax_shot"]},
+		"starfall": {"label": "Starfall", "description": "Bounce a round between enemies, then fire a volley on the move.",
+			"tiles": ["ricochet_round", "slipstream_volley"]},
 	},
 	"cinder_mage": {
 		"assault": {"label": "Powder Kegs", "description": "Use two blasts to hit several enemies at once.", "companion": "furnace_burst"},
 		"support": {"label": "Signal Fire", "description": "Mark a target so the next hit deals extra damage.", "companion": "signal_flare"},
 		"specialty": {"label": "Wildfire", "description": "Knock foes back and spread Burn from a burning target.",
 			"tiles": ["cinder_brand", "wildfire_globe"]},
+		"firebrand": {"label": "Firebrand", "description": "Chain an ignition between enemies and rush through with flame.",
+			"tiles": ["ember_chain", "cinder_dash"]},
 	},
 	"duelist": {
 		"assault": {"label": "Quick Finish", "description": "Pressure one enemy with a jab and a finishing blow.", "companion": "finishing_cut"},

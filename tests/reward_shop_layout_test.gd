@@ -26,7 +26,7 @@ func _run() -> void:
 	root.add_child(game)
 	await _settle()
 	game.set_physics_process(false)
-	for viewport_size: Vector2i in [Vector2i(1280, 800), Vector2i(856, 565), Vector2i(856, 535)]:
+	for viewport_size: Vector2i in [Vector2i(2560, 1440), Vector2i(1280, 800), Vector2i(856, 565), Vector2i(856, 535)]:
 		root.size = viewport_size
 		for heroes: int in [1, 2, 3]:
 			for stats: bool in [false, true]:
@@ -35,6 +35,7 @@ func _run() -> void:
 	await _crowded_header()
 	await _preview_lifecycle()
 	await _actual_reward_click_and_drag()
+	await _full_inventory_reward_actions()
 	game.queue_free()
 	await _settle()
 	for path: String in paths:
@@ -94,13 +95,22 @@ func _full_reward_text(heroes: int, stats: bool) -> void:
 			_check(stats_row.find_child("AttackIcon", true, false) != null, "Attack damage has the shared sword icon.")
 	_check(not game.storage_screen.visible and game.storage_screen._docked and game.storage_button.is_visible_in_tree(),
 		"The right storage drawer remains reachable without reducing full-text choice width.")
-	var menu: Control = game.action_menu
-	var skip := menu.content.find_child("SkipReward", true, false) as Button
-	var reroll := menu.content.find_child("RerollReward", true, false) as Button
+	var skip := game.frontier_screen.find_child("SkipReward", true, false) as Button
+	var reroll := game.frontier_screen.find_child("RerollReward", true, false) as Button
 	_check(skip != null and reroll != null and skip.find_child("GoldIcon", true, false) != null
-		and reroll.find_child("GoldIcon", true, false) != null, "Reward utility actions use coin prices in the top-right menu.")
+		and reroll.find_child("GoldIcon", true, false) != null, "Skip and reroll expose their coin amounts below the reward choices.")
+	var choices := game.frontier_screen.find_child("RewardChoices", true, false) as Control
+	_check(not game.action_menu.is_open() and skip.is_visible_in_tree() and reroll.is_visible_in_tree()
+		and viewport.encloses(skip.get_global_rect()) and viewport.encloses(reroll.get_global_rect())
+		and game.frontier_screen.get_global_rect().grow(1).encloses(skip.get_global_rect())
+		and game.frontier_screen.get_global_rect().grow(1).encloses(reroll.get_global_rect())
+		and skip.global_position.y >= choices.get_global_rect().end.y
+		and skip.global_position.y - choices.get_global_rect().end.y <= 16,
+		"Skip and reroll are directly visible beneath the complete choices, without opening Menu, at %s (actions %s; overlay %s)." % [root.size, skip.get_global_rect(), game.frontier_screen.get_global_rect()])
 	if root.size.x == 856 and heroes == 3 and stats:
 		await _proof("full-text-three-hero")
+	if root.size.x == 2560 and heroes == 3 and stats:
+		await _proof("visible-reward-actions-1440p")
 
 
 func _merchant_shop() -> void:
@@ -260,12 +270,13 @@ func _actual_reward_click_and_drag() -> void:
 	run = _fixture()
 	game.run_return()
 	await _settle()
-	_check(game.action_menu.content.find_child("SkipReward", true, false) != null,
-		"Reward-specific utility actions exist while the reward is shown.")
+	_check(game.frontier_screen.find_child("SkipReward", true, false).is_visible_in_tree(),
+		"Reward actions remain visible on the battle screen while choosing.")
 	game.run_show_arena()
 	await _settle()
-	_check(game.action_menu.content.find_child("SkipReward", true, false) == null,
-		"Hiding a reward screen removes its menu actions from active combat.")
+	_check(not game.frontier_screen.find_child("SkipReward", true, false).is_visible_in_tree()
+		and game.action_menu.content.find_child("SkipReward", true, false) == null,
+		"Hiding a reward screen also hides its contextual reward actions.")
 	var depart := InputEventMouseMotion.new()
 	depart.position = Vector2(-20, -20)
 	depart.relative = depart.position - destination
@@ -275,6 +286,69 @@ func _actual_reward_click_and_drag() -> void:
 
 func _tile(id: String, start: int) -> Dictionary:
 	return {"id": id, "start": start, "target": ArenaSim.TILES[id].targets[0]}
+
+
+func _full_inventory_reward_actions() -> void:
+	for window_size: Vector2i in [Vector2i(2560, 1440), Vector2i(856, 535)]:
+		root.size = window_size
+		var run := _fixture(3)
+		run.data.gold = 100
+		run.data.offers = ["slam", "bash", "shot"]
+		for lane: int in range(run.loadout.lanes.size()):
+			run.loadout.lanes[lane] = _occupied_row(ArenaSim.BEATS)
+		for row: int in range(run.loadout.storage.size()):
+			run.loadout.storage[row] = _occupied_row(8)
+		game.run_return()
+		await _settle()
+		var before: Dictionary = run.data.duplicate(true)
+		var inventory: Dictionary = run.loadout.duplicate(true)
+		var tile := game.frontier_screen.find_child("RewardTile_slam", true, false) as Button
+		await _click(tile.get_global_rect().get_center())
+		var notice := game.frontier_screen.find_child("RewardNotice", true, false) as Label
+		_check(run.data == before and run.loadout == inventory and notice.is_visible_in_tree()
+			and "4 adjacent empty spaces" in notice.text and "storage row" in notice.text,
+			"A failed wide-tile click explains connected-space requirements without changing the saved reward or inventory.")
+		_check(root.get_visible_rect().grow(1).encloses(notice.get_global_rect()),
+			"Space feedback stays visible with the reward actions at %s." % window_size)
+		if window_size.x == 2560:
+			await _proof("full-storage-reward-feedback-1440p")
+		run.data.offers = long_tiles.duplicate()
+		game.run_return()
+		await _settle()
+		var wide := game.frontier_screen.find_child("RewardTile_" + str(long_tiles[0]), true, false) as Button
+		await _click(wide.get_global_rect().get_center())
+		notice = game.frontier_screen.find_child("RewardNotice", true, false) as Label
+		var clipped_field: Rect2 = game.frontier_screen.get_global_rect().grow(1)
+		_check(notice.is_visible_in_tree() and clipped_field.encloses(notice.get_global_rect())
+			and clipped_field.encloses(game.frontier_screen.find_child("SkipReward", true, false).get_global_rect())
+			and clipped_field.encloses(game.frontier_screen.find_child("RerollReward", true, false).get_global_rect()),
+			"An error on the longest Legendary choice preserves visible feedback and reward actions inside the clipped %s arena." % window_size)
+		for id: String in long_tiles:
+			var choice := game.frontier_screen.find_child("RewardTile_" + id, true, false) as Button
+			var body := choice.get_parent().find_child("ChoiceDetails", true, false) as RichTextLabel
+			_check(clipped_field.encloses(body.get_global_rect()) and body.get_content_height() <= body.size.y + 1,
+				"Placement feedback preserves the complete %s description." % id)
+		if window_size.x == 856:
+			await _proof("full-storage-long-choice-feedback-compact")
+		before = run.data.duplicate(true)
+		var price: int = run.reward_reroll_price()
+		var reroll := game.frontier_screen.find_child("RerollReward", true, false) as Button
+		await _click(reroll.get_global_rect().get_center())
+		_check(int(run.data.gold) == 100 - price and run.data.offers != before.offers
+			and run.reward_reroll_price() == price * 2 and run.loadout == inventory,
+			"Visible reroll remains usable with full inventory, charging the shown gold and doubling the next price.")
+		var bonus: int = run.reward_skip_gold()
+		var skip := game.frontier_screen.find_child("SkipReward", true, false) as Button
+		await _click(skip.get_global_rect().get_center())
+		_check(run.data.phase == "map" and int(run.data.gold) == 100 - price + bonus and run.loadout == inventory,
+			"A player with full storage can Skip for gold and continue without discarding or repacking.")
+
+
+func _occupied_row(capacity: int) -> Array:
+	var row: Array = []
+	for index: int in range(capacity):
+		row.append(_tile("jab", index))
+	return row
 
 
 func _settle() -> void:

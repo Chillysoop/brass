@@ -274,7 +274,14 @@ static func tile_origin(id: String, spec: Dictionary) -> String:
 	for class_id: String in ClassDecks.DECKS:
 		if ClassDecks.signature(class_id) == base:
 			return class_id
-	return ""
+	var owner := ""
+	for class_id: String in ClassDecks.DECKS:
+		if base not in ClassDecks.common(class_id):
+			continue
+		if not owner.is_empty():
+			return ""
+		owner = class_id
+	return owner
 
 
 static func hero_badge(class_id: String, compact := true) -> PanelContainer:
@@ -344,8 +351,9 @@ static func tile_stats(spec: Dictionary) -> String:
 	var stats := PackedStringArray(["1 beat" if width == 1 else "%d beats" % width])
 	if int(spec.get("damage", 0)) > 0:
 		var damage := CombatIcons.tile_attack_damage(spec)
-		var hits := maxi(1, int(spec.get("slash_hits", 1)))
-		stats.append("%d damage across %d slashes" % [damage, hits] if hits > 1 else "%d damage" % damage)
+		var volley := int(spec.get("volley_hits", 1)) > 1
+		var hits := maxi(1, int(spec.get("volley_hits" if volley else "slash_hits", 1)))
+		stats.append("%d damage across %d %s" % [damage, hits, "rounds" if volley else "slashes"] if hits > 1 else "%d damage" % damage)
 	return " · ".join(stats)
 
 
@@ -356,6 +364,8 @@ static func critical_tooltip(tile_id: String, hero_id := "") -> String:
 	var multiplier := str(ArenaSim.CRITICAL_DAMAGE_MULTIPLIER)
 	var far := roundi(ArenaSim.critical_chance(hero_id, tile_id, INF) * 100.0)
 	var slash_note := " Only the first slash rolls for a critical hit." if int(ArenaSim.TILES.get(tile_id, {}).get("slash_hits", 1)) > 1 else ""
+	if int(ArenaSim.TILES.get(tile_id, {}).get("volley_hits", 1)) > 1:
+		slash_note = " Only the first round rolls for a critical hit; later rounds deal their listed fixed damage."
 	if near != far:
 		return ("%d%% critical chance, rising to %d%% beyond %d range. Critical hits deal %s× damage before defenses." % [
 			near, far, int(ArenaSim.PRECISION_BONUS_RANGE), multiplier]) + slash_note

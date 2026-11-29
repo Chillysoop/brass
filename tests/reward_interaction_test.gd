@@ -346,9 +346,10 @@ func _reward_long_descriptions() -> void:
 			var action := game.frontier_screen.find_child("RewardTile_armor_crush", true, false) as Button
 			var body := action.get_parent().find_child("ChoiceDetails", true, false) as RichTextLabel
 			var field: Rect2 = game.arena.get_global_rect().intersection(root.get_visible_rect()).grow(1)
-			var skip := game.action_menu.content.find_child("SkipReward", true, false) as Control
-			_check(field.encloses(action.get_global_rect()) and skip != null,
-				"The full ability stays in the arena and Skip remains available from the top-right menu.")
+			var skip := game.frontier_screen.find_child("SkipReward", true, false) as Control
+			_check(field.encloses(action.get_global_rect()) and skip != null and skip.is_visible_in_tree()
+				and field.encloses(skip.get_global_rect()),
+				"The full ability and directly visible Skip remain inside the reward overlay.")
 			_check(body.get_parsed_text() == ArenaSim.TILES.armor_crush.description
 				and body.get_content_height() <= body.size.y + 1,
 				"The complete Armor Crush condition fits the single-hero %s reward (stats %s): %d within %s." % [window_size, show_stats, body.get_content_height(), body.size])

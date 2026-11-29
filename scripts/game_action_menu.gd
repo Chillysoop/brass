@@ -1,5 +1,6 @@
 extends Control
 
+const CombatAudio = preload("res://scripts/combat_audio.gd")
 const PANEL := Color("#14232d")
 const EDGE := Color("#b39460")
 const TEXT := Color("#f3e7d1")
@@ -9,6 +10,9 @@ var panel: PanelContainer
 var content: VBoxContainer
 var _owner: Control
 var _scroller: ScrollContainer
+var _sound_toggle: CheckButton
+var _volume_slider: HSlider
+var _volume_label: Label
 
 
 func _init() -> void:
@@ -47,6 +51,7 @@ func _init() -> void:
 	content.add_theme_constant_override("separation", 6)
 	_scroller.add_child(content)
 	content.child_entered_tree.connect(_wire_action)
+	_add_audio_controls()
 	resized.connect(_fit)
 	hide()
 
@@ -110,6 +115,7 @@ func open() -> void:
 	if not is_instance_valid(trigger) or not trigger.is_visible_in_tree():
 		return
 	show()
+	_refresh_audio_controls()
 	move_to_front()
 	_fit()
 	_fit.call_deferred()
@@ -117,6 +123,49 @@ func open() -> void:
 		if child is Control and child.visible and child.focus_mode != Control.FOCUS_NONE:
 			child.grab_focus()
 			break
+
+
+func _add_audio_controls() -> void:
+	var controls := VBoxContainer.new()
+	controls.name = "CombatAudioControls"
+	_sound_toggle = CheckButton.new()
+	_sound_toggle.name = "CombatSoundToggle"
+	_sound_toggle.text = "Combat sound"
+	_sound_toggle.accessibility_name = "Combat sound on or off"
+	_sound_toggle.set_meta("menu_keep_open", true)
+	_sound_toggle.toggled.connect(func(on: bool):
+		CombatAudio.set_enabled(on)
+		_refresh_audio_controls())
+	controls.add_child(_sound_toggle)
+	var row := HBoxContainer.new()
+	_volume_slider = HSlider.new()
+	_volume_slider.name = "CombatVolume"
+	_volume_slider.min_value = 0
+	_volume_slider.max_value = 100
+	_volume_slider.step = 5
+	_volume_slider.custom_minimum_size.x = 135
+	_volume_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_volume_slider.accessibility_name = "Combat sound volume"
+	_volume_slider.value_changed.connect(func(value: float):
+		CombatAudio.set_volume_percent(roundi(value))
+		_refresh_audio_controls())
+	row.add_child(_volume_slider)
+	_volume_label = Label.new()
+	_volume_label.name = "CombatVolumeLabel"
+	_volume_label.custom_minimum_size.x = 43
+	_volume_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	row.add_child(_volume_label)
+	controls.add_child(row)
+	content.add_child(controls)
+	_refresh_audio_controls()
+
+
+func _refresh_audio_controls() -> void:
+	_sound_toggle.set_pressed_no_signal(CombatAudio.enabled())
+	_volume_slider.set_value_no_signal(CombatAudio.volume_percent())
+	_volume_slider.editable = CombatAudio.enabled()
+	_volume_label.text = "%d%%" % CombatAudio.volume_percent()
+	_volume_slider.tooltip_text = "Combat sound volume: " + _volume_label.text
 
 
 func close(restore_focus := true) -> void:

@@ -21,8 +21,8 @@ const EXCLUSIVE_COMMONS := {
 	"cantor": ["guard_refrain", "echo_chime"],
 	"apothecary": ["tonic_dart", "catalyst_flask"],
 	"rune_smith": ["hammer_stamp", "quick_etch"],
-	"starshot": ["backdraft_bolt", "parallax_shot"],
-	"cinder_mage": ["cinder_brand", "wildfire_globe", "sear"],
+	"starshot": ["backdraft_bolt", "parallax_shot", "ricochet_round", "comet_fan", "slipstream_volley", "killshot"],
+	"cinder_mage": ["cinder_brand", "wildfire_globe", "sear", "cinder_dash", "ember_chain", "furnace_orb", "pyreheart"],
 	"duelist": ["pinpoint_lunge", "vanishing_cut", "measured_cut", "pursuit_point", "dueling_flourish", "victors_feint",
 		"reed_cut", "crossed_steel", "crescent_cut", "windstep_cut", "counterdraw", "still_moon", "petal_storm", "moonfall"],
 }
@@ -107,7 +107,7 @@ func _check_class_decks() -> void:
 			"%s should have 8 distinct Uncommons." % class_id)
 		var new_commons := common.filter(func(id: String): return id in ClassExpansionTiles.COMMON_IDS)
 		var new_uncommons := uncommon.filter(func(id: String): return id in ClassExpansionTiles.UNCOMMON_IDS)
-		var expansion_common_count := 4 if class_id == "duelist" else (6 if class_id in ["warden", "lancer"] else (11 if class_id == "cinder_mage" else 10))
+		var expansion_common_count: int = {"duelist": 4, "warden": 6, "lancer": 6, "starshot": 8, "cinder_mage": 9}.get(class_id, 10)
 		_check(new_commons.size() == expansion_common_count and new_uncommons == [signature] + EXTRA_UNCOMMONS[class_id],
 			"%s should preserve its remaining expansion Commons and its exact signature plus three expansion Uncommons." % class_id)
 		if IDENTITY_COMMONS.has(class_id):
@@ -359,13 +359,14 @@ func _check_recruit_specialty_drafts(recruit: String, loadout_choice: String) ->
 	_enter_boss(run, false)
 	started = started and run.finish_combat(true, 100) and run.reward("skip") and run.choose_boss_relic("skip")
 	run.data.offers = [recruit]
-	started = started and run.choose_recruit(recruit) and run.choose_recruit_loadout(loadout_choice)
+	started = started and run.choose_recruit(recruit) and _choose_offered_recruit_loadout(run, loadout_choice)
 	_check(started and not run.data.has("recruit_specialties"), "A new Medium recruit starts without specialty history.")
 	if not started:
 		run.abandon_run()
 		return
 
 	# Keep two specialties eligible while testing ownership of a Common and an upgraded family.
+	# Larger decks and rotating kits still use legal storage positions for every held family.
 	var specialties := ClassDecks.specialties(recruit)
 	var upgrade: String = TilePacking.next_options(specialties[3])[0]
 	var lane: Array = run.loadout.lanes[1]
@@ -374,7 +375,15 @@ func _check_recruit_specialty_drafts(recruit: String, loadout_choice: String) ->
 	lane.append(_signature_tile(specialties[2], start))
 	lane.append(_signature_tile(upgrade, start + ArenaSim.TILES[specialties[2]].width))
 	var starter := ClassDecks.starter(recruit)
-	run.loadout.storage[0].append(_signature_tile(starter, 0))
+	for id: String in specialties.slice(4):
+		if not _owns_recruit_family(run, id):
+			_check(_store_fixture_tile(run, id), "The recruit specialty ownership fixture must fit %s in real storage." % id)
+	var starter_copies := 0
+	for items: Array in run._reward_inventory(1):
+		starter_copies += items.filter(func(tile: Dictionary): return tile.id == starter).size()
+	while starter_copies < 2:
+		_check(_store_fixture_tile(run, starter), "The recruit's owned starter pair must fit in real storage.")
+		starter_copies += 1
 	var eligible := specialties.slice(0, 2)
 	var reached_gate := run.choose_node("7-1") and run.finish_combat(true, [100, 100]) and run.reward("skip")
 	_check(reached_gate and run.reward_lane() == 1, "A Medium Upper Gate win must open %s's recruit draft." % recruit)
@@ -439,7 +448,7 @@ func _check_third_hero_specialties() -> void:
 	# This seed offers Starshot after Act I and the purchased Cantor after Act II.
 	var started := run.start_run(1, "hard") and run.choose_preferred_hero("warden") and run.choose_relic("pocket_bell") \
 		and run.choose_starter(ClassDecks.starter("warden")) and _walk_to_recruitment(run) \
-		and run.choose_recruit("starshot") and run.choose_recruit_loadout("assault") and _walk_to_recruitment(run) \
+		and run.choose_recruit("starshot") and _choose_offered_recruit_loadout(run, "assault") and _walk_to_recruitment(run) \
 		and run.choose_recruit("cantor") and run.choose_recruit_starter(ClassDecks.starter("cantor"))
 	_check(started and run.loadout.lanes.size() == 3, "Taking two legal Hard boss routes should add a third hero.")
 	if not started:
@@ -465,6 +474,30 @@ func _check_third_hero_specialties() -> void:
 		and _reserved_specialty(run, "cantor") == "line_guard" and _reserved_specialty(run, "starshot") == first_recruit,
 		"Reloading the Hard gate draft should preserve separate histories and the third hero's choices.")
 	run.abandon_run()
+
+
+func _choose_offered_recruit_loadout(run: FrontierRun, preferred: String) -> bool:
+	var offers := run.recruit_loadout_offers()
+	if offers.is_empty():
+		return false
+	var chosen: String = preferred if offers.any(func(kit: Dictionary): return kit.id == preferred) else str(offers[0].id)
+	return run.choose_recruit_loadout(chosen)
+
+
+func _owns_recruit_family(run: FrontierRun, id: String) -> bool:
+	for items: Array in run._reward_inventory(1):
+		if items.any(func(tile: Dictionary): return ArenaSim.TILES[tile.id].get("base_tile", tile.id) == id):
+			return true
+	return false
+
+
+func _store_fixture_tile(run: FrontierRun, id: String) -> bool:
+	for row: Array in run.loadout.storage:
+		for start in range(TilePacking.STORAGE_COLUMNS - int(ArenaSim.TILES[id].width) + 1):
+			if TilePacking.can_place(row, id, start, TilePacking.STORAGE_COLUMNS):
+				row.append(_signature_tile(id, start))
+				return true
+	return false
 
 
 func _walk_to_recruitment(run: FrontierRun) -> bool:
