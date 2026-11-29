@@ -222,11 +222,11 @@
     "analysis": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-regional-boss-final-ed0f76946f704482903101cd104bfc5e\\class-audit-051f048c908f4b96a0f354d9b31cda5c\\analysis.json"
   },
   "broad_suite_verification": {
-    "UniqueSuites": 105,
-    "Passed": 105,
+    "UniqueSuites": 106,
+    "Passed": 106,
     "Failed": [],
     "FinalSelectedStderrBytes": 0,
-    "Method": "105 unique source suites, with focused reruns after actual integration fixes and obsolete test fixture corrections. Initial attempts remain preserved.",
+    "Method": "105 unique source suites, with focused reruns after actual integration fixes and obsolete test fixture corrections. Initial attempts remain preserved. The final tooltip-only follow-up added one native-hover suite and reran ArenaLab, expedition menu and regional relic UI; no combat or reward behavior changed.",
     "InitialFailures": [
       "expedition_menu_test",
       "frontier_combat_test",
@@ -244,14 +244,15 @@
       "progression",
       "ui",
       "visual",
-      "retained_visual"
+      "retained_visual",
+      "hover"
     ],
-    "Passed": 7,
+    "Passed": 8,
     "Failed": [],
-    "PackBytes": 77414148,
-    "Sha256": "2343656C666A530173AD6DC31780FDDD2C6DAC20230F79D64781D24CA4F9AA9C",
+    "PackBytes": 77414100,
+    "Sha256": "02123EC018BB64E6D9C7CCB202C370D272A51E3D8EC1A3AD12A2BE667A4028D7",
     "FrozenRuntimeSourceFiles": 1200,
-    "FrozenSourceManifestSha256": "66DE2D3C54D5A28D33759CF8175ACFFD10B00F3CE7E2C9E5C1920BDB9A22CA2B",
+    "FrozenSourceManifestSha256": "FAA0E5314A6CA81E9E83B49E3789FCCA6DC22B3BD417138B63149CBB5EB6AF2C",
     "SourceAndPackUnchanged": true,
     "RuntimeTestsUseSourceProject": false,
     "Method": "Actual release PCK, tests excluded, external assertion scripts load res:// from the pack. GPU core, compact UI, all12 regional ready/release motifs and retained animation/audio scenarios.",
@@ -263,7 +264,7 @@
       "MotionTextures": 114,
       "AudioInstruments": 36
     },
-    "Evidence": "C:/Users/conne/AppData/Local/Temp/brass-regional-boss-final-ed0f76946f704482903101cd104bfc5e"
+    "Evidence": "C:/Users/conne/AppData/Local/Temp/brass-regional-boss-hover-final-79b0cda45b77406ba6b35a1f880eb258"
   },
   "live_UI_report": {
     "Path": "tests/regional_boss_relic_live_playtest_2026_11_29.json",
@@ -273,5 +274,23 @@
     "Second": "Lancer: Act I boss victory at11HP, Legendary tile claim, new Wreckseed Dynamo claim, saved at recruitment. Full Hard run not completed.",
     "OriginalProfileUnchanged": true,
     "InstalledReleaseVerification": "Recorded separately after deployment; this source UI report does not claim an installed run."
+  },
+  "tooltip_followup": {
+    "BaseRevision": "310f65edf95df18ac1973c1d0168d69f61326ad9",
+    "Found": "Installed UI showed full Wreckseed rules in a tooltip with a large blank body.",
+    "Fix": "Do not pin pre-wrap RichTextLabel height; shrink the card and native popup after the wrapped content minimum changes.",
+    "DirectPreviews": 28,
+    "NativeHovers": 28,
+    "Relics": 14,
+    "RegionalRelics": 12,
+    "Resolutions": [
+      "1280x800",
+      "854x480"
+    ],
+    "Text": "Complete readable text, no internal scroll, no blank-height inflation or root resize.",
+    "SourceAndPackedPassed": true,
+    "SourceEvidence": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-regional-boss-hover-final-79b0cda45b77406ba6b35a1f880eb258\\regional_boss_hover_test-37099f00a9ed493c9c27898bb6999556",
+    "PackedEvidence": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-regional-boss-hover-final-79b0cda45b77406ba6b35a1f880eb258\\hover-28931b893b194119a65840d1c2a1e7e7",
+    "InstalledFirstReleaseEvidence": "C:/Users/conne/AppData/Local/Temp/brass-boss-installed-live-46e52e9d3b93419c91fd0c5e4cb5989c/installed-ui-proof.json"
   }
 }

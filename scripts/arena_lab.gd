@@ -1047,8 +1047,15 @@ func _relic_hover_card(label: String, description: String, texture: Texture2D) -
 	body.add_theme_font_size_override("normal_font_size", 14)
 	body.custom_minimum_size.x = 300
 	body.size.x = 300
-	body.custom_minimum_size.y = body.get_content_height()
 	column.add_child(body)
+	column.minimum_size_changed.connect(func():
+		# Wrapping settles after the native popup receives its width. Never pin
+		# the earlier, narrow-layout text height into the finished tooltip.
+		card.reset_size.call_deferred()
+		if card.is_inside_tree():
+			var popup := card.get_parent()
+			if popup is Window and popup != card.get_tree().root:
+				popup.reset_size.call_deferred())
 	return card
 
 
