@@ -1,0 +1,337 @@
+{
+  "date": "2026-11-29",
+  "method": "Source-informed manual UI-only expedition using Sky. This is not a blind first-time-player test. Every purchase, route choice, reward, attachment and tile rearrangement was performed through the visible game UI. Save reads were used only after actions to verify facts; no save or seed injection was used.",
+  "candidate_base": "87bbe26d1ee6fbc1aaa4fff702c87d64bd1a2996",
+  "candidate_changes": "Class-enchantment expansion developed on the recorded source base. Guard eligibility was corrected after a safe Save & Title checkpoint; the storage-tooltip correction was verified separately after this run.",
+  "profile": {
+    "source": "C:/Users/conne/AppData/Local/Temp/brass-vanguard-live-060f60b476b14714ad99b27f77dd4aa3/Godot/app_userdata/Brass & Aether/frontier-save.json",
+    "source_and_initial_copy_sha256": "398A43EE717D06314E57700DC7FC9B273686D741D6C46A423FFFCB5B25307CC4",
+    "copy_proof": "C:/Users/conne/AppData/Local/Temp/brass-enchant-live-5e539ce3c8384b948c7cb950658f2f1a/source-copy-proof.json",
+    "isolated_appdata": "C:/Users/conne/AppData/Local/Temp/brass-enchant-live-5e539ce3c8384b948c7cb950658f2f1a",
+    "starting_marks": 235,
+    "purchases": [
+      {
+        "id": "enchantments",
+        "cost": 8,
+        "marks_after": 227
+      },
+      {
+        "id": "enchant_bastion",
+        "cost": 12,
+        "marks_after": 215
+      },
+      {
+        "id": "enchant_vanguard",
+        "cost": 12,
+        "marks_after": 203
+      },
+      {
+        "id": "enchant_precision",
+        "cost": 12,
+        "marks_after": 191
+      },
+      {
+        "id": "enchant_phase",
+        "cost": 12,
+        "marks_after": 179
+      },
+      {
+        "id": "enchant_solace",
+        "cost": 12,
+        "marks_after": 167
+      },
+      {
+        "id": "enchant_arcana",
+        "cost": 12,
+        "marks_after": 155
+      }
+    ],
+    "stat_upgrades_purchased": [],
+    "final_marks": 162,
+    "marks_earned_this_run": 7,
+    "final_save_sha256": "250BB8DB358766F943DA7B2D0B11924C1D9EB1DDCA119EF7CDD1C9F58A0DF375",
+    "final_run_and_loadout_empty_after_back_to_title": true,
+    "source_profile_edited": false
+  },
+  "launch": {
+    "engine": "Godot_v4.7.2-stable_win64.exe",
+    "rendering_method": "gl_compatibility",
+    "requested_resolution": "1280x800",
+    "observed_initial_window": "856x565 before maximizing using the native window button",
+    "observed_maximized_window": "2560x1440 including native title bar and side letterboxing",
+    "initial_pid": 36228,
+    "initial_stdout": "game-out.log",
+    "initial_stderr": "game-err.log",
+    "initial_stderr_bytes_after_ui_quit": 0,
+    "resumed_pid": 2772,
+    "resumed_stdout": "game-resumed-out.log",
+    "resumed_stderr": "game-resumed-err.log",
+    "resumed_stderr_bytes_after_ui_quit": 0,
+    "both_processes_exited_through_ui": true
+  },
+  "expedition": {
+    "location": "brass",
+    "difficulty": "hard",
+    "seed_generated_by_ui": 215986498,
+    "location_selection": "Glass Foundry Easy was available, but Glass Medium/Hard were visibly locked. Chose the authorized Hard Brass Frontier fallback.",
+    "heroes": [
+      {
+        "id": "warden",
+        "mastery": "brace_and_strike",
+        "starter": "rampart_rush"
+      },
+      {
+        "id": "lancer",
+        "mastery": "farpoint",
+        "recruit_loadout": "Countercharge"
+      }
+    ],
+    "starting_relic": "pocket_bell",
+    "first_act": [
+      {
+        "node": "Gate Trial",
+        "result": "victory",
+        "hp_after": [
+          100
+        ],
+        "tile": "piercing_burst"
+      },
+      {
+        "node": "Class Cache",
+        "category": "Guard and Healing",
+        "tile": "field_dressing"
+      },
+      {
+        "node": "Piston Guard",
+        "result": "victory",
+        "hp_after": [
+          100
+        ],
+        "tile": "shield_ram"
+      },
+      {
+        "node": "Brass Vanguard",
+        "result": "victory",
+        "hp_after": [
+          100
+        ],
+        "relic": "windthread_spool",
+        "tile": "sunwall"
+      },
+      {
+        "node": "Wall Patrol",
+        "result": "victory",
+        "hp_after": [
+          100
+        ],
+        "tile": "shove"
+      },
+      {
+        "node": "Lantern Camp",
+        "action": "Forge stored Sunwall to Dawn Bastion; arrange storage and sequence in the empty arena."
+      },
+      {
+        "node": "Tollkeeper",
+        "result": "victory",
+        "hp_after": [
+          100
+        ],
+        "tile": "shove_upgrade_legendary_power",
+        "relic": "tollkeeper_repair_kit",
+        "recruit": "lancer"
+      }
+    ],
+    "second_act": [
+      {
+        "node": "Upper Gate Patrol",
+        "result": "victory",
+        "hp_after": [
+          100,
+          100
+        ],
+        "tiles": [
+          "rampart_counter_upgrade_rare_power",
+          "comet_charge_upgrade_rare_technique"
+        ]
+      },
+      {
+        "node": "Relay Duel",
+        "result": "victory",
+        "hp_after": [
+          100,
+          100
+        ],
+        "tiles": [
+          "skip",
+          "recoil_thrust"
+        ]
+      },
+      {
+        "node": "Relay Market",
+        "purchases": [
+          {
+            "id": "crossfire",
+            "gold": 28
+          },
+          {
+            "id": "copper_compass",
+            "gold": 30
+          }
+        ],
+        "gold_after": 40
+      },
+      {
+        "node": "Scrap Brigade",
+        "result": "victory",
+        "hp_after": [
+          100,
+          100
+        ],
+        "tiles": [
+          "skip",
+          "skip"
+        ],
+        "gold_after": 58
+      },
+      {
+        "node": "Dust Patrol",
+        "result": "victory",
+        "hp_after": [
+          100,
+          100
+        ],
+        "tiles": [
+          "skip",
+          "reverse_cut"
+        ],
+        "gold_after": 76
+      },
+      {
+        "node": "Lantern Camp",
+        "action": "Forge Second Pass to Turnback Charge in Lancer's sequence; unchanged three-width footprint fits in place."
+      },
+      {
+        "node": "The Gilded Marshal",
+        "result": "defeat",
+        "hp_after": [
+          0,
+          0
+        ],
+        "boss_remaining_hp_observed": "Approximately one quarter of its visible health bar; not a precise numerical measurement."
+      }
+    ],
+    "third_act": [],
+    "outcome": "defeat_at_second_act_boss",
+    "acts_cleared_this_attempt": 1,
+    "third_recruit_and_live_replacement_reached": false,
+    "completion_flow": "Observed both Fallen labels, pressed See results, read the Defeat result with +7 Marks and162 available, then Back to title and Quit. No retries or restored checkpoint were used after the defeat."
+  },
+  "enchantments": {
+    "opening": {
+      "offers": [
+        "splash",
+        "phoenix_wake",
+        "oathseal"
+      ],
+      "choice": "phoenix_wake",
+      "attachment": "rampart_rush",
+      "flow": "Inline Equip on target selection claimed and attached the effect in one action; map receipt and sequence badge confirmed it."
+    },
+    "after_first_recruit": {
+      "offers": [
+        "steadfast",
+        "piercing",
+        "threading"
+      ],
+      "choice": "steadfast",
+      "initial_attachment": "spur",
+      "final_attachment": "dawn_bastion",
+      "post_fix_verification": "Continued the same saved map after the eligibility fix. In Storage selected Dawn Bastion then pressed Steadfast Move. Visible ownership row changed to Steadfast \u00c2\u00b7 Dawn Bastion, its badge moved from Spur to Dawn, and it remained attached during the next battles.",
+      "flow": "Appeared after both heroes had resolved their combat tile rewards. Inline menu correctly offered Spur, but omitted two other actual Guard-granting tiles; defect reported and coordinated for correction."
+    },
+    "after_second_recruit": "Not reached in live play because the party lost to the Act2 boss. Replacement comparison, cancel, confirm, compatible-host transfer and saved ownership were covered by the automated UI suite instead.",
+    "isolated_proc_claims": "None. Attachment receipts/badges and ordinary combat effects were visible, but this playtest does not isolate each enchantment's numerical contribution from tiles, relics and class passives."
+  },
+  "checkpoint": {
+    "reason": "Safely close the UI process for the coordinated Guard eligibility correction, then continue the same earned run.",
+    "flow": "After Scrap Brigade, skipped both tile rewards, opened the top-right menu, used Save & Title, observed Continue Brass Frontier Hard at title, and pressed Quit.",
+    "pid_exited": true,
+    "save_sha256": "C63E3E676049B847710A1A8216E7BF5DD64B48F07C1C2F9F62F0F6E8CF2066EA",
+    "phase": "map",
+    "node": "10-1",
+    "segment": 2,
+    "marks": 162,
+    "gold": 58,
+    "hp": [
+      100,
+      100
+    ],
+    "owned_enchantments": [
+      "phoenix_wake",
+      "steadfast"
+    ],
+    "attachments": {
+      "rampart_rush": "phoenix_wake",
+      "spur": "steadfast"
+    },
+    "storage_used": "8/24"
+  },
+  "observations": [
+    {
+      "kind": "defect",
+      "id": "guard_eligibility",
+      "detail": "Steadfast's inline Equip menu omitted sequence Dawn Bastion and stored Shield Ram, despite their full text granting party/on-hit Guard. Spur and Field Dressing were offered. Root confirmed shared eligibility predicates undercounted real Guard grants.",
+      "recommendation": "Use one audited predicate for actual Guard grants, including hardcoded party Guard and guard_on_hit; exclude abilities that merely scale damage from current Guard. Cover Steadfast and Mirror Rune inline menus and attachment save persistence.",
+      "status": "corrected_at_checkpoint; new inline/save regression passed; live move to Dawn verified"
+    },
+    {
+      "kind": "defect",
+      "id": "storage_owned_enchantment_tooltip",
+      "detail": "Phoenix Wake's long owned-enchantment hover in Storage rendered as one very wide line extending beyond the right window edge. Its final rule text was visibly clipped. This did not affect the full-text draft or four-rule folio layouts.",
+      "recommendation": "Wrap the Storage ownership tooltip to a bounded native popup width and test the longest description at both compact sizes.",
+      "status": "Fixed after the live run: bounded full-text custom storage tooltips; 120 control checks and 20 actual native edge hovers passed.",
+      "verification": "C:/Users/conne/AppData/Local/Temp/brass-class-enchantments-67c3497064f0482585bf2c500db7ec6d/stor_ench_tooltip_test-2a71090049fb4b908204e0358a972ef7/result.json"
+    },
+    {
+      "kind": "positive",
+      "id": "folio_readability",
+      "detail": "All six paired-class folios could be purchased through the Enchantments tab; native hover showed all four full effect rules. No stat prerequisite was required."
+    },
+    {
+      "kind": "positive",
+      "id": "storage_and_slide",
+      "detail": "Stored Piercing Burst and Shield Ram, dragged Dawn Bastion into the sequence, observed Field Dressing slide to fit, then used a same-width legendary Shove reward drop to return the replaced common Shove to storage. No tile was lost."
+    },
+    {
+      "kind": "positive",
+      "id": "attachment_tracks_tile",
+      "detail": "Dragging Lancer's three-width Second Pass ahead of Spur slid Spur to its new slot with its Steadfast badge still attached."
+    },
+    {
+      "kind": "positive",
+      "id": "shop_receipt",
+      "detail": "Purchased Crossfire stayed in the shop as a grey Purchased entry and auto-equipped into Lancer's remaining sequence space; Copper Compass appeared in the relic row."
+    },
+    {
+      "kind": "positive",
+      "id": "visual_roster_variety",
+      "detail": "Observed distinct scout, dagger robot, banner swordsman, rolling cannon, fist robot, mechanical hound, spring-leg brawler, double-barrel walker, flying bowl and coil/wrench engineer silhouettes through the checkpoint. This is an observational sample, not a full-roster repeat audit."
+    },
+    {
+      "kind": "balance",
+      "id": "guard_sustain_and_boss_step",
+      "detail": "The Warden Guard/heal core stayed at or returned to full HP after every nonboss fight on Hard and beat the first boss, with brief observed97HP Warden and98HP Lancer dips. The second boss then defeated both heroes with roughly one quarter of its bar remaining. This single informed run cannot establish global difficulty.",
+      "recommendation": "Compare multiple ordinary builds across the normal-fight-to-Act2-boss transition. Check whether the route gives enough visible pressure to teach the need for sustained damage rather than changing difficulty based on this one sample."
+    }
+  ],
+  "automated_ui_proof": {
+    "suite": "class_enchantment_ui_test",
+    "initial_result": "passed",
+    "initial_seconds": 16.21,
+    "initial_artifacts": "C:/Users/conne/AppData/Local/Temp/brass-class-enchantments-67c3497064f0482585bf2c500db7ec6d/class_enchantment_ui_test-7bb665d6c8f24f8da31a38a291ac6d51",
+    "post_guard_fix_result": "passed; exit0; stderr0",
+    "post_guard_fix_seconds": 15.89,
+    "post_guard_fix_artifacts": "C:/Users/conne/AppData/Local/Temp/brass-class-enchantments-67c3497064f0482585bf2c500db7ec6d/class_enchantment_ui_test-b7b3c9c4d2524ceea16384b383096e26",
+    "coverage": "All thirty complete rule cards, all six native four-rule folio popups, 13px minimum text, 1280x800 and854x480 bounds, meta purchases without stat tax, explicit replacement comparison/cancel/confirm, and saved host transfer. Additional live-found Guard target regression added before checkpoint restart."
+  }
+}

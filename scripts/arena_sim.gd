@@ -18,6 +18,7 @@ const CrownVarietyEnemies = preload("res://scripts/crown_variety_enemies.gd")
 const TileEnchantments = preload("res://scripts/tile_enchantments.gd")
 const ClassMasteries = preload("res://scripts/class_masteries.gd")
 const VanguardMasteryEffects = preload("res://scripts/vanguard_mastery_effects.gd")
+const ClassEnchantmentEffects = preload("res://scripts/class_enchantment_effects.gd")
 const StarterSpecialtyEffects = preload("res://scripts/starter_specialty_effects.gd")
 const ApothecaryTiles = preload("res://scripts/apothecary_tiles.gd")
 const VanguardSpecialties = preload("res://scripts/vanguard_specialties.gd")
@@ -1198,6 +1199,7 @@ func _move_units() -> void:
 	const DELTA := 1.0 / TICKS_PER_SECOND
 	var next_positions: Array[Vector2] = []
 	var travel_steps := {}
+	var enchantment_motions: Array = []
 	for unit in units:
 		var position: Vector2 = unit.pos
 		unit.prev_pos = position
@@ -1262,7 +1264,12 @@ func _move_units() -> void:
 			if unit.get("class") == "lancer":
 				unit["travel"] = minf(LANCE_TRAVEL_CAP, unit.get("travel", 0.0) + walked)
 		SixClassEffects.on_motion(self, unit, unit.pos, next_positions[i], unit.velocity - unit.get("drive_velocity", Vector2.ZERO))
+		enchantment_motions.append([unit, unit.pos, next_positions[i], unit.velocity - unit.get("drive_velocity", Vector2.ZERO)])
 		unit.pos = next_positions[i]
+	# Commit every body's physics step first, so a sidestep of a different hero
+	# is never overwritten by the next body in the movement loop.
+	for motion: Array in enchantment_motions:
+		ClassEnchantmentEffects.on_motion(self, motion[0], motion[1], motion[2], motion[3])
 
 
 func _pursuit_drive(unit: Dictionary, focus: Dictionary) -> Vector2:
@@ -1473,6 +1480,7 @@ func _activate_lanes() -> void:
 				var first_event := _events.size()
 				SixClassEffects.begin_activation(self, actor, tile.id)
 				VanguardMasteryEffects.begin_activation(self, actor, tile.id)
+				ClassEnchantmentEffects.begin_activation(self, actor, tile.id)
 				_cast(actor, tile.id, tile.target, tile.reach)
 				SixClassEffects.finish_activation(self, actor, tile.id)
 				_apply_enchantment(actor, tile)
@@ -1485,6 +1493,7 @@ func _activate_lanes() -> void:
 				_apply_starshot_critical_step(actor, tile.id)
 				DiscoveryRelicEffects.finish_activation(self, actor, tile.id)
 				VanguardMasteryEffects.finish_activation(self, actor, tile.id)
+				ClassEnchantmentEffects.finish_activation(self, actor, tile.id)
 				_add_tile_visual_cue(actor, tile.id, origin, first_event)
 				if actor.get("class") == "rune_smith" and TILES[tile.id].width >= 3:
 					actor["rune_charged"] = true
@@ -1689,7 +1698,7 @@ func _add_tile_visual_cue(actor: Dictionary, tile_id: String, origin: Vector2, f
 	for index in range(first_event, _events.size()):
 		var event: Dictionary = _events[index]
 		if event.actor != actor.id or event.tile != tile_id or event.kind not in ["hit", "guard", "heal", "pull", "push"] \
-				or event.has("discovery_relic") or event.has("vanguard_mastery") \
+				or event.has("discovery_relic") or event.has("vanguard_mastery") or event.has("class_enchantment") \
 				or int(event.get("six_origin_order", _activation.order)) != int(_activation.order):
 			continue
 		var point: Vector2 = event.from if event.kind in ["push", "pull"] else event.to
@@ -1723,7 +1732,7 @@ func _add_tile_visual_cue(actor: Dictionary, tile_id: String, origin: Vector2, f
 			six_paths.append(PackedVector2Array([path.from, path.to]))
 		cue["six_kind"] = tile.six_kind
 		cue["six_paths"] = six_paths
-		cue["six_contact_count"] = _events.slice(first_event).filter(func(event: Dictionary): return event.kind == "hit" and event.actor == actor.id and event.tile == tile_id and not event.has("discovery_relic") and not event.has("vanguard_mastery") and int(event.get("six_origin_order", _activation.order)) == int(_activation.order)).size()
+		cue["six_contact_count"] = _events.slice(first_event).filter(func(event: Dictionary): return event.kind == "hit" and event.actor == actor.id and event.tile == tile_id and not event.has("discovery_relic") and not event.has("vanguard_mastery") and not event.has("class_enchantment") and int(event.get("six_origin_order", _activation.order)) == int(_activation.order)).size()
 	visual_cues.append(cue)
 
 
@@ -1734,6 +1743,7 @@ func _cast(actor: Dictionary, tile_id: String, rule: String, reach := -1.0) -> v
 	reach = SixClassEffects.attack_reach(self, actor, tile_id, reach)
 	reach = DiscoveryRelicEffects.attack_reach(self, actor, tile_id, reach)
 	reach = VanguardMasteryEffects.attack_reach(self, actor, tile_id, reach)
+	ClassEnchantmentEffects.prepare_cast(self, actor, tile_id, rule, reach)
 	var arsenal := _arsenal_tiles.has(tile_id)
 	if arsenal and tile.damage == 0:
 		var recipient := _arsenal_support_target(actor, tile)
@@ -2594,16 +2604,26 @@ func _can_sweep_charge(actor: Dictionary, start: Vector2, waypoints: PackedVecto
 	return _free_position(origin, actor)
 
 
-func _displace(kind: String, actor: Dictionary, target: Dictionary, tile_id: String, offset: Vector2, force: float, immediate_endpoint: Vector2 = Vector2.INF) -> bool:
-	if kind == "push" and _has_relic(actor, "copper_compass") and _compass_loop != _loop_index():
+func _displace(kind: String, actor: Dictionary, target: Dictionary, tile_id: String, offset: Vector2, force: float, immediate_endpoint: Vector2 = Vector2.INF, source_details: Dictionary = {}) -> bool:
+	var enchanted_motion := source_details.has("class_enchantment")
+	if not enchanted_motion and kind == "push" and _has_relic(actor, "copper_compass") and _compass_loop != _loop_index():
 		_compass_loop = _loop_index()
 		force += 145.0
 	force *= float(target.get("attack", {}).get("displacement", 1.0))
 	if target.get("special_intent") == "relay_recruit":
 		force *= float(target.attack.windup_displacement)
 	if force > 0.0:
+		var protection := ClassEnchantmentEffects.forced_motion_scale(self, actor, target)
+		# Friction travel is proportional to launch speed squared. Scale that
+		# speed by sqrt for ordinary physics, and the real endpoint directly for
+		# an immediate shunt, so a half-travel ward means half in either path.
+		force *= sqrt(protection) if immediate_endpoint == Vector2.INF else protection
+		if immediate_endpoint != Vector2.INF:
+			immediate_endpoint = Vector2(target.pos).lerp(immediate_endpoint, protection)
+	if force > 0.0:
 		target.erase("dock_wall_source")
-		_track_collision_push(kind, actor, target, tile_id)
+		if not enchanted_motion:
+			_track_collision_push(kind, actor, target, tile_id)
 	var direction := offset.normalized() if offset.length_squared() > 0.001 else Vector2.RIGHT
 	var start_position: Vector2 = target.pos
 	var impulse: Vector2 = target.impulse + direction * force
@@ -2623,14 +2643,14 @@ func _displace(kind: String, actor: Dictionary, target: Dictionary, tile_id: Str
 	var moved := force > 0.0 and not start_position.is_equal_approx(endpoint)
 	if moved:
 		target["displaced_until"] = tick + DISPLACEMENT_BONUS_WINDOW
-		if _activation.get("actor") == actor.id and _activation.get("tile") == tile_id \
+		if not enchanted_motion and _activation.get("actor") == actor.id and _activation.get("tile") == tile_id \
 				and actor.get("mastery", {}).get("trigger") == kind:
 			_activation.get_or_add("mastery_target", target.id)
 	var action := "pulls" if kind == "pull" else "knocks back"
-	_emit(kind, "%s %s %s." % [actor.name, action, target.name], actor, target, tile_id, roundi(force), start_position, endpoint)
+	_emit(kind, "%s %s %s." % [actor.name, action, target.name], actor, target, tile_id, roundi(force), start_position, endpoint, source_details)
 	if moved and actor.side == "hero" and target.get("attack_id") in [BrassRepairmaster.BOSS_ID, BrassRepairmaster.DRONE_ID]:
 		BrassRepairmaster.on_displacement(self, actor, target, forward_travel)
-	if not _activation.is_empty() and actor.side == "hero" and target.side == "enemy" and target.hp > 0 \
+	if not enchanted_motion and not _activation.is_empty() and actor.side == "hero" and target.side == "enemy" and target.hp > 0 \
 			and force > 0.0 and _has_relic(actor, "towline_knot") and _towline_loop != _loop_index():
 		_towline_loop = _loop_index()
 		_towline_mark = {
@@ -2658,9 +2678,9 @@ func _displace(kind: String, actor: Dictionary, target: Dictionary, tile_id: Str
 		_displace_tidekeeper(actor, target, kind)
 	elif target.get("admiral_phase", 0) >= 2 and actor.side == "hero" and force > 85.0:
 		_displace_admiral(actor, target, kind)
-	if moved and kind == "pull" and actor.get("class_relic") == ClassRelicEffects.HEXWRIGHT and target.side == "enemy":
+	if not enchanted_motion and moved and kind == "pull" and actor.get("class_relic") == ClassRelicEffects.HEXWRIGHT and target.side == "enemy":
 		ClassRelicEffects.on_pull(self, actor, target, tile_id)
-	if moved and kind == "push" and actor.get("class_relic") == ClassRelicEffects.BREAKER and target.side == "enemy":
+	if not enchanted_motion and moved and kind == "push" and actor.get("class_relic") == ClassRelicEffects.BREAKER and target.side == "enemy":
 		ClassRelicEffects.on_push(self, actor, target, tile_id)
 	return moved
 
@@ -3789,6 +3809,7 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 	if enemy_strike and target.get("class") == "bulwark" and target.get("bulwark_loop", -1) != _loop_index():
 		target["bulwark_loop"] = _loop_index()
 		amount = maxi(0, amount - 6)
+	amount = ClassEnchantmentEffects.before_damage(self, actor, target, tile_id, amount, primary_tile, source_details)
 	var blocked := mini(amount, target.guard)
 	var bypass_damage := 0
 	var enchantment: String = _activation.get("enchantment", "")
@@ -3808,6 +3829,9 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 		RoninDepthEffects.on_guard_block(self, target, blocked)
 		if _has_relic(target, "bridgeplate") and int(target.get("bridgeplate_used_loop", -1)) != _loop_index():
 			target["bridgeplate_ready_loop"] = _loop_index()
+	# Pre-hit echoes can already have restored or removed HP. Overkill belongs
+	# to the primary hit against the HP actually left immediately before it.
+	var enchantment_hp_before := int(target.hp)
 	var regular_damage := mini(amount - blocked, target.hp)
 	var dealt := mini(regular_damage + bypass_damage, target.hp)
 	var pierced_guard := dealt - regular_damage
@@ -3933,6 +3957,8 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 		StellarCinderEffects.on_primary_hit(self, actor, tile_id, critical)
 		RoninDepthEffects.finish_primary(self, actor, target, tile_id)
 		VanguardMasteryEffects.on_primary_hit(self, actor, target, tile_id)
+		ClassEnchantmentEffects.on_primary_hit(self, actor, target, tile_id, dealt, blocked,
+			enchantment_hp_before, maxi(0, amount - blocked))
 
 
 func _prime_bastion_ward(actor: Dictionary, tile_id: String, tile: Dictionary) -> void:
@@ -4623,6 +4649,7 @@ func _emit(kind: String, message: String, actor: Dictionary = {}, target: Dictio
 			"miss":
 				_review_boss_event("success", "tollkeeper_miss", message, actor, target, kind)
 	DiscoveryRelicEffects.on_event(self, event, actor, target)
+	ClassEnchantmentEffects.on_event(self, event, actor, target)
 
 
 func _review_boss_event(stage: String, tile_id: String, message: String, actor: Dictionary, target: Dictionary = {}, kind := "intent") -> void:

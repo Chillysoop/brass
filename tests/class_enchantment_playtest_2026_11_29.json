@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-29",
+  "status": "verified",
+  "source_base": "87bbe26d1ee6fbc1aaa4fff702c87d64bd1a2996",
+  "scope": {
+    "new_enchantments": 24,
+    "per_class": 2,
+    "classes": 12,
+    "retained_shared_enchantments": 6,
+    "total": 30,
+    "regions": 4,
+    "owned_limit": 2,
+    "per_tile_limit": 1,
+    "map_environment_work": "paused",
+    "targeting": "existing controls only"
+  },
+  "content": {
+    "bastion": [
+      "Oathseal",
+      "Ringing Plate",
+      "Steadfast",
+      "Last Plate"
+    ],
+    "vanguard": [
+      "Ferric Shards",
+      "Split Fault",
+      "Clearing Wake",
+      "Rallypoint"
+    ],
+    "precision": [
+      "Parting Edge",
+      "Closing Cut",
+      "Rearward Round",
+      "Threading"
+    ],
+    "phase": [
+      "Gravemark",
+      "Reelstep",
+      "Phase Pocket",
+      "Evasive Step"
+    ],
+    "solace": [
+      "Steadfast Note",
+      "Shelter Chime",
+      "Rescue Dose",
+      "Restorative Reserve"
+    ],
+    "arcana": [
+      "Prism Rail",
+      "Mirror Rune",
+      "Cinder Crown",
+      "Phoenix Wake"
+    ]
+  },
+  "progression": {
+    "base_unlock_marks": 8,
+    "base_prerequisites": [],
+    "folios": 6,
+    "marks_per_folio": 12,
+    "total_marks_all_content": 80,
+    "class_ownership_attachment_lock": false,
+    "draft_opportunities": [
+      "opening",
+      "recruit",
+      "recruit_3"
+    ],
+    "all_regions": true,
+    "replacement": "Explicit optional one-for-one comparison; cancel/skip retain old ownership; compatible host auto-transfers; incompatible new effect stays loose; failed save rolls back ownership and attachments."
+  },
+  "combat_rules": {
+    "effects": "Positive-only, trait-compatible behavior changes; no HP/Guard costs or prescribed named-tile combinations.",
+    "resources": "Actual HP restored, Guard gained/stripped/absorbed, bounded clear travel and actual source attribution.",
+    "secondary_hits": "Fixed noncritical hits tagged against enchantment recursion and native body/contact replay.",
+    "timing": "Actual tile release uses its right edge including slot 12; stored marks react to the later real triggering event; Reelstep measures actual forced motion rather than predicted travel.",
+    "compatibility": "One audited immediate-effect trait helper includes legacy Shield Ram/Sunwall/Dawn Bastion and specialty healing such as Vital Siphon/Prism Tonic; damage-only Guard scaling and delayed-only effects are not advertised as compatible."
+  },
+  "fixes_during_validation": [
+    "Retained SVG texture references to prevent white placeholders.",
+    "Ally movement events retain source credit while animating the actual moving hero.",
+    "Partially blocked hero steps shorten safely instead of being cancelled by mismatched body clearance.",
+    "Guard and healing compatibility includes real legacy and class-specialty grants.",
+    "Long owned-enchantment storage tooltips now wrap in bounded full-text native panels; no scrolling or clipping at the tested sizes."
+  ],
+  "validation": {
+    "broad": {
+      "Expected": 100,
+      "Completed": 100,
+      "Passed": 100,
+      "Failed": [],
+      "StderrBytes": 0
+    },
+    "broad_proof": "C:/Users/conne/AppData/Local/Temp/brass-class-enchantments-67c3497064f0482585bf2c500db7ec6d/broad-summary.json",
+    "broad_note": "The 100-suite run was paused between suites for the live-found trait fix; affected combat suites and the updated GPU UI suite were rerun after that correction. The subsequently added storage-tooltip suite is checked separately.",
+    "final_martial": "C:/Users/conne/AppData/Local/Temp/brass-class-enchantments-67c3497064f0482585bf2c500db7ec6d/martial_enchantments_test-1c8eb8b1cb6c497fbcf000399dc4ea40/result.json",
+    "final_arcane": "C:/Users/conne/AppData/Local/Temp/brass-class-enchantments-67c3497064f0482585bf2c500db7ec6d/arcane_enchantments_test-f40cd95a225148488e32d0eee6dcf9e4/result.json",
+    "final_class_ui": "C:/Users/conne/AppData/Local/Temp/brass-class-enchantments-67c3497064f0482585bf2c500db7ec6d/class_enchantment_ui_test-b7b3c9c4d2524ceea16384b383096e26/result.json",
+    "visual_gpu": "C:/Users/conne/AppData/Local/Temp/brass-class-enchantments-67c3497064f0482585bf2c500db7ec6d/class_enchantment_visual_test-ef41e4fcf5a94be6b4c16e4592298d24/result.json",
+    "visual_method": "All 24 SVGs and finite textured motifs are rendered from presentation fixtures; actual proc geometry, final-slot timing, source accounting and nonrecursion are checked separately in the combat suites. No new native body sheets or audio instruments are claimed.",
+    "storage_tooltip": {
+      "headless": "C:/Users/conne/AppData/Local/Temp/brass-class-enchantments-67c3497064f0482585bf2c500db7ec6d/stor_ench_tooltip_test-ea1eb0084b8a41598941870b4eb92aa8/result.json",
+      "gpu": "C:/Users/conne/AppData/Local/Temp/brass-class-enchantments-67c3497064f0482585bf2c500db7ec6d/stor_ench_tooltip_test-2a71090049fb4b908204e0358a972ef7/result.json",
+      "regression": "C:/Users/conne/AppData/Local/Temp/brass-class-enchantments-67c3497064f0482585bf2c500db7ec6d/hud_reward_drawer_test-29b96b99647440d3bcced84bf99bef23/result.json",
+      "control_cases": 120,
+      "native_hover_cases": 20,
+      "viewports": [
+        "854x480",
+        "1280x800"
+      ],
+      "unique_test_suites_covered": 101
+    },
+    "packed_release": {
+      "status": "passed",
+      "modes": 9,
+      "proof": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-enchantments-final-e2111450371a46779841b556c348d957\\result.json",
+      "bytes": 65107068,
+      "sha256": "14289784A0B317FB16D4E49A1CF372BFE8D033A6A605751AB0D4B43ED392233F",
+      "source_files": 1145,
+      "source_manifest_sha256": "CC77A6CCE47260E41EC7741547E08E7725D3A31DF757A3741F83692BBFCC0AB9",
+      "unchanged_source": true,
+      "runtime_uses_source_project_path": false,
+      "stderr_bytes": 0,
+      "tests_excluded": true
+    }
+  },
+  "live_playtest": {
+    "report": "tests/class_enchantment_live_playtest_2026_11_29.json",
+    "method": "One source-informed UI-only attempt using a byte-identical copy of an earned profile; not a blind first-time or aggregate balance test.",
+    "outcome": "Hard Brass Frontier: Act I cleared; defeated by Gilded Marshal in Act II.",
+    "verified": "Actual meta purchases, seeded offers, inline equip, rearrangement and storage, rest forge, purchase receipts, checkpoint continuation and corrected Steadfast transfer to Dawn Bastion.",
+    "third_draft": "Not reached live; comparison/cancel/replacement/rollback is controlled UI and progression test coverage."
+  },
+  "release": {
+    "status": "verified_candidate",
+    "channel": "origin/main",
+    "launcher": "C:/Users/conne/Games/Brass Aether/BrassAetherLauncher.exe",
+    "pack_sha256": "14289784A0B317FB16D4E49A1CF372BFE8D033A6A605751AB0D4B43ED392233F",
+    "note": "The single launcher installs the committed revision. Installation and executable smoke checks are recorded separately after publishing."
+  }
+}

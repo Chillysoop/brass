@@ -1,7 +1,26 @@
 extends RefCounted
 
+const Martial = preload("res://scripts/martial_enchantments.gd")
+const Arcane = preload("res://scripts/arcane_enchantments.gd")
 const LEGACY_IDS := ["guarded", "longshot", "splash"]
-const IDS := LEGACY_IDS + ["piercing", "embered", "mending"]
+const BASE_IDS := LEGACY_IDS + ["piercing", "embered", "mending"]
+const IDS := BASE_IDS + Martial.IDS + Arcane.IDS
+const CLASS_IDS := {
+	"warden": Martial.BY_CLASS.warden, "bulwark": Martial.BY_CLASS.bulwark,
+	"breaker": Martial.BY_CLASS.breaker, "lancer": Martial.BY_CLASS.lancer,
+	"duelist": Martial.BY_CLASS.duelist, "starshot": Martial.BY_CLASS.starshot,
+	"hexwright": Arcane.BY_CLASS.hexwright, "wayfarer": Arcane.BY_CLASS.wayfarer,
+	"cantor": Arcane.BY_CLASS.cantor, "apothecary": Arcane.BY_CLASS.apothecary,
+	"rune_smith": Arcane.BY_CLASS.rune_smith, "cinder_mage": Arcane.BY_CLASS.cinder_mage,
+}
+const FOLIO_CLASSES := {
+	"enchant_bastion": ["warden", "bulwark"],
+	"enchant_vanguard": ["breaker", "lancer"],
+	"enchant_precision": ["duelist", "starshot"],
+	"enchant_phase": ["hexwright", "wayfarer"],
+	"enchant_solace": ["cantor", "apothecary"],
+	"enchant_arcana": ["rune_smith", "cinder_mage"],
+}
 const GUARD_AMOUNT := 5
 const RANGE_BONUS := 100.0
 const SPLASH_RADIUS := 85.0
@@ -28,12 +47,29 @@ const ENCHANTMENTS := {
 
 
 static func info(id: String) -> Dictionary:
-	return ENCHANTMENTS.get(id, {})
+	if ENCHANTMENTS.has(id):
+		return ENCHANTMENTS[id]
+	return Martial.ENCHANTMENTS.get(id, Arcane.ENCHANTMENTS.get(id, {}))
+
+
+static func unlocked_ids(meta: Array) -> Array:
+	if "enchantments" not in meta:
+		return []
+	var result := BASE_IDS.duplicate()
+	for folio: String in FOLIO_CLASSES:
+		if folio in meta:
+			for hero_id: String in FOLIO_CLASSES[folio]:
+				result.append_array(CLASS_IDS[hero_id])
+	return result
 
 
 static func is_eligible(id: String, spec: Dictionary, tile_id := "") -> bool:
 	if spec.is_empty():
 		return false
+	if id in Martial.IDS:
+		return Martial.is_eligible(id, spec, tile_id)
+	if id in Arcane.IDS:
+		return Arcane.is_eligible(id, spec, tile_id)
 	if id == "guarded":
 		return true
 	if id == "mending":

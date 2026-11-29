@@ -133,6 +133,15 @@ const ENCHANTMENT_COLORS := {"guarded": Color("#7de4cf"), "longshot": Color("#f0
 
 static var _enemy_textures: Dictionary = {}
 static var _hero_textures: Dictionary = {}
+static var _enchantment_textures: Dictionary = {}
+const ENCHANTMENT_CLASS_COLORS := {
+	"warden": Color("#e4c78b"), "bulwark": Color("#9cdecf"),
+	"breaker": Color("#eba682"), "lancer": Color("#c4dcec"),
+	"duelist": Color("#eda9b6"), "starshot": Color("#9cceef"),
+	"hexwright": Color("#b3a3ed"), "wayfarer": Color("#9cdbe3"),
+	"cantor": Color("#f0d99a"), "apothecary": Color("#addfb0"),
+	"rune_smith": Color("#b8b9ee"), "cinder_mage": Color("#f4ad76"),
+}
 
 
 static func tile(id: String, spec: Dictionary) -> String:
@@ -386,6 +395,9 @@ static func rarity_pips(spec: Dictionary) -> String:
 
 
 static func enchantment_color(id: String) -> Color:
+	var owner := str(TileEnchantments.info(id).get("class", ""))
+	if not owner.is_empty():
+		return ENCHANTMENT_CLASS_COLORS.get(owner, Color("#9ddbd1"))
 	return ENCHANTMENT_COLORS.get(id, Color("#9ddbd1"))
 
 
@@ -418,6 +430,17 @@ static func enchantment_badge(id: String, extent := 18) -> PanelContainer:
 
 
 static func _draw_enchantment_glyph(glyph: Control, id: String, color: Color) -> void:
+	var icon_key := str(TileEnchantments.info(id).get("icon", ""))
+	if not icon_key.is_empty():
+		# Canvas draw commands outlive this callback. Retain the Texture2D so the
+		# render thread never receives a freed texture's white placeholder.
+		if not _enchantment_textures.has(id):
+			_enchantment_textures[id] = icon(icon_key)
+		var texture: Texture2D = _enchantment_textures[id]
+		if texture != null:
+			var side := minf(glyph.size.x, glyph.size.y) - 2.0
+			glyph.draw_texture_rect(texture, Rect2((glyph.size - Vector2.ONE * side) * 0.5, Vector2.ONE * side), false)
+		return
 	var center := glyph.size * 0.5
 	var scale_factor := minf(glyph.size.x, glyph.size.y) / 14.0
 	var stroke := maxf(1.0, 1.5 * scale_factor)

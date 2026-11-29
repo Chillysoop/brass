@@ -71,13 +71,20 @@ const META_NODES := {
 	"shot_artifice": {"label": "Marksman's Arsenal", "description": "Find Shot upgrades in rewards and shops, and unlock Shot at the Traveling Smith.", "cost": 14, "requires": ["purse"]},
 	"guard_artifice": {"label": "Bastion Workshop", "description": "Find Guard upgrades in rewards and shops, and unlock Guard at the Traveling Smith.", "cost": 14, "requires": ["stout_start"]},
 	"navigation": {"label": "Pathfinder's Chart", "description": "Find wagers, relic brokers, and optional elite bounties at mystery nodes.", "cost": 12, "requires": ["purse"]},
-	"enchantments": {"label": "Tile Enchantments", "description": "Draft movable enchantments after the Brass Frontier opening and after recruitment.", "cost": 8, "requires": ["curated_cache"]},
+	"enchantments": {"label": "Tile Enchantments", "description": "Draft movable enchantments after the opening battle and after each recruitment in every region. Keep two, and optionally replace one at a later draft.", "cost": 8, "requires": []},
+	"enchant_bastion": {"label": "Bastion Folio", "description": "Add four Warden and Bulwark enchantments to future drafts.", "cost": 12, "requires": ["enchantments"]},
+	"enchant_vanguard": {"label": "Vanguard Folio", "description": "Add four Breaker and Lancer enchantments to future drafts.", "cost": 12, "requires": ["enchantments"]},
+	"enchant_precision": {"label": "Precision Folio", "description": "Add four Duelist and Starshot enchantments to future drafts.", "cost": 12, "requires": ["enchantments"]},
+	"enchant_phase": {"label": "Phase Folio", "description": "Add four Hexwright and Wayfarer enchantments to future drafts.", "cost": 12, "requires": ["enchantments"]},
+	"enchant_solace": {"label": "Solace Folio", "description": "Add four Cantor and Apothecary enchantments to future drafts.", "cost": 12, "requires": ["enchantments"]},
+	"enchant_arcana": {"label": "Arcana Folio", "description": "Add four Rune Smith and Cinder Mage enchantments to future drafts.", "cost": 12, "requires": ["enchantments"]},
 	"motion_folio": {"label": "Motion Folio", "description": "Unlock Wakehook Spool and Breakwater Seed for future starter drafts, shops and elite rewards.", "cost": 10, "requires": []},
 	"restoration_folio": {"label": "Restoration Folio", "description": "Unlock Overflow Lantern and Mercy Distiller for future starter drafts, shops and elite rewards.", "cost": 10, "requires": []},
 	"resonance_folio": {"label": "Resonance Folio", "description": "Unlock Echo Prism and Palimpsest Seal for future starter drafts, shops and elite rewards.", "cost": 12, "requires": []},
 	"cadence_folio": {"label": "Cadence Folio", "description": "Unlock Cadence Wheel and Sanctuary Censer for future starter drafts, shops and elite rewards.", "cost": 12, "requires": []},
 }
-const ENCHANTMENT_DRAFTS := ["opening", "recruit"]
+const ENCHANTMENT_FOLIOS := TileEnchantments.FOLIO_CLASSES
+const ENCHANTMENT_DRAFTS := ["opening", "recruit", "recruit_3"]
 const TILE_RARITIES := ["common", "uncommon", "rare", "epic", "legendary"]
 const NODE_LABELS := {
 	"battle": ["Dust Patrol", "Gate Watch", "Scrap Brigade", "Piston Guard", "Wall Patrol", "Relay Duel"],
@@ -419,7 +426,7 @@ func _valid_save_run(record: Dictionary, inventory: Dictionary) -> bool:
 		if not record.get(field) is Array:
 			return false
 	if not _valid_id_list(record.get("enchantments", []), TileEnchantments.IDS, 2) \
-			or not _valid_id_list(record.get("enchantment_drafts", []), ENCHANTMENT_DRAFTS, 2):
+			or not _valid_id_list(record.get("enchantment_drafts", []), ENCHANTMENT_DRAFTS, 3):
 		return false
 	if phase == "enchantment" and not _valid_id_list(record.offers, TileEnchantments.IDS, 3):
 		return false
@@ -1637,15 +1644,16 @@ func _completed_enchantment_drafts() -> Array:
 
 
 func _draft_enchantments() -> Array:
-	if data.location != "brass" or "enchantments" not in profile.meta:
+	if "enchantments" not in profile.meta:
 		return []
 	var opening: bool = data.node.type == "opening"
 	var recruitment: bool = data.node.type == "battle" and int(data.segment) >= 2 and data.heroes.size() >= 2
-	var stage := "opening" if opening else "recruit"
+	var stage := _enchantment_stage()
 	var held := enchantments()
-	if (not opening and not recruitment) or stage in _completed_enchantment_drafts() or held.size() >= 2:
+	if (not opening and not recruitment) or stage in _completed_enchantment_drafts():
 		return []
-	var pool := TileEnchantments.IDS.filter(func(id: String): return id not in held and (recruitment or id != "mending"))
+	var pool := TileEnchantments.unlocked_ids(profile.meta).filter(func(id: String):
+		return id not in held and (recruitment or id != "mending"))
 	var rows: Array = loadout.lanes + loadout.storage
 	var fitting := pool.filter(func(id: String):
 		return rows.any(func(row: Array): return row.any(func(item: Dictionary):
@@ -1654,6 +1662,12 @@ func _draft_enchantments() -> Array:
 	var other := pool.filter(func(id: String): return id not in fitting)
 	pick.append_array(_sample(other, 3 - pick.size(), int(data.seed), _node_salt(142)))
 	return pick
+
+
+func _enchantment_stage() -> String:
+	if data.node.type == "opening":
+		return "opening"
+	return "recruit_3" if data.heroes.size() >= 3 else "recruit"
 
 
 func _pending_enchantment_ids() -> Array:
@@ -1666,33 +1680,50 @@ func enchantment_offers() -> Array:
 	return _pending_enchantment_ids().map(func(id: String): return TileEnchantments.info(id).duplicate())
 
 
-func choose_enchantment(id: String, destination := {}) -> bool:
+func choose_enchantment(id: String, destination := {}, replaced_id := "") -> bool:
 	if data.get("phase") != "enchantment" or (id != "skip" and id not in _pending_enchantment_ids()):
 		return false
-	var stage := "opening" if data.node.type == "opening" else "recruit"
+	var stage := _enchantment_stage()
 	var completed := _completed_enchantment_drafts()
 	var held := enchantments()
-	if stage in completed or (id != "skip" and (id in held or held.size() >= 2)):
+	if stage in completed or (id != "skip" and id in held):
 		return false
+	if not replaced_id.is_empty() and (id == "skip" or replaced_id not in held or held.size() != 2):
+		return false
+	if id != "skip" and held.size() >= 2 and replaced_id.is_empty():
+		return false
+	var resolved_destination: Dictionary = destination.duplicate()
+	if not replaced_id.is_empty() and resolved_destination.is_empty():
+		resolved_destination = enchantment_replacement_destination(replaced_id, id)
 	var before_loadout: Variant = null
 	var equipped_tile := ""
-	if not destination.is_empty():
-		var rows: Array = loadout.storage if destination.has("row") else loadout.lanes
-		var row := int(destination.get("row", destination.get("lane", -1)))
+	var equipped_item: Dictionary = {}
+	if not resolved_destination.is_empty():
+		var rows: Array = loadout.storage if resolved_destination.has("row") else loadout.lanes
+		var row := int(resolved_destination.get("row", resolved_destination.get("lane", -1)))
 		if id == "skip" or row < 0 or row >= rows.size():
 			return false
 		var item_index: int = rows[row].find_custom(func(item: Dictionary):
-			return item.start == destination.get("start", -1) and item.id == destination.get("id", "")
+			return item.start == resolved_destination.get("start", -1) and item.id == resolved_destination.get("id", "")
 		)
 		if item_index < 0:
 			return false
 		var item: Dictionary = rows[row][item_index]
 		if not TileEnchantments.is_eligible(id, ArenaSim.TILES.get(item.id, {}), item.id):
 			return false
-		before_loadout = loadout.duplicate(true)
-		item.enchantment = id
+		equipped_item = item
 		equipped_tile = ArenaSim.TILES[item.id].label
 	var before := data.duplicate(true)
+	if not replaced_id.is_empty() or not equipped_item.is_empty():
+		before_loadout = loadout.duplicate(true)
+	if not replaced_id.is_empty():
+		for row: Array in loadout.lanes + loadout.storage:
+			for item: Dictionary in row:
+				if item.get("enchantment", "") == replaced_id:
+					item.erase("enchantment")
+		held.erase(replaced_id)
+	if not equipped_item.is_empty():
+		equipped_item.enchantment = id
 	if id != "skip":
 		held.append(id)
 		var label: String = TileEnchantments.info(id).label
@@ -1704,6 +1735,20 @@ func choose_enchantment(id: String, destination := {}) -> bool:
 	data.offers = []
 	data.phase = "map"
 	return _save_run_change(before, {}, before_loadout)
+
+
+func enchantment_replacement_destination(old_id: String, new_id: String) -> Dictionary:
+	for inventory: String in ["lanes", "storage"]:
+		var rows: Array = loadout[inventory]
+		for row in range(rows.size()):
+			for item: Dictionary in rows[row]:
+				if item.get("enchantment", "") != old_id \
+						or not TileEnchantments.is_eligible(new_id, ArenaSim.TILES.get(item.id, {}), item.id):
+					continue
+				var destination := {"id": item.id, "start": item.start}
+				destination["row" if inventory == "storage" else "lane"] = row
+				return destination
+	return {}
 
 
 func enchantments() -> Array:

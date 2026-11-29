@@ -12,6 +12,7 @@ class FolioMarker extends Button:
 
 const GameIcons = preload("res://scripts/game_icons.gd")
 const DiscoveryRelics = preload("res://scripts/discovery_relics.gd")
+const TileEnchantments = preload("res://scripts/tile_enchantments.gd")
 
 signal purchase_requested(id: String)
 signal back_requested
@@ -44,6 +45,11 @@ const ART_KEYS := {"shot_artifice": "shot", "guard_artifice": "guard", "navigati
 	"resonance_folio": "resonance-folio", "cadence_folio": "cadence-folio"}
 const FOLIO_POINTS := {"motion_folio": Vector2(0.25, 0.28), "restoration_folio": Vector2(0.75, 0.28),
 	"resonance_folio": Vector2(0.25, 0.75), "cadence_folio": Vector2(0.75, 0.75)}
+const ENCHANTMENT_POINTS := {
+	"enchant_bastion": Vector2(0.25, 0.16), "enchant_vanguard": Vector2(0.75, 0.16),
+	"enchant_precision": Vector2(0.25, 0.48), "enchant_phase": Vector2(0.75, 0.48),
+	"enchant_solace": Vector2(0.25, 0.80), "enchant_arcana": Vector2(0.75, 0.80),
+}
 
 var _entries: Dictionary = {}
 var _buttons: Dictionary = {}
@@ -88,13 +94,22 @@ func render(marks: int, entries: Array, purchase_enabled := true) -> void:
 		_entries[entry.id] = entry
 	for id: String in ART_KEYS:
 		_icon_textures[id] = GameIcons.icon(ART_KEYS[id])
+	for id: String in ENCHANTMENT_POINTS:
+		var effects: Array = _entries.get(id, {}).get("enchantment_ids", [])
+		if not effects.is_empty():
+			_icon_textures[id] = GameIcons.icon(str(TileEnchantments.info(effects[0]).get("icon", "")))
 	_marks_label.text = "◆  %d Aether Marks" % marks
 	_rebuild_markers()
 	_fit_layout()
 
 
 func _visible_ids() -> Array:
-	return _entries.keys().filter(func(id: String): return FOLIO_POINTS.has(id) == (_section == "folios"))
+	return _entries.keys().filter(func(id: String):
+		if _section == "enchantments":
+			return ENCHANTMENT_POINTS.has(id)
+		if _section == "folios":
+			return FOLIO_POINTS.has(id)
+		return not FOLIO_POINTS.has(id) and not ENCHANTMENT_POINTS.has(id))
 
 
 func _set_section(section: String) -> void:
@@ -206,9 +221,9 @@ func _build() -> void:
 	tabs.name = "ChartSections"
 	tabs.add_theme_constant_override("separation", 8)
 	chart_stack.add_child(tabs)
-	for section: String in ["foundations", "folios"]:
-		var tab := _button("Foundations" if section == "foundations" else "Relic Folios", _set_section.bind(section), false)
-		tab.name = "ChartFoundations" if section == "foundations" else "ChartRelicFolios"
+	for section: String in ["foundations", "folios", "enchantments"]:
+		var tab := _button({"foundations": "Foundations", "folios": "Relic Folios", "enchantments": "Enchantments"}[section], _set_section.bind(section), false)
+		tab.name = {"foundations": "ChartFoundations", "folios": "ChartRelicFolios", "enchantments": "ChartEnchantments"}[section]
 		tab.toggle_mode = true
 		tab.size_flags_horizontal = SIZE_EXPAND_FILL
 		tab.custom_minimum_size.y = 38
@@ -296,6 +311,7 @@ func _fit_layout() -> void:
 	if _layout == null:
 		return
 	_compact = size.x < 1100 or size.y < 650
+	var short_window := size.y < 540
 	for side: String in ["left", "right"]:
 		_margin.add_theme_constant_override("margin_" + side, 16 if _compact else 30)
 	for side: String in ["top", "bottom"]:
@@ -310,11 +326,11 @@ func _fit_layout() -> void:
 	_graph.custom_minimum_size = Vector2(330, 250) if _compact else Vector2(530, 380)
 	_detail_border.custom_minimum_size.x = 266 if _compact else 335
 	_detail_inner.add_theme_stylebox_override("panel", _box(INK, Color("#584b42"), 11, 1, 12 if _compact else 22))
-	_detail_stack.add_theme_constant_override("separation", 6 if _compact else 13)
-	_detail_icon.custom_minimum_size.y = 52 if _compact else 140
-	_detail_title.add_theme_font_size_override("font_size", 22 if _compact else 31)
+	_detail_stack.add_theme_constant_override("separation", 5 if short_window else 6 if _compact else 13)
+	_detail_icon.custom_minimum_size.y = 36 if short_window else 52 if _compact else 140
+	_detail_title.add_theme_font_size_override("font_size", 20 if short_window else 22 if _compact else 31)
 	_detail_kind.add_theme_font_size_override("font_size", 13 if _compact else 15)
-	_detail_copy.add_theme_font_size_override("font_size", 15 if _compact else 20)
+	_detail_copy.add_theme_font_size_override("font_size", 14 if short_window else 15 if _compact else 20)
 	_detail_state.add_theme_font_size_override("font_size", 14 if _compact else 16)
 	_detail_requires.add_theme_font_size_override("font_size", 13 if _compact else 15)
 	_unlock.custom_minimum_size.y = 42 if _compact else 60
@@ -325,6 +341,7 @@ func _fit_layout() -> void:
 		tab.add_theme_font_size_override("font_size", 15 if _compact else 18)
 	_graph.queue_redraw()
 	_detail_icon.queue_redraw()
+	_place_markers()
 
 
 func _add_marker(id: String) -> void:
@@ -332,6 +349,8 @@ func _add_marker(id: String) -> void:
 	var marker := FolioMarker.new()
 	if FOLIO_POINTS.has(id):
 		marker.preview = _folio_preview.bind(id)
+	elif ENCHANTMENT_POINTS.has(id):
+		marker.preview = _enchantment_preview.bind(id)
 	marker.name = id
 	marker.text = entry.label
 	marker.tooltip_text = entry.label + " · " + _state_name(entry)
@@ -354,14 +373,19 @@ func _add_marker(id: String) -> void:
 func _place_markers() -> void:
 	for id: String in _buttons:
 		var marker: Button = _buttons[id]
-		marker.position = _point(id) * _graph.size - Vector2(45, 43)
-		marker.size = Vector2(90, 86)
+		var dimensions := Vector2(100, 77) if _compact else Vector2(130, 104)
+		if _section != "enchantments":
+			dimensions = Vector2(90, 86)
+		marker.position = _point(id) * _graph.size - Vector2(dimensions.x * 0.5, 30 if _compact and _section == "enchantments" else 43)
+		marker.size = dimensions
 	_graph.queue_redraw()
 
 
 func _point(id: String) -> Vector2:
 	if FOLIO_POINTS.has(id):
 		return FOLIO_POINTS[id]
+	if ENCHANTMENT_POINTS.has(id):
+		return ENCHANTMENT_POINTS[id]
 	if POINTS.has(id):
 		return POINTS[id]
 	var index := _entries.keys().find(id)
@@ -440,18 +464,19 @@ func _draw_graph() -> void:
 	if bounds.x < 1 or bounds.y < 1:
 		return
 	var center := ORIGIN * bounds
-	for radius: float in [65.0, 91.0, 130.0]:
-		_graph.draw_arc(center, radius, 0, TAU, 80, Color(BRONZE, 0.29), 1.0, true)
-	for id: String in _visible_ids():
-		var entry: Dictionary = _entries[id]
-		var destination := _point(id) * bounds
-		var prerequisites: Array = entry.get("prerequisites", [])
-		if prerequisites.is_empty():
-			_draw_edge(center, destination, entry.purchased, entry.available)
-		for parent: String in prerequisites:
-			if _buttons.has(parent):
-				_draw_edge(_point(parent) * bounds, destination, entry.purchased, entry.available)
-	_draw_medallion(_graph, center, 39.0, BRASS, "origin", false)
+	if _section != "enchantments":
+		for radius: float in [65.0, 91.0, 130.0]:
+			_graph.draw_arc(center, radius, 0, TAU, 80, Color(BRONZE, 0.29), 1.0, true)
+		for id: String in _visible_ids():
+			var entry: Dictionary = _entries[id]
+			var destination := _point(id) * bounds
+			var prerequisites: Array = entry.get("prerequisites", [])
+			if prerequisites.is_empty():
+				_draw_edge(center, destination, entry.purchased, entry.available)
+			for parent: String in prerequisites:
+				if _buttons.has(parent):
+					_draw_edge(_point(parent) * bounds, destination, entry.purchased, entry.available)
+		_draw_medallion(_graph, center, 39.0, BRASS, "origin", false)
 	for id: String in _visible_ids():
 		var entry: Dictionary = _entries[id]
 		var point := _point(id) * bounds
@@ -459,13 +484,15 @@ func _draw_graph() -> void:
 		var marker: Button = _buttons[id]
 		var focused := marker.has_focus() or marker.is_hovered()
 		var icon := id if entry.available or entry.purchased else "lock"
-		_draw_medallion(_graph, point, 35.0, accent, icon, id == _selected or focused)
-		if _section == "folios" and not entry.purchased and entry.available:
-			GameIcons.draw_lock(_graph, point, 42, false)
+		var radius := 23.0 if _compact and _section == "enchantments" else 35.0
+		_draw_medallion(_graph, point, radius, accent, icon, id == _selected or focused)
+		if _section in ["folios", "enchantments"] and not entry.purchased and entry.available:
+			GameIcons.draw_lock(_graph, point, 32 if _compact and _section == "enchantments" else 42, false)
 		if entry.purchased:
 			_graph.draw_circle(point + Vector2(26, -24), 6, TEAL, true, -1, true)
 		var title: String = entry.label
-		_draw_centered(_graph, title, point + Vector2(0, 60), 14 if _compact else 18, CREAM if entry.available or entry.purchased else MUTED)
+		var caption_y := 43 if _compact and _section == "enchantments" else 60
+		_draw_centered(_graph, title, point + Vector2(0, caption_y), 13 if _compact and _section == "enchantments" else 14 if _compact else 18, CREAM if entry.available or entry.purchased else MUTED)
 
 
 func _draw_edge(start: Vector2, finish: Vector2, owned: bool, available: bool) -> void:
@@ -490,8 +517,44 @@ func _draw_detail_icon() -> void:
 		_detail_icon.draw_arc(center, radius + 12, 0, TAU, 84, Color(BRONZE, 0.4), 1.0, true)
 		var icon := _selected if entry.available or entry.purchased else "lock"
 		_draw_medallion(_detail_icon, center, radius, _state_color(entry), icon, true)
-		if _section == "folios" and not entry.purchased and entry.available:
+		if _section in ["folios", "enchantments"] and not entry.purchased and entry.available:
 			GameIcons.draw_lock(_detail_icon, center, 36 if _compact else 62, false)
+
+
+func _enchantment_preview(id: String) -> Control:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", _box(INK, BRASS, 10, 1, 10))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 12)
+	panel.add_child(grid)
+	grid.minimum_size_changed.connect(func():
+		panel.reset_size.call_deferred()
+		if panel.is_inside_tree():
+			var popup := panel.get_parent()
+			if popup is Window and popup != panel.get_tree().root:
+				popup.reset_size.call_deferred())
+	for enchantment_id: String in _entries.get(id, {}).get("enchantment_ids", []):
+		var spec: Dictionary = TileEnchantments.info(enchantment_id)
+		var stack := VBoxContainer.new()
+		stack.custom_minimum_size.x = 250
+		stack.size_flags_horizontal = SIZE_EXPAND_FILL
+		stack.add_theme_constant_override("separation", 4)
+		grid.add_child(stack)
+		var title := HBoxContainer.new()
+		title.add_theme_constant_override("separation", 7)
+		stack.add_child(title)
+		title.add_child(GameIcons.enchantment_badge(enchantment_id, 28))
+		var label := _label(str(spec.label), 16, CREAM, true)
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.size_flags_horizontal = SIZE_EXPAND_FILL
+		title.add_child(label)
+		var copy := _label(str(spec.description), 13, CREAM)
+		copy.name = "EnchantmentRules_" + enchantment_id
+		copy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		stack.add_child(copy)
+	return panel
 
 
 func _folio_preview(id: String) -> Control:

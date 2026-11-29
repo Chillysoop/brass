@@ -7,6 +7,13 @@ class StoredTileButton extends Button:
 		return preview.call()
 
 
+class EnchantmentLabel extends Label:
+	var preview: Callable
+
+	func _make_custom_tooltip(_for_text: String) -> Object:
+		return preview.call()
+
+
 const ICON := preload("res://assets/icons/storage.svg")
 const GameIcons = preload("res://scripts/game_icons.gd")
 const CombatIcons = preload("res://scripts/combat_icons.gd")
@@ -173,28 +180,65 @@ func _render_enchantments(enchantments: Array) -> void:
 		_enchantment_rows.add_child(row)
 		row.add_child(GameIcons.enchantment_badge(id, 19))
 		var caption := "%s · %s" % [info.label, "Unequipped" if entry.host.is_empty() else entry.host]
-		var label := _label(caption, 12 if _docked else 14, GameIcons.enchantment_color(id))
+		var label := EnchantmentLabel.new()
+		label.name = "HeldEnchantmentCaption_" + id
+		label.text = caption
+		label.add_theme_font_size_override("font_size", 12 if _docked else 14)
+		label.add_theme_color_override("font_color", GameIcons.enchantment_color(id))
+		label.preview = func(): return _enchantment_preview(id, caption, str(info.description))
 		label.size_flags_horizontal = SIZE_EXPAND_FILL
 		label.size_flags_vertical = SIZE_SHRINK_CENTER
 		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		label.mouse_filter = MOUSE_FILTER_PASS
 		label.tooltip_text = "%s\n%s" % [caption, info.description]
 		row.add_child(label)
-		var button := _button(entry.button, func(): _host.storage_enchant_selected(id))
-		button.name = "EnchantSelected_" + id
-		button.accessibility_name = "%s %s" % [entry.button, info.label]
-		button.disabled = not entry.eligible
+		var accessibility := "%s %s" % [entry.button, info.label]
 		var detail: String = info.description
 		if not entry.eligible:
 			detail = "Select a compatible tile in storage or on the timeline.\n" + detail
 		elif not entry.replaced.is_empty():
 			var replaced: String = TileEnchantments.info(entry.replaced).label
-			button.accessibility_name = "Equip %s in place of %s" % [info.label, replaced]
+			accessibility = "Equip %s in place of %s" % [info.label, replaced]
 			detail = "%s returns to the available enchantments.\n%s" % [replaced, detail]
+		var button := _button(entry.button, func(): _host.storage_enchant_selected(id),
+			func(): return _enchantment_preview(id, str(info.label), detail))
+		button.name = "EnchantSelected_" + id
+		button.accessibility_name = accessibility
+		button.disabled = not entry.eligible
 		button.tooltip_text = detail
 		if _docked:
 			button.add_theme_font_size_override("font_size", 12)
 		row.add_child(button)
+
+
+func _enchantment_preview(id: String, caption: String, detail: String) -> Control:
+	var panel := PanelContainer.new()
+	panel.name = "StorageEnchantmentTooltip_" + id
+	panel.add_theme_stylebox_override("panel", _box(INK, GameIcons.enchantment_color(id), 8))
+	var stack := VBoxContainer.new()
+	stack.custom_minimum_size.x = minf(360.0, maxf(1.0, get_viewport_rect().size.x - 24.0)) - 16.0
+	stack.add_theme_constant_override("separation", 6)
+	panel.add_child(stack)
+	var title := HBoxContainer.new()
+	title.add_theme_constant_override("separation", 7)
+	stack.add_child(title)
+	title.add_child(GameIcons.enchantment_badge(id, 24))
+	var heading := _label(caption, 14, CREAM)
+	heading.name = "StorageEnchantmentTooltipCaption"
+	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.add_child(heading)
+	var copy := _label(detail, 13, CREAM)
+	copy.name = "StorageEnchantmentTooltipRules"
+	copy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	stack.add_child(copy)
+	stack.minimum_size_changed.connect(func():
+		panel.reset_size.call_deferred()
+		if panel.is_inside_tree():
+			var popup := panel.get_parent()
+			if popup is Window and popup != panel.get_tree().root:
+				popup.reset_size.call_deferred())
+	return panel
 
 
 func show_message(message: String) -> void:

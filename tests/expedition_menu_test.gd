@@ -454,12 +454,7 @@ func _check_enchantment_reward() -> void:
 	var details := chart.find_child("SelectedUpgrade", true, false) as Label
 	_check(details != null and details.text == "Tile Enchantments", "The Aether Chart shows the enchantment unlock.")
 	var unlock := chart.find_child("UnlockUpgrade", true, false) as Button
-	_check(unlock != null and unlock.disabled, "Tile Enchantments requires Gravity Hook.")
-	await _press_named(chart, "stout_start")
-	await _press_named(chart, "UnlockUpgrade")
-	await _press_named(chart, "curated_cache")
-	await _press_named(chart, "UnlockUpgrade")
-	await _press_named(chart, "enchantments")
+	_check(unlock != null and not unlock.disabled, "Tile Enchantments is available without a stat prerequisite.")
 	var before := int(run.profile.marks)
 	await _press_named(chart, "UnlockUpgrade")
 	_check("enchantments" in run.profile.meta and int(run.profile.marks) == before - 8,

@@ -96,6 +96,7 @@ var _class_roster: ClassRosterMenu
 var _choosing_starter := false
 var _display_font: SystemFont
 var _battle_overlay := false
+var _replacement_enchantment := ""
 
 
 func configure(host: Control) -> void:
@@ -152,6 +153,8 @@ func render(model, page_override: String = "", battle_overlay := false) -> void:
 		child.queue_free()
 	show()
 	var phase: String = page_override if not page_override.is_empty() else _run.data.get("phase", "menu")
+	if phase != "enchantment":
+		_replacement_enchantment = ""
 	if phase == "menu":
 		_expedition_menu.show()
 		_expedition_menu.render(_run)
@@ -165,7 +168,7 @@ func render(model, page_override: String = "", battle_overlay := false) -> void:
 		_class_roster.show()
 		_render_class_roster()
 		return
-	var compact_classes := phase in ["hero", "recruit", "masteries", "starter", "recruit_starter"] and get_viewport_rect().size.y < 680.0
+	var compact_classes := phase in ["hero", "recruit", "masteries", "starter", "recruit_starter", "enchantment"] and get_viewport_rect().size.y < 680.0
 	_shell(phase, compact_classes)
 	match phase:
 		"hero", "relic", "starter", "recruit", "recruit_starter": _draft(phase, compact_classes)
@@ -1259,28 +1262,85 @@ func _claim_boss_relic(id: String) -> void:
 
 
 func _enchantment_draft() -> void:
-	_page_title("Choose an enchantment", "Claim it for Tile storage or equip it now.")
+	if not _replacement_enchantment.is_empty():
+		_enchantment_replacement()
+		return
+	var full: bool = _run.enchantments().size() >= 2
+	var compact := get_viewport_rect().size.y < 680.0
+	_page_title("Choose an enchantment", "You keep two. Choose an offer to compare a replacement." if full \
+		else "Claim for Tile storage or equip on a compatible tile.", compact)
 	var cards := _cards_row()
 	cards.size_flags_vertical = SIZE_SHRINK_BEGIN
 	for offer: Dictionary in _run.enchantment_offers():
 		var id: String = offer.id
 		var tone := GameIcons.enchantment_color(id)
-		var card := _panel_stack(cards, Vector2(0, 180), true)
-		card.get_parent().add_theme_stylebox_override("panel", _box(PANEL, tone.darkened(0.50), 9, 14))
-		var badge := GameIcons.enchantment_badge(id, 48)
+		var card := _panel_stack(cards, Vector2(0, 0), true)
+		card.add_theme_constant_override("separation", 5 if compact else 9)
+		card.get_parent().add_theme_stylebox_override("panel", _box(PANEL, tone.darkened(0.50), 9, 10 if compact else 14))
+		var badge := GameIcons.enchantment_badge(id, 32 if compact else 48)
 		card.add_child(badge)
-		var button := _button(offer.label, func(): _claim_enchantment(id), true)
+		var button := _button(offer.label, func(): _claim_enchantment(id), true, compact)
 		button.name = "Enchantment_" + id
 		button.accessibility_name = "Claim %s. %s" % [offer.label, offer.description]
 		card.add_child(button)
-		var description := TileKeywords.description(offer.description, 16, MUTED)
+		var description := TileKeywords.description(offer.description, 13 if compact else 16, MUTED)
+		description.name = "EnchantmentRules_" + id
 		description.size_flags_vertical = SIZE_SHRINK_BEGIN
 		card.add_child(description)
 		_enable_reward_card_click(card, button)
-		_add_enchantment_equip(card, id)
+		if not full:
+			_add_enchantment_equip(card, id)
 		if card.get_parent().get_index() == 0:
 			button.grab_focus()
 	var skip := _button("Skip enchantment", func(): _claim_enchantment("skip"))
+	skip.name = "SkipEnchantment"
+	_footer_actions().add_child(skip)
+
+
+func _enchantment_replacement() -> void:
+	var compact := get_viewport_rect().size.y < 680.0
+	var incoming: Dictionary = TileEnchantments.info(_replacement_enchantment)
+	_page_title("Replace an enchantment?", "Choose which held enchantment to return. Cancel keeps both.", compact)
+	var selected := _panel_stack(_layout, Vector2.ZERO, true)
+	selected.get_parent().add_theme_stylebox_override("panel", _box(PANEL, EDGE, 9, 8 if compact else 18))
+	selected.add_theme_constant_override("separation", 3)
+	var heading := HBoxContainer.new()
+	heading.add_theme_constant_override("separation", 9)
+	selected.add_child(heading)
+	heading.add_child(GameIcons.enchantment_badge(_replacement_enchantment, 28 if compact else 40))
+	heading.add_child(_label(incoming.label, 19 if compact else 25, CREAM, true))
+	var new_rules := TileKeywords.description(incoming.description, 13 if compact else 16, CREAM)
+	new_rules.name = "IncomingEnchantmentRules"
+	selected.add_child(new_rules)
+	var cards := _cards_row()
+	cards.size_flags_vertical = SIZE_SHRINK_BEGIN
+	for old_id: String in _run.enchantments():
+		var old: Dictionary = TileEnchantments.info(old_id)
+		var card := _panel_stack(cards, Vector2.ZERO, true)
+		card.get_parent().add_theme_stylebox_override("panel", _box(PANEL, EDGE, 9, 8 if compact else 18))
+		card.add_theme_constant_override("separation", 4)
+		card.add_child(_label(old.label, 18 if compact else 23, GOLD, true))
+		var rules := TileKeywords.description(old.description, 13 if compact else 16, MUTED)
+		rules.name = "HeldEnchantmentRules_" + old_id
+		card.add_child(rules)
+		var destination: Dictionary = _run.enchantment_replacement_destination(old_id, _replacement_enchantment)
+		var result := "New enchantment stays in Tile storage."
+		if not destination.is_empty():
+			result = "New enchantment equips on %s." % ArenaSim.TILES[destination.id].label
+		var transfer := _label(result, 13 if compact else 15, TEAL)
+		transfer.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		card.add_child(transfer)
+		var replace := _button("Replace " + old.label, _claim_enchantment.bind(_replacement_enchantment, {}, old_id), true, compact)
+		replace.name = "ReplaceEnchantment_" + old_id
+		replace.accessibility_name = "Return %s for %s. %s" % [old.label, incoming.label, result]
+		card.add_child(replace)
+	var cancel := _button("Cancel", func():
+		_replacement_enchantment = ""
+		render(_run)
+	)
+	cancel.name = "CancelEnchantmentReplacement"
+	_top_actions.add_child(cancel)
+	var skip := _button("Keep both · skip draft", func(): _claim_enchantment("skip"))
 	skip.name = "SkipEnchantment"
 	_footer_actions().add_child(skip)
 
@@ -1329,8 +1389,15 @@ func _enchantment_targets(id: String) -> Array[Dictionary]:
 	return targets
 
 
-func _claim_enchantment(id: String, destination := {}) -> void:
-	if _run.choose_enchantment(id, destination) or not _run.save_error.is_empty():
+func _claim_enchantment(id: String, destination := {}, replaced_id := "") -> void:
+	if id != "skip" and replaced_id.is_empty() and _run.enchantments().size() >= 2:
+		_replacement_enchantment = id
+		render(_run)
+		return
+	if _run.choose_enchantment(id, destination, replaced_id):
+		_replacement_enchantment = ""
+		_host.run_return()
+	elif not _run.save_error.is_empty():
 		_host.run_return()
 
 
@@ -1753,6 +1820,9 @@ func _chart() -> void:
 	var entries: Array[Dictionary] = []
 	for id: String in FrontierRun.META_NODES:
 		var spec: Dictionary = FrontierRun.META_NODES[id]
+		var enchantment_ids: Array = []
+		for hero_id: String in FrontierRun.ENCHANTMENT_FOLIOS.get(id, []):
+			enchantment_ids.append_array(TileEnchantments.CLASS_IDS.get(hero_id, []))
 		var prerequisites: Array = spec.requires
 		var available := true
 		for prerequisite: String in prerequisites:
@@ -1767,16 +1837,19 @@ func _chart() -> void:
 			"prerequisites": prerequisites,
 			"purchased": id in owned,
 			"available": available,
+			"enchantment_ids": enchantment_ids,
 			"branch": {
 				"stout_start": "Vitality", "purse": "Supplies", "relic_archive": "Supplies", "navigation": "Navigation"
-			}.get(id, "Relic folio" if id in FrontierRun.DiscoveryRelics.GROUPS else "Artifice"),
+			}.get(id, "Enchantment folio" if not enchantment_ids.is_empty() else \
+				"Relic folio" if id in FrontierRun.DiscoveryRelics.GROUPS else "Artifice"),
 			"kind": {
 				"stout_start": "Starting health", "purse": "Starting gold",
 				"curated_cache": "Tile unlock", "relic_archive": "Relic unlock",
 				"blink_artifice": "Reward unlock", "wayfarers_pin": "Relic unlock", "navigation": "Event unlock",
 				"shot_artifice": "Reward unlock", "guard_artifice": "Reward unlock",
 				"enchantments": "Reward unlock"
-			}.get(id, "Relic unlock" if id in FrontierRun.DiscoveryRelics.GROUPS else "Upgrade")
+			}.get(id, "Four enchantments" if not enchantment_ids.is_empty() else \
+				"Relic unlock" if id in FrontierRun.DiscoveryRelics.GROUPS else "Upgrade")
 		})
 	_aether_chart.render(int(_run.profile.get("marks", 0)), entries, _run.data.is_empty())
 

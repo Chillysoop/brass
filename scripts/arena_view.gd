@@ -11,6 +11,7 @@ const CombatSpriteSheet = preload("res://scripts/combat_sprite_sheet.gd")
 const CombatAudio = preload("res://scripts/combat_audio.gd")
 const DiscoveryRelicVisuals = preload("res://scripts/discovery_relic_visuals.gd")
 const VanguardMasteryVisuals = preload("res://scripts/vanguard_mastery_visuals.gd")
+const ClassEnchantmentVisuals = preload("res://scripts/class_enchantment_visuals.gd")
 const WORLD_SIZE := Vector2(1000.0, 520.0)
 const MAX_CASTS := 48
 const MAX_COMBAT_NUMBERS := 64
@@ -92,6 +93,7 @@ const EFFECT_LENGTHS := {
 	"class_relic_ready": 0.52,
 	"discovery_relic": 0.52,
 	"vanguard_mastery": 0.54,
+	"class_enchantment": 0.54,
 	"class_relic_wave": 0.44,
 	"retreat": 0.46,
 	"charge": 0.50,
@@ -473,18 +475,21 @@ func _process(delta: float) -> void:
 
 
 func _register_movement_effect(kind: String, event: Dictionary) -> void:
-	_movement_recoveries[event.actor] = {"kind": kind, "age": -CURVED_CHARGE_SECONDS if kind == "charge" else -0.08}
-	if _curved_charges.erase(event.actor):
-		_positions[event.actor] = event.from
+	# Source credit can belong to a healer who moved a different hero. The body
+	# recovery and displayed route must follow the actual mover in that case.
+	var mover := str(event.get("mover", event.actor))
+	_movement_recoveries[mover] = {"kind": kind, "age": -CURVED_CHARGE_SECONDS if kind == "charge" else -0.08}
+	if _curved_charges.erase(mover):
+		_positions[mover] = event.from
 	if kind == "teleport":
-		_positions[event.actor] = event.to
+		_positions[mover] = event.to
 	elif kind == "charge":
 		var enemy_charge: bool = event.get("tile", "") in [REPAIRMASTER_DASH, VANGUARD_CHARGE]
 		var route: PackedVector2Array = event.get("route", PackedVector2Array())
 		var step_count := 2 if enemy_charge else 3
-		if route.size() >= step_count and (enemy_charge or str(event.actor).begins_with("hero_")):
-			_positions[event.actor] = route[0]
-			_curved_charges[event.actor] = {"route": route, "age": 0.0}
+		if route.size() >= step_count and (enemy_charge or mover.begins_with("hero_")):
+			_positions[mover] = route[0]
+			_curved_charges[mover] = {"route": route, "age": 0.0}
 
 
 func _advance_curved_charge(actor: String, position: Vector2, charge: Dictionary, delta: float) -> Vector2:
@@ -1872,11 +1877,21 @@ func _draw_dashed_ellipse(center: Vector2, radius: Vector2, warning: Color, widt
 
 func _draw_ground_effect(effect: Dictionary, field: Rect2) -> void:
 	var kind: String = effect.kind
-	if kind == "pull" and effect.has("discovery_relic"):
+	if kind in ["pull", "push"] and (effect.has("discovery_relic") or effect.has("class_enchantment")):
 		return # The real movement uses the Wakehook's textured flourish below.
 	var from_point := _project(effect.from, field)
 	var to_point := _project(effect.to, field)
 	var progress := float(effect.age) / float(EFFECT_LENGTHS[kind])
+	if kind == "class_enchantment":
+		var size_scale := clampf(minf(field.size.x / WORLD_SIZE.x, field.size.y / WORLD_SIZE.y), 0.52, 1.3)
+		var route := PackedVector2Array()
+		for point: Vector2 in effect.get("enchantment_path", PackedVector2Array()):
+			route.append(_project(point, field))
+		var contacts := []
+		for point: Vector2 in effect.get("contact_points", []):
+			contacts.append(_project(point, field))
+		ClassEnchantmentVisuals.draw(self, effect, from_point, to_point, progress, size_scale, route, contacts)
+		return
 	if kind == "discovery_relic":
 		var size_scale := clampf(minf(field.size.x / WORLD_SIZE.x, field.size.y / WORLD_SIZE.y), 0.52, 1.3)
 		DiscoveryRelicVisuals.draw(self, effect, from_point, to_point, progress, size_scale)

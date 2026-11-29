@@ -48,7 +48,7 @@ Twelve new native Sprite Fusion body actions use 138 reviewed frames with per-fr
 
 At **3×**, brief positive Guard and healing gains combine by recipient to reduce number clutter. Damage, critical hits, blocked hits and Guard absorption remain separate. The totals still match combat stats, and 1×/2× feedback is unchanged. Map environmental work remains paused.
 
-The Aether Chart now has **Foundations** and **Relic Folios** tabs. Folios unlock eight new shared relics in pairs, adding them to future starter drafts, shops and elite rewards. These are independent content purchases using earned Marks, with no stat-upgrade prerequisite. Purchases remain available only between expeditions. Hover or focus a folio to inspect both complete relic rules before spending Marks.
+The Aether Chart now has **Foundations**, **Relic Folios**, and **Enchantments** tabs. Relic folios unlock eight new shared relics in pairs, adding them to future starter drafts, shops and elite rewards. These are independent content purchases using earned Marks, with no stat-upgrade prerequisite. Purchases remain available only between expeditions. Hover or focus a folio to inspect its complete rules before spending Marks.
 
 | Folio | Marks | Relics |
 | --- | --- | --- |
@@ -147,7 +147,22 @@ Starshot retains Surveyor and Cover Fire and adds **Starfall Cadence** and **Cro
 
 Cinder Mage can ignite a foe hit within three beats of a push or pull once per loop. **Sear** is a one-beat shot that deals extra damage to burning enemies. **Wildfire Globe** ignites its target and spreads Burn to nearby enemies if the target was already burning. The flame beside an enemy's health shows how many Burn beats remain.
 
-Unlock **Tile Enchantments** on the Aether Chart after **Gravity Hook**. Brass Frontier then drafts three options after the opening reward and again after both heroes resolve their first regular combat rewards following recruitment. Options vary by seed and favor tiles you already own. The pool includes **Guarded**, **Longshot**, **Splash**, **Piercing**, **Embered**, and **Mending**. Select a tile with **Tile storage** open to attach or move either enchantment between fights. Each tile can carry one enchantment, marked with a badge. Compatible forge upgrades keep an enchantment attached. A discard or incompatible upgrade frees it for another tile.
+Unlock **Tile Enchantments** independently on the Aether Chart for **8 Marks**. All four regions then draft three options after the opening reward and after the first regular combat rewards following each recruitment. Options vary by seed and favor equipment you already own. The original pool remains **Guarded**, **Longshot**, **Splash**, **Piercing**, **Embered**, and **Mending**. Six additional content folios cost **12 Marks each**, require only Tile Enchantments, and add four effects apiece. Hover a folio to read all four rules before purchasing. Existing purchases, owned equipment and saved offers remain usable.
+
+| Enchantment folio | Class themes | New enchantments |
+| --- | --- | --- |
+| Bastion | Warden, Bulwark | Oathseal, Ringing Plate, Steadfast, Last Plate |
+| Vanguard | Breaker, Lancer | Ferric Shards, Split Fault, Clearing Wake, Rallypoint |
+| Precision | Duelist, Starshot | Parting Edge, Closing Cut, Rearward Round, Threading |
+| Phase | Hexwright, Wayfarer | Gravemark, Reelstep, Phase Pocket, Evasive Step |
+| Solace | Cantor, Apothecary | Steadfast Note, Shelter Chime, Rescue Dose, Restorative Reserve |
+| Arcana | Rune Smith, Cinder Mage | Prism Rail, Mirror Rune, Cinder Crown, Phoenix Wake |
+
+Class themes do not restrict the wearer: attachment depends on the tile's attack, Guard, healing, ranged, fire or movement traits. Effects change geometry, movement, protection and follow-up opportunities without HP or Guard costs. They use actual travel, restored HP and absorbed Guard; walls, living bodies, resistance, expiry and per-placement limits still apply. All 24 have original SVG sigils and finite textured flourishes, authored with `python tools/bake_class_enchantment_icons.py`. Passive effects retain their source credit and do not replay a weapon or body action. Fixed extra strikes do not roll criticals or recursively trigger enchantments.
+
+Keep **two enchantments per expedition**, with **one on each tile**. A later draft at capacity offers an explicit, optional one-for-one replacement; cancel or skip preserves both old choices. A compatible vacated tile automatically receives the new effect, otherwise it remains available in storage. Select a tile with **Tile storage** open to attach or move owned enchantments between fights. Compatible forge upgrades keep the enchantment attached. Discarding a tile or choosing an incompatible upgrade frees the enchantment for another tile. All purchases happen between runs, and map environmental work remains paused.
+
+The [enchantment validation report](tests/class_enchantment_playtest_2026_11_29.json) records combat, progression, compact UI and package checks. The [informed UI playtest](tests/class_enchantment_live_playtest_2026_11_29.json) records the actual Hard expedition, including its Act II defeat and the compatibility and tooltip fixes it uncovered.
 
 Combine any three identical tiles below Legendary to choose between two upgrades at the next rarity. Touching copies offer a combine on the timeline or in storage. For copies spread across rows or timelines, select one with **Tile storage** open and choose **Combine 3**. A combat reward can count as the third copy for its hero using their timeline and shared storage. This works even when the reward tile itself would not fit.
 

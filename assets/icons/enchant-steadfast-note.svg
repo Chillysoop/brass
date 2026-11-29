@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs>
+<linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0b3"/><stop offset=".5" stop-color="#daa45b"/><stop offset="1" stop-color="#85513c"/></linearGradient>
+<linearGradient id="steel" x2="1" y2="1"><stop stop-color="#f3fff1"/><stop offset=".5" stop-color="#aacdd4"/><stop offset="1" stop-color="#517b92"/></linearGradient>
+<linearGradient id="aether" x2="1" y2="1"><stop stop-color="#dcfff5"/><stop offset=".5" stop-color="#71dcd5"/><stop offset="1" stop-color="#5178bc"/></linearGradient>
+<linearGradient id="rose" x2="1" y2="1"><stop stop-color="#ffe4c7"/><stop offset=".5" stop-color="#ebaaa6"/><stop offset="1" stop-color="#a65785"/></linearGradient>
+<linearGradient id="fire" x2="1" y2="1"><stop stop-color="#fff0ab"/><stop offset=".5" stop-color="#f4a45b"/><stop offset="1" stop-color="#c74c67"/></linearGradient>
+</defs><g stroke="#253941" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m7 14 18-7 18 7-2 24-17 19L9 37Z" fill="url(#steel)"/><path d="M30 17v23c-10-5-15 7-6 9 6 1 10-3 10-9V22l10 3v-6Z" fill="url(#gold)"/><path d="m53 13 6 11-6 11m0-22v22" fill="none" stroke="#91e5db" stroke-width="4"/></g></svg>

@@ -27,15 +27,15 @@ func _initialize() -> void:
 func _check_draft() -> void:
 	var run := FrontierRun.new()
 	run.load_save(path)
-	run.profile.marks = 21
-	_check(not run.buy_meta("enchantments"), "Tile Enchantments must require Gravity Hook.")
+	run.profile.marks = 8
+	_check(not run.buy_meta("enchant_bastion"), "Class enchantment folios require Tile Enchantments.")
 	if not _check(run.start_run(42) and _win_opening(run), "Win the opening on a locked profile."):
 		return
 	_check(run.data.get("phase") == "map" and run.enchantment_offers().is_empty()
 		and not run.choose_enchantment("guarded") and not run.buy_meta("enchantments"),
 		"A locked expedition cannot draft or buy enchantments.")
-	if not _check(run.abandon_run() and run.buy_meta("stout_start") and run.buy_meta("curated_cache")
-			and run.buy_meta("enchantments"), "Buy Tile Enchantments between expeditions with the prerequisite."):
+	if not _check(run.abandon_run() and run.buy_meta("enchantments"),
+			"Buy Tile Enchantments between expeditions without a stat prerequisite."):
 		return
 	_check(run.profile.marks == 0 and not run.buy_meta("enchantments"), "Charge 8 Marks once for the enchantment unlock.")
 	if not _check(run.start_run(42) and _draft_opening(run) and run.finish_combat(false, 0)
@@ -87,8 +87,8 @@ func _check_draft() -> void:
 		_check(run.abandon_run(), "Return to title after checking the seeded draft.")
 	_check(options.size() > 1, "Different seeds offer different combinations of enchantments.")
 	run.profile.glass_easy_unlocked = true
-	_check(run.start_run(42, "easy", "glass") and _win_opening(run) and run.data.get("phase") == "map",
-		"The first enchantment draft applies only to Brass Frontier.")
+	_check(run.start_run(42, "easy", "glass") and _win_opening(run) and run.data.get("phase") == "enchantment",
+		"The opening enchantment draft also applies to Glass Foundry.")
 	_check(run.abandon_run(), "Return to title after checking Glass Foundry.")
 
 
