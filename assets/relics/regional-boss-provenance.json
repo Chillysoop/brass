@@ -1,0 +1,545 @@
+{
+  "date": "2026-11-29",
+  "mode": "Built-in image_gen tool",
+  "generation_policy": "One separate native transparent image_gen generation per artifact; one targeted built-in edit for Refraction Fork. No image atlas, external generation API, or CLI generation used.",
+  "postprocessing": "Lossless copies of native transparent PNG outputs without raster, pixel, alpha, crop, or background edits.",
+  "reference_style": "Existing Brass & Aether painted relic portraits (wakehook-spool.png and echo-prism.png) were viewed before generation. Original regional artifact subjects and palettes.",
+  "assets": [
+    {
+      "id": "overrun_flywheel",
+      "prompt": "Use case: stylized-concept. Asset type: finished transparent inventory relic portrait for Brass & Aether, a light high-fantasy brass-and-aether autobattler. Rich hand-painted fantasy game item illustration, tactile aged metal, restrained jewel-colored magic, warm golden edge light, elegant practical clockwork craftsmanship. One single complete artifact in three-quarter view, centered, occupying about 80 percent of a square canvas with generous clean transparent margins. Strong distinctive silhouette readable at 120 pixels. Genuine transparent alpha background. No characters, hands, scenery, floor, ground shadow plane, border, frame, card, typography, lettering, numerals, labels, logo or watermark. Keep every part of the artifact and its restrained magical glow comfortably inside the canvas. Subject: A heavy upright toothed brass flywheel mounted on a compact overrun clutch. One thick asymmetrical gear-ring silhouette, visible inner pawls and a little turquoise crystal axle, dark bronze recesses, warm polished gold rim and tiny teal enamel inset. Sturdy mechanical artifact, not a clock dial.",
+      "path": "assets/relics/overrun-flywheel.png",
+      "selected_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a228cd-820d-7662-99cc-fac1917277ed\\exec-9868db4e-0faf-4738-9f5d-92055e0e61c4.png",
+      "region": "Brass Frontier",
+      "sha256": "6c9ea047e195f1af67cf0163fd86d7e02f1d48dd31de18116c5c116f319817d1",
+      "byte_identical_to_native_output": true,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "png": {
+        "bit_depth": 8,
+        "color_type": 6,
+        "color_model": "RGBA",
+        "interlace": 0
+      },
+      "file_size_bytes": 2092027,
+      "alpha_samples": {
+        "method": "Read-only System.Drawing Bitmap.GetPixel; alpha values 0 to 255",
+        "corner_order": "top-left, top-right, bottom-left, bottom-right",
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge_midpoint_order": "top, bottom, left, right",
+        "edge_midpoint_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "center_alpha": 253
+      }
+    },
+    {
+      "id": "wreckseed_dynamo",
+      "prompt": "Use case: stylized-concept. Asset type: finished transparent inventory relic portrait for Brass & Aether, a light high-fantasy brass-and-aether autobattler. Rich hand-painted fantasy game item illustration, tactile aged metal, restrained jewel-colored magic, warm golden edge light, elegant practical clockwork craftsmanship. One single complete artifact in three-quarter view, centered, occupying about 80 percent of a square canvas with generous clean transparent margins. Strong distinctive silhouette readable at 120 pixels. Genuine transparent alpha background. No characters, hands, scenery, floor, ground shadow plane, border, frame, card, typography, lettering, numerals, labels, logo or watermark. Keep every part of the artifact and its restrained magical glow comfortably inside the canvas. Subject: A compact seedpod-shaped salvage dynamo made entirely of broken yet carefully arranged metal petals around a brilliant teal aether core. A vertical oval form, weathered brass plates opening outward like a mechanical bud, engraved copper conduits and a stable little foot. Industrial metal pod, no organic leaves or plant roots, no exposed wires crossing the background.",
+      "path": "assets/relics/wreckseed-dynamo.png",
+      "selected_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a228cd-820d-7662-99cc-fac1917277ed\\exec-a2b9b18e-1342-43be-85f3-9ff551a77561.png",
+      "region": "Brass Frontier",
+      "sha256": "f44393e2cc9e0030d71ba41ab379889a410c9e323d8adc9ae037bb802ff9083f",
+      "byte_identical_to_native_output": true,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "png": {
+        "bit_depth": 8,
+        "color_type": 6,
+        "color_model": "RGBA",
+        "interlace": 0
+      },
+      "file_size_bytes": 1490940,
+      "alpha_samples": {
+        "method": "Read-only System.Drawing Bitmap.GetPixel; alpha values 0 to 255",
+        "corner_order": "top-left, top-right, bottom-left, bottom-right",
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge_midpoint_order": "top, bottom, left, right",
+        "edge_midpoint_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "center_alpha": 253
+      }
+    },
+    {
+      "id": "counterweight_gantry",
+      "prompt": "Use case: stylized-concept. Asset type: finished transparent inventory relic portrait for Brass & Aether, a light high-fantasy brass-and-aether autobattler. Rich hand-painted fantasy game item illustration, tactile aged metal, restrained jewel-colored magic, warm golden edge light, elegant practical clockwork craftsmanship. One single complete artifact in three-quarter view, centered, occupying about 80 percent of a square canvas with generous clean transparent margins. Strong distinctive silhouette readable at 120 pixels. Genuine transparent alpha background. No characters, hands, scenery, floor, ground shadow plane, border, frame, card, typography, lettering, numerals, labels, logo or watermark. Keep every part of the artifact and its restrained magical glow comfortably inside the canvas. Subject: A handsome miniature brass A-frame crane with a short overhead crossbeam, a stout suspended square-headed hammer and one heavy counterweight. Compact self-contained triangular gantry silhouette, ivory pulley, teal crystal bearing, aged gold metal. The suspended hammer and weight are securely part of the single mechanism; no surrounding workshop.",
+      "path": "assets/relics/counterweight-gantry.png",
+      "selected_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a228cd-820d-7662-99cc-fac1917277ed\\exec-afb32d37-291e-4f04-801e-3a400035cb17.png",
+      "region": "Brass Frontier",
+      "sha256": "2cbd6d6e537d4d476b6bf8204789b9bccbf2b46dfa57a67a3f03b43628d0033b",
+      "byte_identical_to_native_output": true,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "png": {
+        "bit_depth": 8,
+        "color_type": 6,
+        "color_model": "RGBA",
+        "interlace": 0
+      },
+      "file_size_bytes": 2019309,
+      "alpha_samples": {
+        "method": "Read-only System.Drawing Bitmap.GetPixel; alpha values 0 to 255",
+        "corner_order": "top-left, top-right, bottom-left, bottom-right",
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge_midpoint_order": "top, bottom, left, right",
+        "edge_midpoint_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "center_alpha": 252
+      }
+    },
+    {
+      "id": "prism_orrery",
+      "prompt": "Use case: stylized-concept. Asset type: finished transparent inventory relic portrait for Brass & Aether, a light high-fantasy brass-and-aether autobattler. Rich hand-painted fantasy game item illustration, tactile aged metal, restrained jewel-colored magic, warm golden edge light, elegant practical clockwork craftsmanship. One single complete artifact in three-quarter view, centered, occupying about 80 percent of a square canvas with generous clean transparent margins. Strong distinctive silhouette readable at 120 pixels. Genuine transparent alpha background. No characters, hands, scenery, floor, ground shadow plane, border, frame, card, typography, lettering, numerals, labels, logo or watermark. Keep every part of the artifact and its restrained magical glow comfortably inside the canvas. Subject: A circular silver-and-brass astronomical orrery holding three luminous icy-blue glass prisms in two elegant crossing orbital rings around a pale blue pearl. A rounded spherical silhouette on a compact little pedestal, delicate lavender refractions, no triangular frame. Ornate fantasy scientific artifact, clean uncluttered geometry.",
+      "path": "assets/relics/prism-orrery.png",
+      "selected_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a228cd-820d-7662-99cc-fac1917277ed\\exec-f6e39b91-9036-4b16-9349-11fbb0b64147.png",
+      "region": "Glass Foundry",
+      "sha256": "95137949f7825937c5158c9f076ebad76dc0f33efa285ed57097db33b3ce0dfa",
+      "byte_identical_to_native_output": true,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "png": {
+        "bit_depth": 8,
+        "color_type": 6,
+        "color_model": "RGBA",
+        "interlace": 0
+      },
+      "file_size_bytes": 1720156,
+      "alpha_samples": {
+        "method": "Read-only System.Drawing Bitmap.GetPixel; alpha values 0 to 255",
+        "corner_order": "top-left, top-right, bottom-left, bottom-right",
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge_midpoint_order": "top, bottom, left, right",
+        "edge_midpoint_alpha": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "center_alpha": 250
+      }
+    },
+    {
+      "id": "refraction_fork",
+      "prompt": "Use case: stylized-concept. Asset type: finished transparent inventory relic portrait for Brass & Aether, a light high-fantasy brass-and-aether autobattler. Rich hand-painted fantasy game item illustration, tactile aged metal, restrained jewel-colored magic, warm golden edge light, elegant practical clockwork craftsmanship. One single complete artifact in three-quarter view, centered, occupying about 80 percent of a square canvas with generous clean transparent margins. Strong distinctive silhouette readable at 120 pixels. Genuine transparent alpha background. No characters, hands, scenery, floor, ground shadow plane, border, frame, card, typography, lettering, numerals, labels, logo or watermark. Keep every part of the artifact and its restrained magical glow comfortably inside the canvas. Subject: A broad two-pronged tuning-fork-shaped magical implement, made of polished silver arms enclosing a split blue-violet crystal. Short ivory-and-brass handle, two separated translucent crystal tips leaning slightly apart, a soft restrained cyan refraction between the prongs. Distinct open fork silhouette, not an axe, trident or staff.",
+      "path": "assets/relics/refraction-fork.png",
+      "selected_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a228cd-820d-7662-99cc-fac1917277ed\\exec-6b7fae62-aa1f-4ad2-aa85-79d45153d8d7.png",
+      "edit_prompt": "Use case: background-extraction. Asset type: transparent inventory relic portrait for Brass & Aether. Image 1 is the edit target: preserve the complete silver-and-gold Refraction Fork artifact, its two blue-violet crystal prongs, ivory handle, floral engraving, materials, colors and three-quarter orientation. Remove the diffuse white/cyan atmospheric glow and fog outside the physical artifact, including the broad cloud between and above the prongs, making those areas genuinely transparent. Keep only restrained jewel emission inside the crystals. Place the full unchanged artifact at about80percent of a square canvas with a clear10percent transparent margin on every side. Do not crop any crystal or handle. No background, vignette, shadow plane, frame, text or extra objects.",
+      "edit_reference": "C:/Users/conne/.codex/generated_images/01a228cd-820d-7662-99cc-fac1917277ed/exec-bab63e83-13d2-404d-a02e-146037a83a4a.png",
+      "region": "Glass Foundry",
+      "discarded_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a228cd-820d-7662-99cc-fac1917277ed\\exec-bab63e83-13d2-404d-a02e-146037a83a4a.png",
+      "selection_note": "A targeted built-in edit removed the initial diffuse ambient aura and added transparent breathing room. Selected PNG remains the native edit output copied unchanged.",
+      "sha256": "e05887def29a94d2ced27858296b85da1dba4393e9f15a6cfd4b8de7034b30b4",
+      "byte_identical_to_native_output": true,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "png": {
+        "bit_depth": 8,
+        "color_type": 6,
+        "color_model": "RGBA",
+        "interlace": 0
+      },
+      "file_size_bytes": 707722,
+      "alpha_samples": {
+        "method": "Read-only System.Drawing Bitmap.GetPixel; alpha values 0 to 255",
+        "corner_order": "top-left, top-right, bottom-left, bottom-right",
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge_midpoint_order": "top, bottom, left, right",
+        "edge_midpoint_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "center_alpha": 253
+      }
+    },
+    {
+      "id": "mercury_casket",
+      "prompt": "Use case: stylized-concept. Asset type: finished transparent inventory relic portrait for Brass & Aether, a light high-fantasy brass-and-aether autobattler. Rich hand-painted fantasy game item illustration, tactile aged metal, restrained jewel-colored magic, warm golden edge light, elegant practical clockwork craftsmanship. One single complete artifact in three-quarter view, centered, occupying about 80 percent of a square canvas with generous clean transparent margins. Strong distinctive silhouette readable at 120 pixels. Genuine transparent alpha background. No characters, hands, scenery, floor, ground shadow plane, border, frame, card, typography, lettering, numerals, labels, logo or watermark. Keep every part of the artifact and its restrained magical glow comfortably inside the canvas. Subject: A small ornate silver reliquary box with a thick clear glass lid propped slightly open. Inside lies one smooth luminous quicksilver droplet above a dark violet velvet-like recess. Wide rectangular jewel-box silhouette, aged gold hinges, pale cyan reflections and subtle etched floral trim. An enchanting scientific reliquary, not a coffin, no figures or skeletons.",
+      "path": "assets/relics/mercury-casket.png",
+      "selected_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a228cd-820d-7662-99cc-fac1917277ed\\exec-c40ce9e0-1771-46c4-a445-b841d7294c1d.png",
+      "region": "Glass Foundry",
+      "sha256": "8949036681f754a03600419cb63cbedfa0966e67f0bf37e4c8b50d1b434f1a05",
+      "byte_identical_to_native_output": true,
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "png": {
+        "bit_depth": 8,
+        "color_type": 6,
+        "color_model": "RGBA",
+        "interlace": 0
+      },
+      "file_size_bytes": 2687762,
+      "alpha_samples": {
+        "method": "Read-only System.Drawing Bitmap.GetPixel; alpha values 0 to 255",
+        "corner_order": "top-left, top-right, bottom-left, bottom-right",
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge_midpoint_order": "top, bottom, left, right",
+        "edge_midpoint_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "center_alpha": 252
+      }
+    },
+    {
+      "id": "processional_standard",
+      "prompt": "Use case: stylized-concept. Asset type: finished transparent inventory relic portrait for Brass & Aether, a light high-fantasy brass-and-aether autobattler. Rich hand-painted fantasy game item illustration, tactile aged metal, restrained jewel-colored magic, warm golden edge light, elegant practical clockwork craftsmanship. One single complete artifact in three-quarter view, centered, occupying about 80 percent of a square canvas with generous clean transparent margins. Strong distinctive silhouette readable at 120 pixels. Genuine transparent alpha background. No characters, hands, scenery, floor, ground shadow plane, border, frame, card, typography, lettering, numerals, labels, logo or watermark. Keep every part of the artifact and its restrained magical glow comfortably inside the canvas. Subject: A compact ceremonial ivory-and-royal-violet banner furled around a short ornate gold standard pole with a broad luminous violet crystal finial. A sweeping cloth fold forms a clear pennant silhouette, gold stitched floral edging and a weighty polished brass foot. Whole small standard complete in frame, no heraldic letters, no characters or battlefield. There is no atmospheric haze, glow cloud, vignette or illuminated backing behind the artifact. Any magical light stays inside its metal, crystal or shell structure. Leave a completely clear transparent gap of at least ten percent of canvas width on all four edges.",
+      "path": "assets/relics/processional-standard.png",
+      "selected_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a228cd-820d-7662-99cc-fac1917277ed\\exec-d347ff09-0427-4cac-b82a-5abe9df1ebba.png",
+      "region": "Crown",
+      "sha256": "71818c63c4a3e5200b35cef4b9b63a74cbe5506ff29f4e3daf338d5f61ed072d",
+      "byte_identical_to_native_output": true,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "png": {
+        "bit_depth": 8,
+        "color_type": 6,
+        "color_model": "RGBA",
+        "interlace": 0
+      },
+      "file_size_bytes": 1020750,
+      "alpha_samples": {
+        "method": "Read-only System.Drawing Bitmap.GetPixel; alpha values 0 to 255",
+        "corner_order": "top-left, top-right, bottom-left, bottom-right",
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge_midpoint_order": "top, bottom, left, right",
+        "edge_midpoint_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "center_alpha": 253
+      }
+    },
+    {
+      "id": "threefold_sceptre",
+      "prompt": "Use case: stylized-concept. Asset type: finished transparent inventory relic portrait for Brass & Aether, a light high-fantasy brass-and-aether autobattler. Rich hand-painted fantasy game item illustration, tactile aged metal, restrained jewel-colored magic, warm golden edge light, elegant practical clockwork craftsmanship. One single complete artifact in three-quarter view, centered, occupying about 80 percent of a square canvas with generous clean transparent margins. Strong distinctive silhouette readable at 120 pixels. Genuine transparent alpha background. No characters, hands, scenery, floor, ground shadow plane, border, frame, card, typography, lettering, numerals, labels, logo or watermark. Keep every part of the artifact and its restrained magical glow comfortably inside the canvas. Subject: A short magnificent ceremonial sceptre with three broad ivory-and-gold prongs, each holding one royal-violet jewel. A stout elegantly curved gold handle with an ivory grip and little crystal endcap, posed diagonally so all three jewels are clearly separated and the entire object fits the square. Luxurious readable three-crowned head, no text or insignia. There is no atmospheric haze, glow cloud, vignette or illuminated backing behind the artifact. Any magical light stays inside its metal, crystal or shell structure. Leave a completely clear transparent gap of at least ten percent of canvas width on all four edges.",
+      "path": "assets/relics/threefold-sceptre.png",
+      "selected_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a228cd-820d-7662-99cc-fac1917277ed\\exec-8f253e10-5a23-4341-b0dd-1ca715d72927.png",
+      "region": "Crown",
+      "sha256": "00b4aed864a265e80b73eac185ea616906ac32dbda3ee1f8a61946eed05ee1ec",
+      "byte_identical_to_native_output": true,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "png": {
+        "bit_depth": 8,
+        "color_type": 6,
+        "color_model": "RGBA",
+        "interlace": 0
+      },
+      "file_size_bytes": 955981,
+      "alpha_samples": {
+        "method": "Read-only System.Drawing Bitmap.GetPixel; alpha values 0 to 255",
+        "corner_order": "top-left, top-right, bottom-left, bottom-right",
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge_midpoint_order": "top, bottom, left, right",
+        "edge_midpoint_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "center_alpha": 253
+      }
+    },
+    {
+      "id": "crown_of_safe_passage",
+      "prompt": "Use case: stylized-concept. Asset type: finished transparent inventory relic portrait for Brass & Aether, a light high-fantasy brass-and-aether autobattler. Rich hand-painted fantasy game item illustration, tactile aged metal, restrained jewel-colored magic, warm golden edge light, elegant practical clockwork craftsmanship. One single complete artifact in three-quarter view, centered, occupying about 80 percent of a square canvas with generous clean transparent margins. Strong distinctive silhouette readable at 120 pixels. Genuine transparent alpha background. No characters, hands, scenery, floor, ground shadow plane, border, frame, card, typography, lettering, numerals, labels, logo or watermark. Keep every part of the artifact and its restrained magical glow comfortably inside the canvas. Subject: An open ivory-and-gold crown with three graceful protective arch motifs and one central royal-violet jewel. Broad open crown silhouette, pearlescent enamel, soft violet light gathered under the arches, warm gold filigree with a friendly high-fantasy elegance. Clearly a freestanding magical crown, not a helmet or face, no extra floating objects. There is no atmospheric haze, glow cloud, vignette or illuminated backing behind the artifact. Any magical light stays inside its metal, crystal or shell structure. Leave a completely clear transparent gap of at least ten percent of canvas width on all four edges.",
+      "path": "assets/relics/crown-of-safe-passage.png",
+      "selected_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a228cd-820d-7662-99cc-fac1917277ed\\exec-4b4bda2d-d330-45f1-ba06-c9c9a8645fef.png",
+      "region": "Crown",
+      "sha256": "9edc921c2b047a602180b13aa504ae4ef60d1b78cb2ee35d8bd6d081e13b8652",
+      "byte_identical_to_native_output": true,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "png": {
+        "bit_depth": 8,
+        "color_type": 6,
+        "color_model": "RGBA",
+        "interlace": 0
+      },
+      "file_size_bytes": 1369526,
+      "alpha_samples": {
+        "method": "Read-only System.Drawing Bitmap.GetPixel; alpha values 0 to 255",
+        "corner_order": "top-left, top-right, bottom-left, bottom-right",
+        "corner_alpha": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "edge_midpoint_order": "top, bottom, left, right",
+        "edge_midpoint_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "center_alpha": 252
+      }
+    },
+    {
+      "id": "keelstone_anchor",
+      "prompt": "Use case: stylized-concept. Asset type: finished transparent inventory relic portrait for Brass & Aether, a light high-fantasy brass-and-aether autobattler. Rich hand-painted fantasy game item illustration, tactile aged metal, restrained jewel-colored magic, warm golden edge light, elegant practical clockwork craftsmanship. One single complete artifact in three-quarter view, centered, occupying about 80 percent of a square canvas with generous clean transparent margins. Strong distinctive silhouette readable at 120 pixels. Genuine transparent alpha background. No characters, hands, scenery, floor, ground shadow plane, border, frame, card, typography, lettering, numerals, labels, logo or watermark. Keep every part of the artifact and its restrained magical glow comfortably inside the canvas. Subject: A compact weathered bronze anchor embedded into a rounded dark keelstone, its two curved flukes clearly visible around the stone. Polished jade inlay, one small pearl at its ring, sea-worn metal and subtle teal magical light in the stone seams. A single balanced artifact, strong anchor-and-pebble silhouette, no sea or beach. There is no atmospheric haze, glow cloud, vignette or illuminated backing behind the artifact. Any magical light stays inside its metal, crystal or shell structure. Leave a completely clear transparent gap of at least ten percent of canvas width on all four edges.",
+      "path": "assets/relics/keelstone-anchor.png",
+      "selected_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a228cd-820d-7662-99cc-fac1917277ed\\exec-3deb036a-9afd-4eb2-8fac-c653e34769b6.png",
+      "region": "Moonwreck",
+      "sha256": "1f2e3e9bee3e8850140f78a24e47ac4d9f7d10843fd354dc929892f3218fceab",
+      "byte_identical_to_native_output": true,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "png": {
+        "bit_depth": 8,
+        "color_type": 6,
+        "color_model": "RGBA",
+        "interlace": 0
+      },
+      "file_size_bytes": 1329818,
+      "alpha_samples": {
+        "method": "Read-only System.Drawing Bitmap.GetPixel; alpha values 0 to 255",
+        "corner_order": "top-left, top-right, bottom-left, bottom-right",
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge_midpoint_order": "top, bottom, left, right",
+        "edge_midpoint_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "center_alpha": 252
+      }
+    },
+    {
+      "id": "parting_conch",
+      "prompt": "Use case: stylized-concept. Asset type: finished transparent inventory relic portrait for Brass & Aether, a light high-fantasy brass-and-aether autobattler. Rich hand-painted fantasy game item illustration, tactile aged metal, restrained jewel-colored magic, warm golden edge light, elegant practical clockwork craftsmanship. One single complete artifact in three-quarter view, centered, occupying about 80 percent of a square canvas with generous clean transparent margins. Strong distinctive silhouette readable at 120 pixels. Genuine transparent alpha background. No characters, hands, scenery, floor, ground shadow plane, border, frame, card, typography, lettering, numerals, labels, logo or watermark. Keep every part of the artifact and its restrained magical glow comfortably inside the canvas. Subject: A large pearlescent jade conch shell with a striking split spiral opening and smooth ivory inner whorls. A narrow weathered bronze fitting follows one outer curve, and a gentle turquoise glow emerges from the split aperture. A natural spiral shell silhouette, complete with its broad lip, no jewelry chain or lantern handle, no ocean scenery. There is no atmospheric haze, glow cloud, vignette or illuminated backing behind the artifact. Any magical light stays inside its metal, crystal or shell structure. Leave a completely clear transparent gap of at least ten percent of canvas width on all four edges.",
+      "path": "assets/relics/parting-conch.png",
+      "selected_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a228cd-820d-7662-99cc-fac1917277ed\\exec-04af20e3-97c6-45e4-837e-903ef107c3af.png",
+      "region": "Moonwreck",
+      "sha256": "c3a19c53457b7ac97b307461cebef67534b3e690c159080eda12f888e4a0b102",
+      "byte_identical_to_native_output": true,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "png": {
+        "bit_depth": 8,
+        "color_type": 6,
+        "color_model": "RGBA",
+        "interlace": 0
+      },
+      "file_size_bytes": 1196780,
+      "alpha_samples": {
+        "method": "Read-only System.Drawing Bitmap.GetPixel; alpha values 0 to 255",
+        "corner_order": "top-left, top-right, bottom-left, bottom-right",
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge_midpoint_order": "top, bottom, left, right",
+        "edge_midpoint_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "center_alpha": 251
+      }
+    },
+    {
+      "id": "ferrymans_oar",
+      "prompt": "Use case: stylized-concept. Asset type: finished transparent inventory relic portrait for Brass & Aether, a light high-fantasy brass-and-aether autobattler. Rich hand-painted fantasy game item illustration, tactile aged metal, restrained jewel-colored magic, warm golden edge light, elegant practical clockwork craftsmanship. One single complete artifact in three-quarter view, centered, occupying about 80 percent of a square canvas with generous clean transparent margins. Strong distinctive silhouette readable at 120 pixels. Genuine transparent alpha background. No characters, hands, scenery, floor, ground shadow plane, border, frame, card, typography, lettering, numerals, labels, logo or watermark. Keep every part of the artifact and its restrained magical glow comfortably inside the canvas. Subject: A compact ceremonial oar with a broad translucent jade paddle blade, weathered driftwood shaft, aged bronze collar and a pearl knot at the handle. Posed diagonally across the square, its full blade and short handle comfortably within the canvas. Broad elegant leaf-shaped blade gives a clear readable silhouette, restrained sea-green light, no boat, water or people. There is no atmospheric haze, glow cloud, vignette or illuminated backing behind the artifact. Any magical light stays inside its metal, crystal or shell structure. Leave a completely clear transparent gap of at least ten percent of canvas width on all four edges.",
+      "path": "assets/relics/ferrymans-oar.png",
+      "selected_native_output": "C:\\Users\\conne\\.codex\\generated_images\\01a228cd-820d-7662-99cc-fac1917277ed\\exec-d9e5e96a-1980-45d4-b0b5-1a2ab11c2d6c.png",
+      "region": "Moonwreck",
+      "sha256": "40329d3dae516190ffc5d482d367ae3db0804b309000b2b61adb6d35069ca7a6",
+      "byte_identical_to_native_output": true,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "png": {
+        "bit_depth": 8,
+        "color_type": 6,
+        "color_model": "RGBA",
+        "interlace": 0
+      },
+      "file_size_bytes": 731996,
+      "alpha_samples": {
+        "method": "Read-only System.Drawing Bitmap.GetPixel; alpha values 0 to 255",
+        "corner_order": "top-left, top-right, bottom-left, bottom-right",
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "edge_midpoint_order": "top, bottom, left, right",
+        "edge_midpoint_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "center_alpha": 252
+      }
+    }
+  ],
+  "hud_icons": {
+    "source_baker": "tools/bake_regional_boss_icons.py",
+    "method": "Original code-native SVG silhouettes in the existing 64px outlined brass, steel and jewel palette. No raster or image_gen vector conversion.",
+    "paths": [
+      "assets/icons/overrun-flywheel.svg",
+      "assets/icons/wreckseed-dynamo.svg",
+      "assets/icons/counterweight-gantry.svg",
+      "assets/icons/prism-orrery.svg",
+      "assets/icons/refraction-fork.svg",
+      "assets/icons/mercury-casket.svg",
+      "assets/icons/processional-standard.svg",
+      "assets/icons/threefold-sceptre.svg",
+      "assets/icons/crown-of-safe-passage.svg",
+      "assets/icons/keelstone-anchor.svg",
+      "assets/icons/parting-conch.svg",
+      "assets/icons/ferrymans-oar.svg"
+    ],
+    "assets": [
+      {
+        "path": "assets/icons/overrun-flywheel.svg",
+        "sha256": "e19ca09296e83f69680ec025b8c4a4ab4dcb366d4c753c837e3599605bd01121"
+      },
+      {
+        "path": "assets/icons/wreckseed-dynamo.svg",
+        "sha256": "ecff9f29aa3739957247162214e610483014cac94a7b85f078aa64fc714d6a9d"
+      },
+      {
+        "path": "assets/icons/counterweight-gantry.svg",
+        "sha256": "5569c21298a93c035b272cd2d7442e120f6886b7c95b221c8a8215d7b0585799"
+      },
+      {
+        "path": "assets/icons/prism-orrery.svg",
+        "sha256": "f1a525f4955e7f3b403af13c173ccc324e1cf407ca28fb5983684e798c996a5b"
+      },
+      {
+        "path": "assets/icons/refraction-fork.svg",
+        "sha256": "0c80c324d721fdaeb5f1d041a84d191cd785cfddb5a64ea80399923aca29c6f3"
+      },
+      {
+        "path": "assets/icons/mercury-casket.svg",
+        "sha256": "c50a485303e4c12bbb1d9604fbce005444ebc6c5317f7e16ba78a83de0294773"
+      },
+      {
+        "path": "assets/icons/processional-standard.svg",
+        "sha256": "047d62d71a7dd074d504267c0f7777306baa4f87ad2ac2eaaed5b45f24cc1cf7"
+      },
+      {
+        "path": "assets/icons/threefold-sceptre.svg",
+        "sha256": "d42e0d4bef284bff031c8bdb99f227cba4a0c5ca3a59147e4df604b1519b5551"
+      },
+      {
+        "path": "assets/icons/crown-of-safe-passage.svg",
+        "sha256": "e05a2848714f9bdef074925af59f526a722d55fdaa2d9e6c3522a350483fcc5c"
+      },
+      {
+        "path": "assets/icons/keelstone-anchor.svg",
+        "sha256": "6046d8b7cf20348b64ed8ba3f7b63a8bf66388d73b716d5152acd05f95ee7af3"
+      },
+      {
+        "path": "assets/icons/parting-conch.svg",
+        "sha256": "715bc73e26af386fe4761597ba110fcc140e0d292d7ebfaefe707ec4e125f838"
+      },
+      {
+        "path": "assets/icons/ferrymans-oar.svg",
+        "sha256": "a88661e3ddb78abb5f65e1bb35d3ff402a15518e62c6af230ff58e890828d8ed"
+      }
+    ]
+  },
+  "validation": {
+    "portrait_count": 12,
+    "distinct_native_rgba_png_hashes": 12,
+    "svg_count": 12,
+    "all_svg_xml_parses": true,
+    "all_portrait_bytes_match_native_outputs": true,
+    "all_corner_and_edge_midpoint_alpha_at_most_2": true
+  }
+}

@@ -688,27 +688,18 @@ func _update_controls() -> void:
 	fixture_picker.disabled = state != "setup"
 	storage_button.disabled = not _can_edit_loadout()
 	storage_button.visible = true
-	var stored_tiles := 0
-	var used_cells := 0
-	for stored_row: Array in storage_rows:
-		stored_tiles += stored_row.size()
-		for tile: Dictionary in stored_row:
-			used_cells += int(ArenaSim.TILES[tile.id].width)
 	if _placing_tile_reward():
 		if storage_button.get_parent() != action.get_parent():
 			storage_button.reparent(action.get_parent(), false)
 			action.get_parent().move_child(storage_button, action_menu.trigger.get_index())
 		storage_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 		storage_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		storage_button.text = "%d / 24" % used_cells
 	else:
 		if storage_button.get_parent() != action_menu.content:
 			action_menu.add_action(storage_button)
 		storage_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		storage_button.text = "Tile storage · %d" % stored_tiles if stored_tiles > 0 else "Tile storage"
 	storage_button.add_theme_color_override("font_color", GOLD)
-	storage_button.tooltip_text = "Shared tile storage · %d tiles. Drag tiles between this stash and your sequence." % stored_tiles
-	storage_button.accessibility_name = "Tile storage · %d of 24 cells used" % used_cells
+	_refresh_storage_counts()
 	var enchantments := _held_enchantments()
 	enchantment_button.visible = state == "setup" and not enchantments.is_empty()
 	if enchantment_button.visible:
@@ -2192,8 +2183,22 @@ func _restore_inventory(before: Dictionary) -> void:
 				break
 	_rebuild_loadout()
 
+func _refresh_storage_counts() -> void:
+	var stored_tiles := 0
+	var used_cells := 0
+	for stored_row: Array in storage_rows:
+		stored_tiles += stored_row.size()
+		for tile: Dictionary in stored_row:
+			used_cells += int(ArenaSim.TILES[tile.id].width)
+	storage_button.text = "%d / 24" % used_cells if _placing_tile_reward() else (
+		"Tile storage · %d" % stored_tiles if stored_tiles > 0 else "Tile storage")
+	storage_button.tooltip_text = "Shared tile storage · %d tiles. Drag tiles between this stash and your sequence." % stored_tiles
+	storage_button.accessibility_name = "Tile storage · %d of 24 cells used" % used_cells
+
+
 func _persist_inventory(before: Dictionary) -> bool:
 	if _save_loadout():
+		_refresh_storage_counts()
 		if _editing_camp_forge():
 			_track_camp_forge_tile()
 		if _placing_tile_reward():

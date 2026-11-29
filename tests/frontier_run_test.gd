@@ -323,7 +323,10 @@ func _check_medium(path: String) -> void:
 	check(run.finish_combat(true, [68]), "Medium boss must read per-hero HP.")
 	check(run.profile.marks == marks + 4 and not run.profile.hard_unlocked, "First boss must bank only its boss payout.")
 	check(_finish_rewards(run, run.data.offers[0]), "Intermediate Legendary choice must succeed.")
-	check(run.data.phase == "boss_relic" and run.choose_boss_relic("guild_ledger"), "The first Brass boss offers the Ledger before recruitment.")
+	check(run.data.phase == "boss_relic" and run.data.offers.size() == 3, "The first Brass boss offers three relic choices before recruitment.")
+	# Keep the existing Ledger/shop branch on a valid older pending offer.
+	run.data.offers = FrontierRun.BOSS_RELICS.tollkeeper.duplicate()
+	check(run.save() and run.choose_boss_relic("guild_ledger"), "The saved historical Ledger option remains claimable.")
 	check(run.data.phase == "recruit" and run.data.offers.size() == 3 and hero not in run.data.offers,
 		"Second draft must offer three different choices from the lead hero.")
 	check(run.choose_recruit(run.data.offers[0]), "Choose a recruit.")
@@ -389,6 +392,7 @@ func _check_repairmaster_campaign() -> void:
 						and restored.can_start("easy", "glass") and restored.profile.marks == marks + 34,
 						"Recover missing Medium unlocks from a completed Repairmaster save without repaying Marks.")
 				else:
+					check(_skip_boss_relic(restored), "Resolve the Repairmaster's intermediate relic choice.")
 					check(restored.data.phase == "recruit" and restored.profile.marks == marks + 4,
 						"Hard offers a third recruit after the Repairmaster payout.")
 					if restored.data.phase == "recruit":
@@ -647,8 +651,8 @@ func _check_hard_and_glass(path: String) -> void:
 			_finish_rewards(run, "skip")
 		else:
 			_check_pending_intermediate_boss_drafts(run, path)
-		if boss_id == "tollkeeper":
-			check(run.data.phase == "boss_relic" and run.choose_boss_relic("skip"), "Brass Hard recruitment can proceed after skipping the boss relic.")
+		if run.data.phase == "boss_relic":
+			check(run.choose_boss_relic("skip"), "Brass Hard recruitment can proceed after either intermediate boss relic.")
 		if boss_id == "iron_regent":
 			check(run.data.phase == "result" and run.profile.brass_hard_cleared and run.profile.marks == marks + 54,
 				"The Iron Regent must complete Hard and bank the first-clear payout.")
@@ -807,7 +811,7 @@ func _check_glass_medium(path: String) -> void:
 	check(run.profile.marks == marks + 4 and not run.profile.glass_hard_unlocked and not run.profile.crown_easy_unlocked,
 		"The first boss must grant its own marks and leave later routes locked.")
 	_finish_rewards(run, run.data.offers[0])
-	check(run.data.phase == "recruit" and run.data.hero not in run.data.offers, "Glass Medium must draft a different recruit after the Twins.")
+	check(_skip_boss_relic(run) and run.data.phase == "recruit" and run.data.hero not in run.data.offers, "Glass Medium drafts a different recruit after the boss relic.")
 	run.choose_recruit(run.data.offers[0])
 	var restored := FrontierRun.new()
 	check(restored.load_save(path) and restored.choose_recruit_starter(ClassDecks.starter(restored.data.pending_recruit)), "Resume and finish the Glass Medium recruit's draft.")
@@ -856,7 +860,7 @@ func _check_glass_hard(path: String) -> void:
 			break
 		check(not run.is_final_boss() and not run.profile.glass_hard_cleared and run.profile.marks == marks + 4,
 			"Intermediate Glass Hard bosses must grant only the boss payout.")
-		check(_finish_rewards(run, run.data.offers[0]) and run.data.phase == "recruit", "Recruit after each intermediate Glass Hard boss.")
+		check(_finish_rewards(run, run.data.offers[0]) and _skip_boss_relic(run) and run.data.phase == "recruit", "Recruit after each intermediate Glass Hard boss.")
 		for hero: Dictionary in run.data.heroes:
 			check(hero.id not in run.data.offers, "Glass Hard must not draft a current party member.")
 		run.choose_recruit(run.data.offers[0])
@@ -940,7 +944,7 @@ func _check_crown_medium(path: String) -> void:
 		"The Captain's intermediate defeat must pay only the boss payout.")
 	check(not run.profile.crown_hard_unlocked and not run.profile.moonwreck_easy_unlocked,
 		"The Captain must not open the Medium clear gates.")
-	check(_finish_rewards(run, run.data.offers[0]) and run.data.phase == "recruit" and run.data.hero not in run.data.offers,
+	check(_finish_rewards(run, run.data.offers[0]) and _skip_boss_relic(run) and run.data.phase == "recruit" and run.data.hero not in run.data.offers,
 		"Taking the Captain's Legendary must offer a distinct second hero.")
 	check(run.choose_recruit(run.data.offers[0]), "Choose a Crown recruit.")
 	var restored := FrontierRun.new()
@@ -1000,7 +1004,7 @@ func _check_crown_hard(path: String) -> void:
 			break
 		check(not run.is_final_boss() and not run.profile.crown_hard_cleared and run.profile.marks == before.marks + 4,
 			"Intermediate Crown Hard bosses must grant only the boss payout.")
-		check(run.data.offers.size() == 3 and _finish_rewards(run, run.data.offers[0]) and run.data.phase == "recruit",
+		check(run.data.offers.size() == 3 and _finish_rewards(run, run.data.offers[0]) and _skip_boss_relic(run) and run.data.phase == "recruit",
 			"An intermediate Legendary reward must open recruitment.")
 		for hero: Dictionary in run.data.heroes:
 			check(hero.id not in run.data.offers, "Crown Hard must not draft a current party member.")
@@ -1086,7 +1090,7 @@ func _check_moonwreck_medium(path: String) -> void:
 	check(run.data.offers.size() == 3, "The Wreckmaster must offer three intermediate rewards.")
 	for id: String in run.data.offers:
 		check(ArenaSim.TILES[id].rarity == "legendary", "The Wreckmaster's intermediate rewards must be Legendary.")
-	check(_finish_rewards(run, run.data.offers[0]) and run.data.phase == "recruit" and run.data.hero not in run.data.offers,
+	check(_finish_rewards(run, run.data.offers[0]) and _skip_boss_relic(run) and run.data.phase == "recruit" and run.data.hero not in run.data.offers,
 		"Taking the Wreckmaster's Legendary must offer a distinct second hero.")
 	check(run.choose_recruit(run.data.offers[0]), "Choose a Moonwreck recruit.")
 	var restored := FrontierRun.new()
@@ -1152,7 +1156,7 @@ func _check_moonwreck_hard(path: String) -> void:
 			break
 		check(not run.is_final_boss() and not run.profile.moonwreck_hard_cleared and run.profile.marks == before.marks + 4,
 			"Intermediate Moonwreck Hard bosses must grant only the boss payout.")
-		check(_finish_rewards(run, run.data.offers[0]) and run.data.phase == "recruit", "An intermediate Legendary reward must open recruitment.")
+		check(_finish_rewards(run, run.data.offers[0]) and _skip_boss_relic(run) and run.data.phase == "recruit", "An intermediate Legendary reward must open recruitment.")
 		for hero: Dictionary in run.data.heroes:
 			check(hero.id not in run.data.offers, "Moonwreck Hard must not draft a current party member.")
 		run.choose_recruit(run.data.offers[0])
@@ -1623,9 +1627,10 @@ func _check_hard_followup_route(run: FrontierRun, protected_first: bool) -> void
 			check(run.reward_hint("jab") == "Third copy", "The early reward preserves the available third Jab.")
 			_check_followup_combine(run)
 			if protected_first:
-				check(offers == standard and "slam" in offers and "Siege Fuse" in run.reward_hint("slam") \
-					and offers.any(func(id: String): return _reward_tile_family(id) == signature and ArenaSim.TILES[id].rarity == "rare"),
-					"A protected third copy, relic companion, and signature leave no room for a different offer.")
+				check(offers.any(func(id: String): return _reward_tile_family(id) == signature and ArenaSim.TILES[id].rarity == "rare") \
+					and offers.all(func(id: String): return "Siege Fuse" not in run.reward_hint(id)),
+					"The protected signature and third copy remain without prescribing a new Siege Fuse companion.")
+				_check_followup_replacement(run, standard)
 				run.loadout.storage[0] = []
 				run.data.relics.erase("siege_fuse")
 			else:
@@ -1666,12 +1671,28 @@ func _check_followup_replacement(run: FrontierRun, standard: Array) -> String:
 	for id: String in (added if not added.is_empty() else offers):
 		var family := _reward_tile_family(id)
 		var traits := run._tile_reward_traits(id)
-		if id in ClassDecks.common("duelist") and ArenaSim.TILES[id].damage > 0 and run.reward_hint(id).is_empty() \
+		var rarity_index: int = FrontierRun.TILE_RARITIES.find(ArenaSim.TILES[id].rarity)
+		if id in run._class_reward_pool("duelist", rarity_index, run._reward_inventory(0)) \
+				and ArenaSim.TILES[id].damage > 0 and run.reward_hint(id).is_empty() \
 				and held.all(func(item: Dictionary): return _reward_tile_family(item.id) != family) \
 				and offers.filter(func(offer: String): return _reward_tile_family(offer) == family).size() == 1 \
 				and run.loadout.lanes[0].all(func(item: Dictionary): return traits != run._tile_reward_traits(item.id)):
 			return id
-	check(false, "The draft has a fresh class choice with a different combat role and no instruction on its card.")
+	var diagnostic: Array = []
+	for id: String in offers:
+		var spec: Dictionary = ArenaSim.TILES[id]
+		var family := _reward_tile_family(id)
+		var traits := run._tile_reward_traits(id)
+		var rarity: String = spec.rarity
+		var rarity_index: int = FrontierRun.TILE_RARITIES.find(rarity)
+		diagnostic.append({"id": id, "rarity": rarity, "considered": added.is_empty() or id in added,
+			"common_class_card": id in ClassDecks.common("duelist"),
+			"eligible_at_rolled_rarity": id in run._class_reward_pool("duelist", rarity_index, run._reward_inventory(0)),
+			"positive_damage": spec.damage > 0, "hint": run.reward_hint(id),
+			"family_unowned": held.all(func(item: Dictionary): return _reward_tile_family(item.id) != family),
+			"single_family_choice": offers.filter(func(offer: String): return _reward_tile_family(offer) == family).size() == 1,
+			"different_equipped_traits": run.loadout.lanes[0].all(func(item: Dictionary): return traits != run._tile_reward_traits(item.id))})
+	check(false, "The draft has a fresh class choice with a different combat role and no instruction on its card. Details: " + JSON.stringify(diagnostic))
 	return "skip"
 
 
@@ -1776,9 +1797,10 @@ func _check_party_specialty_route(run: FrontierRun, region: String, path: String
 	var first_history: Dictionary = run.data.get("act_specialty_offers", {})
 	check(run.reward_hint(starter) == "Third copy" and run.data.offers.any(func(id: String):
 		return _reward_tile_family(id) == lead_signature and ArenaSim.TILES[id].rarity == "rare") \
-		and run.data.offers.any(func(id: String): return "Siege Fuse" in run.reward_hint(id)) \
+		and run.data.offers.any(func(id: String): return id != starter and _reward_tile_family(id) != lead_signature and run.reward_hint(id).is_empty()) \
+		and run.data.offers.all(func(id: String): return "Siege Fuse" not in run.reward_hint(id)) \
 		and not first_history.has("warden") and int(first_history.get(recruit, 0)) == 2,
-		"%s keeps three protected lead picks while the new recruit can get their own first specialty." % region)
+		"%s keeps the lead's protected copy/signature and an unprescribed rolled choice while the recruit gets their first specialty." % region)
 	var queued: Array = run.data.reward_remaining.duplicate(true)
 	check(run.load_save(path) and run.data.reward_remaining == queued and run.reward("skip") \
 		and not _offered_gate_specialties(run.data.offers, recruit).is_empty(),
@@ -1814,7 +1836,7 @@ func _check_party_specialty_route(run: FrontierRun, region: String, path: String
 		check(int(run.data.get("act_specialty_offers", {}).get("warden", 0)) == 2 and run.data.offers.any(func(id: String):
 			return _reward_tile_family(id) in eligible and ArenaSim.TILES[id].rarity == "rare") \
 			and run.reward_hint(starter) == "Third copy",
-			"Glass retries a fully protected offer and uses a later Rare roll without taking the third copy.")
+			"Glass uses a later Rare specialty roll without taking the third copy.")
 	if not _finish_rewards(run, "skip") or not _recruit_at_next_boss(run):
 		check(false, "%s Hard must reach Act III with three heroes." % region)
 		return
@@ -1861,6 +1883,10 @@ func _unowned_party_specialties(run: FrontierRun, hero_id: String) -> Array:
 			owned_families[_reward_tile_family(item.id)] = true
 	return ClassDecks.specialties(hero_id).filter(func(family: String):
 		return not owned_families.has(family) and run.forge_family_available(family))
+
+
+func _skip_boss_relic(run: FrontierRun) -> bool:
+	return run.data.phase != "boss_relic" or run.choose_boss_relic("skip")
 
 
 func _recruit_at_next_boss(run: FrontierRun) -> bool:

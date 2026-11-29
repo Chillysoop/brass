@@ -357,6 +357,9 @@ func _check_timeline_rearrange(lab: Control) -> void:
 		and lab.storage_rows[0].size() == 3 and displaced in lab.storage_rows[0]
 		and displaced.target == "lowest_hp" and displaced.enchantment == "longshot",
 		"A crowded lane slides what it can and stows displaced tiles with their settings.")
+	_check(lab.storage_button.text == "Tile storage · 3"
+		and lab.storage_button.accessibility_name == "Tile storage · 3 of 24 cells used",
+		"A drag that stows tiles refreshes the menu's actual tile count and occupied width immediately.")
 	if lab.forge_screen.visible:
 		lab.forge_close()
 	for row: Array in lab.storage_rows:

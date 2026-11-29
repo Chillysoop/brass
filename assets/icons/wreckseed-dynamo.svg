@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs>
+<linearGradient id="brass" x2="1" y2="1"><stop stop-color="#fff0b3"/><stop offset=".5" stop-color="#d9a15c"/><stop offset="1" stop-color="#86503a"/></linearGradient>
+<linearGradient id="steel" x2="1" y2="1"><stop stop-color="#f3ffef"/><stop offset=".5" stop-color="#9ebfc6"/><stop offset="1" stop-color="#4e778a"/></linearGradient>
+<linearGradient id="teal" x2="1" y2="1"><stop stop-color="#d6fff2"/><stop offset=".5" stop-color="#65d6ce"/><stop offset="1" stop-color="#337c9b"/></linearGradient>
+<linearGradient id="ivory" x2="1" y2="1"><stop stop-color="#fff8d8"/><stop offset=".5" stop-color="#dfd6b5"/><stop offset="1" stop-color="#a99a84"/></linearGradient>
+<linearGradient id="violet" x2="1" y2="1"><stop stop-color="#f1d9ff"/><stop offset=".5" stop-color="#aa87d5"/><stop offset="1" stop-color="#644880"/></linearGradient>
+<linearGradient id="jade" x2="1" y2="1"><stop stop-color="#e0f5d8"/><stop offset=".5" stop-color="#83bca3"/><stop offset="1" stop-color="#37786e"/></linearGradient>
+<linearGradient id="wood" x2="1" y2="1"><stop stop-color="#e2c69d"/><stop offset=".5" stop-color="#b08764"/><stop offset="1" stop-color="#6e5249"/></linearGradient>
+</defs><g stroke="#253941" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<path d="M29 10 21 3 12 11l4 16L5 23 3 36l13 10 4 13 12-4 12 4 5-13 12-10-2-13-11 4 3-16-9-8-8 7Z" fill="url(#brass)"/>
+<path d="m31 9-11 12 4 19 8 13 8-13 4-19-11-12Z" fill="url(#steel)"/>
+<path d="m32 17-9 12 9 17 9-17Z" fill="url(#teal)"/><path d="m32 20 0 21m-10-10-9 5m29-5 9 5" stroke="#edfff2" fill="none"/>
+<path d="m15 11 7 11-6 5m33-16-7 11 6 5M18 45l8-4m20 4-8-4" fill="none" stroke="#fff0b3"/>
+</g></svg>

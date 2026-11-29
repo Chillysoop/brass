@@ -19,6 +19,7 @@ const TileEnchantments = preload("res://scripts/tile_enchantments.gd")
 const ClassMasteries = preload("res://scripts/class_masteries.gd")
 const VanguardMasteryEffects = preload("res://scripts/vanguard_mastery_effects.gd")
 const ClassEnchantmentEffects = preload("res://scripts/class_enchantment_effects.gd")
+const RegionalBossRelicEffects = preload("res://scripts/regional_boss_relic_effects.gd")
 const StarterSpecialtyEffects = preload("res://scripts/starter_specialty_effects.gd")
 const ApothecaryTiles = preload("res://scripts/apothecary_tiles.gd")
 const VanguardSpecialties = preload("res://scripts/vanguard_specialties.gd")
@@ -548,6 +549,7 @@ var _metronome_loop := -1
 var _barrage_hits: Dictionary = {}
 var _siege_loop := -1
 var _spent_timeline_relics: Dictionary = {}
+var _regional_relic_state: Dictionary = {}
 var _overflow_healed := 0
 var _twin_bell_hits: Dictionary = {}
 var _flanking_hits: Dictionary = {}
@@ -649,6 +651,7 @@ func start(hero_lanes: Array, fixture: String = "duo", options: Dictionary = {})
 	_barrage_hits.clear()
 	_siege_loop = -1
 	_spent_timeline_relics.clear()
+	_regional_relic_state.clear()
 	_overflow_healed = 0
 	_twin_bell_hits.clear()
 	_flanking_hits.clear()
@@ -1270,6 +1273,7 @@ func _move_units() -> void:
 	# is never overwritten by the next body in the movement loop.
 	for motion: Array in enchantment_motions:
 		ClassEnchantmentEffects.on_motion(self, motion[0], motion[1], motion[2], motion[3])
+		RegionalBossRelicEffects.on_motion(self, motion[0], motion[1], motion[2], motion[3])
 
 
 func _pursuit_drive(unit: Dictionary, focus: Dictionary) -> Vector2:
@@ -1481,6 +1485,7 @@ func _activate_lanes() -> void:
 				SixClassEffects.begin_activation(self, actor, tile.id)
 				VanguardMasteryEffects.begin_activation(self, actor, tile.id)
 				ClassEnchantmentEffects.begin_activation(self, actor, tile.id)
+				RegionalBossRelicEffects.begin_activation(self, actor, tile.id)
 				_cast(actor, tile.id, tile.target, tile.reach)
 				SixClassEffects.finish_activation(self, actor, tile.id)
 				_apply_enchantment(actor, tile)
@@ -1494,6 +1499,7 @@ func _activate_lanes() -> void:
 				DiscoveryRelicEffects.finish_activation(self, actor, tile.id)
 				VanguardMasteryEffects.finish_activation(self, actor, tile.id)
 				ClassEnchantmentEffects.finish_activation(self, actor, tile.id)
+				RegionalBossRelicEffects.finish_activation(self, actor, tile.id)
 				_add_tile_visual_cue(actor, tile.id, origin, first_event)
 				if actor.get("class") == "rune_smith" and TILES[tile.id].width >= 3:
 					actor["rune_charged"] = true
@@ -1698,7 +1704,7 @@ func _add_tile_visual_cue(actor: Dictionary, tile_id: String, origin: Vector2, f
 	for index in range(first_event, _events.size()):
 		var event: Dictionary = _events[index]
 		if event.actor != actor.id or event.tile != tile_id or event.kind not in ["hit", "guard", "heal", "pull", "push"] \
-				or event.has("discovery_relic") or event.has("vanguard_mastery") or event.has("class_enchantment") \
+				or event.has("discovery_relic") or event.has("vanguard_mastery") or event.has("class_enchantment") or event.has("regional_boss_relic") \
 				or int(event.get("six_origin_order", _activation.order)) != int(_activation.order):
 			continue
 		var point: Vector2 = event.from if event.kind in ["push", "pull"] else event.to
@@ -1712,6 +1718,7 @@ func _add_tile_visual_cue(actor: Dictionary, tile_id: String, origin: Vector2, f
 			contact_points.append(point)
 	var cue := {
 		"kind": "hero_cast", "tick": tick, "actor": actor.id, "tile": tile_id,
+		"activation_order": _activation.order,
 		"target": _activation.target, "from": origin, "to": impact, "contact_points": contact_points,
 		"strike_from": _activation.get("attack_origin", origin), "from_afterimage": _activation.has("attack_origin"),
 		"arrival": actor.pos,
@@ -1732,7 +1739,7 @@ func _add_tile_visual_cue(actor: Dictionary, tile_id: String, origin: Vector2, f
 			six_paths.append(PackedVector2Array([path.from, path.to]))
 		cue["six_kind"] = tile.six_kind
 		cue["six_paths"] = six_paths
-		cue["six_contact_count"] = _events.slice(first_event).filter(func(event: Dictionary): return event.kind == "hit" and event.actor == actor.id and event.tile == tile_id and not event.has("discovery_relic") and not event.has("vanguard_mastery") and not event.has("class_enchantment") and int(event.get("six_origin_order", _activation.order)) == int(_activation.order)).size()
+		cue["six_contact_count"] = _events.slice(first_event).filter(func(event: Dictionary): return event.kind == "hit" and event.actor == actor.id and event.tile == tile_id and not event.has("discovery_relic") and not event.has("vanguard_mastery") and not event.has("class_enchantment") and not event.has("regional_boss_relic") and int(event.get("six_origin_order", _activation.order)) == int(_activation.order)).size()
 	visual_cues.append(cue)
 
 
@@ -1744,6 +1751,8 @@ func _cast(actor: Dictionary, tile_id: String, rule: String, reach := -1.0) -> v
 	reach = DiscoveryRelicEffects.attack_reach(self, actor, tile_id, reach)
 	reach = VanguardMasteryEffects.attack_reach(self, actor, tile_id, reach)
 	ClassEnchantmentEffects.prepare_cast(self, actor, tile_id, rule, reach)
+	if _activation.get("actor") == actor.id and _activation.get("tile") == tile_id:
+		_activation["regional_reach"] = reach
 	var arsenal := _arsenal_tiles.has(tile_id)
 	if arsenal and tile.damage == 0:
 		var recipient := _arsenal_support_target(actor, tile)
@@ -2605,7 +2614,7 @@ func _can_sweep_charge(actor: Dictionary, start: Vector2, waypoints: PackedVecto
 
 
 func _displace(kind: String, actor: Dictionary, target: Dictionary, tile_id: String, offset: Vector2, force: float, immediate_endpoint: Vector2 = Vector2.INF, source_details: Dictionary = {}) -> bool:
-	var enchanted_motion := source_details.has("class_enchantment")
+	var enchanted_motion := source_details.has("class_enchantment") or source_details.has("regional_boss_relic")
 	if not enchanted_motion and kind == "push" and _has_relic(actor, "copper_compass") and _compass_loop != _loop_index():
 		_compass_loop = _loop_index()
 		force += 145.0
@@ -3736,6 +3745,7 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 		and _activation.get("actor") == actor.id and _activation.get("target") == target.id and _activation.get("tile") == tile_id
 	if primary_tile and amount > 0:
 		DiscoveryRelicEffects.prepare_primary(self, actor, target, tile_id)
+		RegionalBossRelicEffects.prepare_primary(self, actor, target, tile_id)
 	var trail_bonus := 0
 	if TILES.has(tile_id):
 		if extra_hit.is_empty():
@@ -3851,6 +3861,7 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 	var impact_details := source_details.duplicate()
 	impact_details["blocked"] = blocked
 	impact_details["critical"] = critical
+	impact_details["native_target_defeated"] = dealt > 0 and target.hp <= 0
 	if pierced_guard > 0:
 		impact_details["pierced_guard"] = pierced_guard
 	var strike_origin: Vector2 = source_details.get("strike_origin", _attack_origin(actor))
@@ -3944,6 +3955,9 @@ func _damage(actor: Dictionary, target: Dictionary, amount: int, tile_id: String
 		target["regent_contributors"] = []
 		_guard(target, 22, "regent_seals")
 		_emit("intent", "The Regent raises three seals. Land a hit from each hero within 4 beats to break them.", target, actor, "regent_seals")
+	# Resolve the direct hit's death/phase changes before a stored relic can
+	# damage this same target. Its causal kill snapshot remains in the details.
+	RegionalBossRelicEffects.on_damage(self, actor, target, tile_id, dealt, primary_tile, impact_details)
 	if trail_bonus > 0:
 		ClassRelicEffects.trail_wave(self, actor, target, tile_id)
 	if ember_bonus > 0:
@@ -4650,6 +4664,7 @@ func _emit(kind: String, message: String, actor: Dictionary = {}, target: Dictio
 				_review_boss_event("success", "tollkeeper_miss", message, actor, target, kind)
 	DiscoveryRelicEffects.on_event(self, event, actor, target)
 	ClassEnchantmentEffects.on_event(self, event, actor, target)
+	RegionalBossRelicEffects.on_event(self, event, actor, target)
 
 
 func _review_boss_event(stage: String, tile_id: String, message: String, actor: Dictionary, target: Dictionary = {}, kind := "intent") -> void:

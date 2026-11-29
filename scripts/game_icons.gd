@@ -4,6 +4,7 @@ const ArenaSim = preload("res://scripts/arena_sim.gd")
 const ClassDecks = preload("res://scripts/class_decks.gd")
 const ClassRelics = preload("res://scripts/class_relics.gd")
 const TileEnchantments = preload("res://scripts/tile_enchantments.gd")
+const RegionalBossRelics = preload("res://scripts/regional_boss_relics.gd")
 const CombatIcons = preload("res://scripts/combat_icons.gd")
 
 const GLASS_PILOT_ART := {
@@ -149,13 +150,15 @@ static func tile(id: String, spec: Dictionary) -> String:
 
 
 static func relic(id: String) -> String:
+	if id in RegionalBossRelics.IDS:
+		return str(RegionalBossRelics.RELICS[id].get("icon", id.replace("_", "-")))
 	if id in ["wakehook_spool", "overflow_lantern", "mercy_distiller", "echo_prism", "palimpsest_seal", "cadence_wheel", "breakwater_seed", "sanctuary_censer"]:
 		return id.replace("_", "-")
 	return RELIC_ICONS.get(id, ClassRelics.definition(id).get("icon", "relic"))
 
 
 static func relic_art(id: String) -> Texture2D:
-	if id in ["flurry_spindle", "broad_edge", "windthread_spool", "riposte_charm", "wakehook_spool", "overflow_lantern", "mercy_distiller", "echo_prism", "palimpsest_seal", "cadence_wheel", "breakwater_seed", "sanctuary_censer"]:
+	if id in RegionalBossRelics.IDS or id in ["flurry_spindle", "broad_edge", "windthread_spool", "riposte_charm", "wakehook_spool", "overflow_lantern", "mercy_distiller", "echo_prism", "palimpsest_seal", "cadence_wheel", "breakwater_seed", "sanctuary_censer"]:
 		var path := "res://assets/relics/%s.png" % id.replace("_", "-")
 		if ResourceLoader.exists(path, "Texture2D"):
 			return load(path) as Texture2D

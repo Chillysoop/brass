@@ -9,6 +9,7 @@ const ClassMasteries = preload("res://scripts/class_masteries.gd")
 const RecruitLoadouts = preload("res://scripts/recruit_loadouts.gd")
 const ClassRelics = preload("res://scripts/class_relics.gd")
 const DiscoveryRelics = preload("res://scripts/discovery_relics.gd")
+const RegionalBossRelics = preload("res://scripts/regional_boss_relics.gd")
 const TilePacking = preload("res://scripts/tile_packing.gd")
 const UniversalTileUpgrades = preload("res://scripts/universal_tile_upgrades.gd")
 const RewardFreshness = preload("res://scripts/reward_freshness.gd")
@@ -26,6 +27,8 @@ const BOSS_RELICS := {
 	"tollkeeper": ["tollkeeper_signet", "bastion_medal", "guild_ledger", "tollkeeper_repair_kit"],
 	"brass_bellmaker": ["bellmaker_clapper", "bellmaker_long_echo", "bellmaker_resonant_plate"],
 }
+const NEUTRAL_BOSS_RELICS := ["tollkeeper_signet", "bastion_medal", "guild_ledger", "tollkeeper_repair_kit",
+	"bellmaker_clapper", "bellmaker_long_echo", "bellmaker_resonant_plate"]
 const RELIC_STARTERS := {"towline_knot": "pull", "bridgeplate": "shield_ram"}
 const FORGE_UNLOCKS := {"blink": "blink_artifice", "shot": "shot_artifice", "guard": "guard_artifice"}
 const SHARED_RELICS := {
@@ -60,7 +63,7 @@ const SHARED_RELICS := {
 	"bellmaker_long_echo": {"label": "Long Echo", "description": "Each hero's first ranged hit per loop deals 4 extra damage."},
 	"bellmaker_resonant_plate": {"label": "Resonant Plate", "description": "Each hero gains 4 Guard when their first tile at least 3 beats wide finishes each loop."},
 }
-static var RELICS: Dictionary = SHARED_RELICS.merged(ClassRelics.RELICS).merged(DiscoveryRelics.RELICS)
+static var RELICS: Dictionary = SHARED_RELICS.merged(ClassRelics.RELICS).merged(DiscoveryRelics.RELICS).merged(RegionalBossRelics.RELICS)
 const META_NODES := {
 	"stout_start": {"label": "Stout Start", "description": "Begin each run with 8% more maximum HP.", "cost": 5, "requires": []},
 	"purse": {"label": "Well-stocked Purse", "description": "Begin each run with 8 extra gold.", "cost": 5, "requires": []},
@@ -425,6 +428,14 @@ func _valid_save_run(record: Dictionary, inventory: Dictionary) -> bool:
 	for field: String in ["layers", "visited", "relics", "offers"]:
 		if not record.get(field) is Array:
 			return false
+	if record.has("party_elite_relic_stages") and not _valid_party_elite_stages(record.party_elite_relic_stages):
+		return false
+	if record.has("party_elite_relic_pending") and not record.party_elite_relic_pending is bool:
+		return false
+	if phase == "boss_relic" and not _valid_id_list(record.offers, RELICS.keys(), 4):
+		return false
+	if record.has("elite_relic_offers") and not _valid_elite_relic_offers(record.elite_relic_offers):
+		return false
 	if not _valid_id_list(record.get("enchantments", []), TileEnchantments.IDS, 2) \
 			or not _valid_id_list(record.get("enchantment_drafts", []), ENCHANTMENT_DRAFTS, 3):
 		return false
@@ -451,6 +462,27 @@ func _valid_save_run(record: Dictionary, inventory: Dictionary) -> bool:
 func _valid_id_list(value: Variant, choices: Array, limit: int) -> bool:
 	return value is Array and value.size() <= limit and value.all(func(id: Variant) -> bool:
 		return id is String and id in choices and value.count(id) == 1)
+
+
+func _valid_party_elite_stages(value: Variant) -> bool:
+	return value is Array and value.size() <= 2 and value.all(func(stage: Variant) -> bool:
+		return _save_integer(stage) and int(stage) in [2, 3] and value.count(stage) == 1)
+
+
+func _valid_elite_relic_offers(value: Variant) -> bool:
+	if not value is Array or value.size() > 3:
+		return false
+	var seen := {}
+	for offer: Variant in value:
+		if not offer is Dictionary or not offer.get("id") is String or not RELICS.has(offer.id) \
+				or seen.has(offer.id) or not offer.get("role", "") is String or not offer.get("companion", "") is String:
+			return false
+		if not str(offer.get("companion", "")).is_empty() and not ArenaSim.TILES.has(offer.companion):
+			return false
+		if offer.has("owner") and offer.owner != ClassRelics.owner(offer.id):
+			return false
+		seen[offer.id] = true
+	return true
 
 
 func _valid_save_node(node: Variant) -> bool:
@@ -551,7 +583,7 @@ func start_run(seed_value := 0, difficulty := "easy", location := "brass") -> bo
 		"hero": "", "heroes": [], "relics": [], "hp": hp, "max_hp": hp,
 		"gold": gold, "layers": layers, "node": layers[0][0], "visited": [layers[0][0].id],
 		"offers": _sample(available_classes(), 3, run_seed, 11), "result": "", "marks_earned": 0,
-		"midpoint_paid": false, "elite_relic_drafted": false, "node_notice": "",
+		"midpoint_paid": false, "elite_relic_drafted": false, "party_elite_relic_stages": [], "node_notice": "",
 		"pilot_fights": [], "encounter_roster_version": PilotFormations.CURRENT_VERSION,
 	}
 	loadout = {"lanes": [[]], "storage": [[], [], []], "defaults": ["nearest"], "suppressed": {}}
@@ -954,7 +986,7 @@ func elite_preview(node: Dictionary) -> Dictionary:
 	var segment := 1 + floori(float(node.row) / NODES_PER_SEGMENT)
 	return {
 		"encounter": _encounter_for(node, segment), "tile": tile, "reward_family": ArenaSim.TILES[tile].get("family", ""),
-		"relic_draft": not _has_earned_elite_relic() or _can_draft_party_elite_relic(),
+		"relic_draft": not _elite_reward_pool().is_empty(),
 	}
 
 
@@ -973,15 +1005,23 @@ func _class_elite_preview_tile(node: Dictionary) -> String:
 
 
 func will_draft_elite_relic() -> bool:
-	if data.get("phase") != "combat":
+	if data.get("phase") != "combat" or data.node.get("encounter_override", data.node.type) != "elite":
 		return false
-	return data.node.get("encounter_override", data.node.type) == "elite" \
-		and (not _has_earned_elite_relic() or _can_draft_party_elite_relic())
+	return not _elite_reward_pool().is_empty()
+
+
+func _completed_party_elite_relic_stages() -> Array:
+	if data.has("party_elite_relic_stages"):
+		return data.party_elite_relic_stages.duplicate()
+	# The original one-run flag could only record the Act II opportunity.
+	# It remains history, and must not block a newly recruited third hero.
+	return [2] if data.get("party_elite_relic_drafted", false) else []
 
 
 func _can_draft_party_elite_relic() -> bool:
-	return not data.get("party_elite_relic_drafted", false) and _living_heroes().size() >= 2 \
-		and (int(data.get("segment", 1)) == 2 or _has_earned_elite_relic())
+	var stage := int(data.get("segment", 1))
+	return stage in [2, 3] and stage not in _completed_party_elite_relic_stages() \
+		and _living_heroes().size() >= 2
 
 
 func _living_heroes() -> Array:
@@ -1028,6 +1068,11 @@ func choose_elite_relic(id: String) -> bool:
 			return false
 		var before := data.duplicate(true)
 		if party_elite_relic_draft():
+			var stages := _completed_party_elite_relic_stages()
+			var stage := int(data.get("segment", 1))
+			if stage in [2, 3] and stage not in stages:
+				stages.append(stage)
+			data.party_elite_relic_stages = stages
 			data.party_elite_relic_drafted = true
 			data.erase("party_elite_relic_pending")
 		var guaranteed: String = data.get("elite_guaranteed_tile", "")
@@ -1035,7 +1080,7 @@ func choose_elite_relic(id: String) -> bool:
 		data.elite_relic_drafted = true
 		data.erase("elite_relic_offers")
 		data.erase("elite_guaranteed_tile")
-		var tile: String = offer.companion
+		var tile := str(offer.get("companion", ""))
 		if not tile.is_empty():
 			if guaranteed.is_empty() and data.node.type == "elite":
 				guaranteed = _class_elite_preview_tile(data.node) if reward_lane() >= 0 else _legacy_elite_preview_tile()
@@ -1061,160 +1106,68 @@ func _legacy_elite_preview_tile() -> String:
 	return _sample(baseline, 1, int(data.seed), _node_salt(81))[0]
 
 
+func _elite_reward_pool(include_classes := true) -> Array:
+	var pool: Array = []
+	var candidates: Array = _available_elite_relics() + _available_relics()
+	if _living_heroes().size() >= 2:
+		candidates.append_array(PARTY_ELITE_RELICS)
+	if include_classes:
+		for hero: Dictionary in _living_heroes():
+			candidates.append(ClassRelics.id_for(hero.id))
+	for id: String in candidates:
+		if not id.is_empty() and RELICS.has(id) and id not in data.relics and id not in pool:
+			pool.append(id)
+	return pool
+
+
 func _build_elite_relic_offers() -> Array:
-	var salt := _node_salt(181)
 	var pool := _available_elite_relics()
-	var order := _sample(pool, pool.size(), int(data.seed), salt)
-	var equipped: Array = []
-	for lane_index in range(loadout.lanes.size()):
-		if lane_index < data.heroes.size() and int(data.heroes[lane_index].hp) > 0:
-			equipped.append(loadout.lanes[lane_index])
-	var offers: Array[Dictionary] = []
-	for id: String in order:
-		offers.append(_elite_relic_offer(id, equipped))
-	if offers.size() < 3:
-		for offer: Dictionary in offers:
-			offer.role = "Elite relic"
-			offer.erase("fit")
-		return offers
-	var fit := 0
-	for index in range(1, offers.size()):
-		if offers[index].fit > offers[fit].fit:
-			fit = index
-	var first: Dictionary = offers.pop_at(fit)
-	first.role = "Fits your build" if first.fit >= 2 else "Closest fit"
-	var pivot := 0
-	for index in range(offers.size()):
-		if offers[index].fit == 1:
-			pivot = index
-			break
-		if offers[pivot].fit == 0 and offers[index].fit > 0:
-			pivot = index
-	var second: Dictionary = offers.pop_at(pivot)
-	second.role = "Pivot" if second.fit > 0 else "Long-term pivot"
-	var wildcard: Dictionary = offers.front()
-	wildcard.role = "Wildcard"
-	var draft := [first, second, wildcard]
-	for offer: Dictionary in draft:
-		offer.erase("fit")
-	return draft
+	if pool.size() < 3:
+		for id: String in _elite_reward_pool():
+			if id not in pool:
+				pool.append(id)
+	return _sample(pool, 3, int(data.seed), _node_salt(181)).map(func(id: String) -> Dictionary:
+		return _elite_relic_offer(id))
+
+
+func _build_later_elite_relic_offers() -> Array:
+	return _sample(_elite_reward_pool(), 3, int(data.seed), _node_salt(189)).map(func(id: String) -> Dictionary:
+		return _elite_relic_offer(id))
 
 
 func _build_party_elite_relic_offers() -> Array:
 	var class_offer := _class_elite_relic_offer()
-	if not _has_earned_elite_relic() and not class_offer.is_empty():
-		var first_offers := _build_elite_relic_offers().slice(0, 2)
-		first_offers.append(class_offer)
-		return first_offers
+	var picks := _elite_reward_pool(false)
 	var shared_count := 3 if class_offer.is_empty() else 2
-	var picks := (PARTY_ELITE_RELICS + unlocked_discovery_relics()).filter(func(id: String): return id not in data.relics)
-	if picks.size() < shared_count:
-		var alternatives := _available_relics().filter(func(id: String): return id not in picks)
-		picks.append_array(_sample(alternatives, shared_count - picks.size(), int(data.seed), _node_salt(187)))
 	var offers := _sample(picks, shared_count, int(data.seed), _node_salt(188)).map(func(id: String) -> Dictionary:
-		return {"id": id, "role": "", "companion": ""})
+		return _elite_relic_offer(id))
 	if not class_offer.is_empty():
 		offers.append(class_offer)
 	return offers
 
 
 func _class_elite_relic_offer() -> Dictionary:
-	if int(data.get("segment", 1)) != 2:
+	if int(data.get("segment", 1)) not in [2, 3]:
 		return {}
-	var candidates := _living_heroes().map(func(hero: Dictionary): return ClassRelics.id_for(hero.id))
-	candidates = candidates.filter(func(id: String): return not id.is_empty() and id not in data.relics)
-	if candidates.is_empty():
-		return {}
-	var id: String = _sample(candidates, 1, int(data.seed), _node_salt(191))[0]
-	return {"id": id, "owner": ClassRelics.owner(id), "role": "", "companion": ""}
+	# Prioritize the newest living recruit, then allow an older unclaimed class
+	# relic when the recruit already owns theirs or has fallen.
+	var living := _living_heroes()
+	living.reverse()
+	for hero: Dictionary in living:
+		var id := ClassRelics.id_for(hero.id)
+		if not id.is_empty() and id not in data.relics:
+			return {"id": id, "owner": ClassRelics.owner(id), "role": "", "companion": ""}
+	return {}
 
 
-func _elite_relic_offer(id: String, equipped := []) -> Dictionary:
-	var owned: Array = loadout.lanes + loadout.storage
-	var fit := 0
-	var candidates: Array = []
-	match id:
-		"afterimage":
-			var blink := func(tile: String): return ArenaSim.is_blink_tile(tile)
-			var follow_up := func(tile: String): return ArenaSim.can_trigger_afterimage(tile)
-			var has_blink := _count_matching_tiles(owned, blink) > 0
-			var has_follow_up := _count_matching_tiles(owned, follow_up) > 0
-			if has_blink and has_follow_up:
-				fit = 2
-				for lane: Array in equipped:
-					if _count_matching_tiles([lane], blink) > 0 and _count_matching_tiles([lane], follow_up) > 0:
-						fit = 3
-						break
-			else:
-				fit = int(has_blink or has_follow_up)
-				candidates = ["shield_ram", "hook_bash"] if has_blink else ["phase_cut", "ward_step"]
-		"barrage_rack":
-			var short_hit := func(tile: String): return ArenaSim.TILES[tile].damage > 0 and ArenaSim.TILES[tile].width <= 2
-			var count := _count_matching_tiles(owned, short_hit)
-			if count >= 2:
-				fit = 3 if _count_matching_tiles(equipped, short_hit) >= 2 else 2
-			else:
-				fit = count
-				candidates = ["hook_bash", "shield_ram"]
-		"siege_fuse":
-			var heavy := func(tile: String): return ArenaSim.TILES[tile].damage > 0 and ArenaSim.TILES[tile].width >= 4
-			if _count_matching_tiles(owned, heavy) > 0:
-				fit = 3 if _count_matching_tiles(equipped, heavy) > 0 else 2
-			else:
-				fit = 1
-				candidates = ["shockwave", "sundering_slam"]
-		"switchback_lens":
-			for lane: Array in equipped:
-				var attacks := lane.filter(func(tile: Dictionary): return ArenaSim.TILES[tile.id].damage > 0)
-				if attacks.size() >= 2:
-					fit = 1
-					if attacks.any(func(tile: Dictionary): return tile.target != attacks.front().target):
-						fit = 3
-						break
-		"longshot_prism":
-			var ranged := func(tile: String):
-				return ArenaSim.is_ranged_tile(tile) and ArenaSim.TILES[tile].damage > 0 \
-					and ArenaSim.TILES[tile].range >= ArenaSim.LONGSHOT_PRISM_RANGE
-			var equipped_count := _count_matching_tiles(equipped, ranged)
-			if equipped_count > 1:
-				fit = 3
-			elif equipped_count == 1:
-				fit = 2
-			elif _count_matching_tiles(owned, ranged) > 0:
-				fit = 1
-		"twin_bell":
-			var finishing_beats := {}
-			fit = 1
-			for lane: Array in equipped:
-				var attack_beats: Array[int] = []
-				for tile: Dictionary in lane:
-					var spec: Dictionary = ArenaSim.TILES[tile.id]
-					if spec.damage > 0:
-						attack_beats.append(int(tile.start) + int(spec.width))
-				if attack_beats.any(func(beat: int): return finishing_beats.has(beat)):
-					fit = 3
-					break
-				for beat: int in attack_beats:
-					finishing_beats[beat] = true
-		"flurry_spindle":
-			# Repeated single hits can activate this too; flurries are one possible route.
-			var flurry := func(tile: String): return int(ArenaSim.TILES[tile].get("slash_hits", 1)) >= 3
-			fit = 2 if _count_matching_tiles(equipped, flurry) > 0 else int(_count_matching_tiles(owned, flurry) > 0)
-		"broad_edge":
-			var wide := func(tile: String): return ArenaSim.TILES[tile].damage > 0 and ArenaSim.TILES[tile].width >= 3
-			fit = 2 if _count_matching_tiles(equipped, wide) > 0 else int(_count_matching_tiles(owned, wide) > 0)
-		"windthread_spool":
-			var mobile := func(tile: String):
-				var spec: Dictionary = ArenaSim.TILES[tile]
-				return ArenaSim.is_blink_tile(tile) or bool(spec.get("charge", false)) or float(spec.get("retreat", 0.0)) > 0.0
-			fit = 2 if _count_matching_tiles(equipped, mobile) > 0 else int(_count_matching_tiles(owned, mobile) > 0)
-		"riposte_charm":
-			var guarded := func(tile: String):
-				var spec: Dictionary = ArenaSim.TILES[tile]
-				return int(spec.get("guard", 0)) > 0 or int(spec.get("ally_guard", 0)) > 0
-			fit = 2 if _count_matching_tiles(equipped, guarded) > 0 else int(_count_matching_tiles(owned, guarded) > 0)
-	var tile: String = "" if candidates.is_empty() else _sample(candidates, 1, int(data.seed), _node_salt(182 + ELITE_RELICS.find(id)))[0]
-	return {"id": id, "fit": fit, "companion": tile}
+func _elite_relic_offer(id: String, _equipped := []) -> Dictionary:
+	# New drafts leave pairings to the player. Already-saved offers retain their
+	# own companion field and are handled unchanged by choose_elite_relic.
+	var offer := {"id": id, "role": "", "companion": ""}
+	var owner := ClassRelics.owner(id)
+	if not owner.is_empty():
+		offer["owner"] = owner
+	return offer
 
 
 func _count_matching_tiles(rows: Array, matches: Callable) -> int:
@@ -1300,16 +1253,11 @@ func finish_combat(victory: bool, hp: Variant, combat_stats := {}) -> bool:
 				if not _has_earned_elite_relic():
 					data.elite_guaranteed_tile = ClassDecks.signature(data.hero)
 			elif draft_relic:
-				data.elite_relic_offers = _build_elite_relic_offers()
-				data.elite_guaranteed_tile = ClassDecks.signature(data.hero)
-			else:
-				# Later elites favor elite relics and can still award metaprogression unlocks.
-				var elite_pool := _available_elite_relics()
-				var relic_pool := _available_relics() + elite_pool + elite_pool
-				if not relic_pool.is_empty():
-					var found: String = _sample(relic_pool, 1, int(data.seed), _node_salt(82))[0]
-					data.relics.append(found)
-					data.node_notice = "Relic acquired: " + RELICS[found].label
+				if not _has_earned_elite_relic():
+					data.elite_relic_offers = _build_elite_relic_offers()
+					data.elite_guaranteed_tile = ClassDecks.signature(data.hero)
+				else:
+					data.elite_relic_offers = _build_later_elite_relic_offers()
 		_:
 			data.gold += 12
 	_prepare_party_rewards(kind)
@@ -1320,7 +1268,8 @@ func _resolve_boss() -> void:
 	_grant_marks(4)
 	if not is_final_boss():
 		if _has_boss_relic_draft():
-			data.node_notice = "%s fell. Choose a Legendary, then claim a boss relic and recruit a second hero." % data.node.label
+			var rank := "second" if data.heroes.size() == 1 else "third"
+			data.node_notice = "%s fell. Choose your Legendaries, then claim a boss relic and recruit a %s hero." % [data.node.label, rank]
 			return
 		var rank := "second" if data.heroes.size() == 1 else "third"
 		var reward_copy := "a Legendary" if data.heroes.size() == 1 else "your Legendaries"
@@ -1399,8 +1348,27 @@ func _resolve_boss() -> void:
 
 
 func _has_boss_relic_draft() -> bool:
-	return data.location == "brass" and data.difficulty in ["medium", "hard"] and data.segment == 1 \
-		and BOSS_RELICS.has(data.node.get("boss_id", ""))
+	return data.get("location") in LOCATION_LABELS and data.get("node", {}).get("type") == "boss" \
+		and int(data.get("segment", 1)) in [1, 2] and not is_final_boss() and not _boss_relic_pool().is_empty()
+
+
+func _boss_relic_pool() -> Array:
+	var pool: Array = []
+	var regional: Array = RegionalBossRelics.BY_REGION.get(data.get("location", "brass"), [])
+	for id: String in regional + NEUTRAL_BOSS_RELICS:
+		if RELICS.has(id) and id not in data.get("relics", []) and id not in pool:
+			pool.append(id)
+	return pool
+
+
+func _build_boss_relic_offers() -> Array:
+	var pool := _boss_relic_pool()
+	var regional: Array = RegionalBossRelics.BY_REGION.get(data.get("location", "brass"), [])
+	regional = regional.filter(func(id: String): return id in pool)
+	var offers := _sample(regional, 1, int(data.seed), _node_salt(193))
+	var remaining := pool.filter(func(id: String): return id not in offers)
+	offers.append_array(_sample(remaining, 3 - offers.size(), int(data.seed), _node_salt(194)))
+	return offers
 
 
 func reward_lane() -> int:
@@ -1628,8 +1596,7 @@ func reward(id: String, placement := {}) -> bool:
 	elif data.node.type == "boss":
 		if _has_boss_relic_draft():
 			data.phase = "boss_relic"
-			var relics: Array = BOSS_RELICS[data.node.boss_id]
-			data.offers = _sample(relics, relics.size(), int(data.seed), _node_salt(193))
+			data.offers = _build_boss_relic_offers()
 			data.node_notice = ""
 		else:
 			_start_recruitment()
@@ -2457,7 +2424,7 @@ func _combat_reward_draft(kind: String, lane: int) -> Dictionary:
 	if kind == "elite":
 		var pool := _class_reward_pool(hero_id, 1, rows) + _class_reward_pool(hero_id, 2, rows) + _class_reward_pool(hero_id, 3, rows)
 		var fixed: Array = []
-		var first_elite := not elite_relic_offers().is_empty() and (not party_elite_relic_draft() or data.has("elite_guaranteed_tile"))
+		var first_elite := not elite_relic_offers().is_empty() and data.has("elite_guaranteed_tile")
 		if first_elite:
 			fixed.append(ClassDecks.signature(hero_id))
 		elif lane == 0 and data.node.type == "elite":
@@ -3281,6 +3248,7 @@ func _restore_integers() -> void:
 	_restore_node(data.node)
 	if not data.has("elite_relic_drafted"):
 		data.elite_relic_drafted = _has_earned_elite_relic()
+	data.party_elite_relic_stages = _completed_party_elite_relic_stages().map(func(stage: Variant): return int(stage))
 	if data.has("enchantment"):
 		data.enchantment_drafts = _completed_enchantment_drafts()
 		data.enchantments = enchantments()

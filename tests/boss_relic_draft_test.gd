@@ -164,6 +164,11 @@ func _check_draft_and_shop(game: Control) -> void:
 	if not _check(ArenaSim.TILES[legendary].rarity == "legendary" and game.run_claim_reward(legendary),
 		"The original hero must receive the normal Legendary pick before the relic draft."):
 		return
+	_check(run.boss_relic_offers().size() == 3, "A new boss draft offers three distinct regional and neutral choices.")
+	# Preserve a four-choice older checkpoint to exercise its existing Ledger UI
+	# and shop behavior independently of the new seeded three-choice selection.
+	run.data.offers = FrontierRun.BOSS_RELICS.tollkeeper.duplicate()
+	_check(run.save(), "Save the historical four-choice Tollkeeper checkpoint.")
 	var draft := run.boss_relic_offers()
 	var ids := draft.map(func(offer: Dictionary): return offer.id)
 	ids.sort()

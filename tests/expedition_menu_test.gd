@@ -315,12 +315,17 @@ func _check_practice_retry() -> void:
 		game.run_menu()
 		var loaded: bool = run.load_save(save_path)
 		game.run_resume()
+		# Resume refreshes the compact count text; let both deferred container
+		# layout passes finish before measuring its header geometry.
+		await process_frame
+		await process_frame
 		_check(loaded and game.combat_meter.snapshot() == meter,
 			"Resuming the saved reward preserves the original combat totals.")
 		var stored_id := str(run.data.offers.front())
 		_check(not game.storage_screen.is_visible_in_tree() and game.storage_button.is_visible_in_tree()
 			and game.storage_button.get_parent() == game.action.get_parent() and game.storage_button.size.x <= 112,
-			"A resumed reward preserves complete choices and exposes compact storage in the header.")
+			"A resumed reward preserves complete choices and exposes compact storage in the header (size=%s, text=%s, parent=%s)." % [
+				game.storage_button.size, game.storage_button.text, game.storage_button.get_parent().name])
 		var field: Rect2 = game.arena.get_global_rect()
 		await _click(game.storage_button, "the resumed reward storage header control")
 		await process_frame

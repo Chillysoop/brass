@@ -176,7 +176,8 @@ func _medium_playthrough(game: Control) -> Dictionary:
 				hp_at_recruit = int(run.data.hp)
 				_check(run.choose_hero(run.data.offers[0]), "Recruit a second hero.")
 			"boss_relic":
-				_check(run.choose_boss_relic("tollkeeper_signet"), "Claim the Tollkeeper relic before recruiting on Medium.")
+				var relic: String = "tollkeeper_signet" if "tollkeeper_signet" in run.data.offers else run.data.offers[0]
+				_check(run.choose_boss_relic(relic), "Claim an offered boss relic before recruiting on Medium.")
 			"relic":
 				run.choose_relic("pocket_bell")
 			"starter":
@@ -312,7 +313,7 @@ func _new_route_playthrough(game: Control, difficulty: String, location: String,
 			"boss_relic":
 				boss_drafts += 1
 				var relic: String = "bastion_medal" if "bastion_medal" in run.data.offers else run.data.offers[0]
-				_check(run.choose_boss_relic(relic), "Claim the Act I boss relic before recruiting on Hard.")
+				_check(run.choose_boss_relic(relic), "Claim the intermediate boss relic before recruiting.")
 			"recruit_starter":
 				var needs_bash: bool = crown_medium or ((crown_hard or moonwreck_hard) and run.data.heroes.size() == 3)
 				var recruit_tile := "bash" if needs_bash else "shot"
@@ -466,7 +467,8 @@ func _new_route_playthrough(game: Control, difficulty: String, location: String,
 				_check(false, "Unexpected phase: " + str(run.data.phase))
 				break
 	_check(run.data.get("result") == "victory", "%s %s must clear the final boss." % [location, difficulty])
-	_check(boss_drafts == (1 if brass_hard else 0), "Only the first Brass Hard boss should offer this relic draft.")
+	var expected_drafts := {"easy": 0, "medium": 1, "hard": 2}
+	_check(boss_drafts == expected_drafts[difficulty], "Every nonfinal boss offers one relic draft in every region.")
 	var expected_sizes := {"easy": [1], "medium": [1, 2], "hard": [1, 2, 3]}
 	_check(boss_party_sizes == expected_sizes[difficulty], "Each boss must have the expected party size.")
 	match difficulty:

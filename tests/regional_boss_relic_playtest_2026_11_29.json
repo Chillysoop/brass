@@ -1,0 +1,277 @@
+{
+  "date": "2026-11-29",
+  "status": "verified",
+  "source_base": "7a4acb382bb13a8af6d70289bb2f12978ba9de3e",
+  "scope": {
+    "new_regional_boss_relics": 12,
+    "retained_boss_relics": 7,
+    "regions": {
+      "brass": [
+        "overrun_flywheel",
+        "wreckseed_dynamo",
+        "counterweight_gantry"
+      ],
+      "glass": [
+        "prism_orrery",
+        "refraction_fork",
+        "mercury_casket"
+      ],
+      "crown": [
+        "processional_standard",
+        "threefold_sceptre",
+        "crown_of_safe_passage"
+      ],
+      "moonwreck": [
+        "keelstone_anchor",
+        "parting_conch",
+        "ferrymans_oar"
+      ]
+    },
+    "retained_ids": [
+      "tollkeeper_signet",
+      "bastion_medal",
+      "guild_ledger",
+      "tollkeeper_repair_kit",
+      "bellmaker_clapper",
+      "bellmaker_long_echo",
+      "bellmaker_resonant_plate"
+    ],
+    "map_environment_work": "paused",
+    "targeting": "existing controls only",
+    "scouting_previews_enemy_tips": "not added"
+  },
+  "progression": {
+    "bosses": "All four regions: nonfinal Act I/II bosses resolve every hero Legendary tile pick, then one boss relic choice, then recruitment. Final bosses retain trophies and victory without a post-run relic pick; Easy Act I is final.",
+    "boss_pool": "Three regional IDs plus seven retained neutral IDs; seeded, distinct and unowned, with one regional choice when available and up to three total. Exhausted pools never fabricate duplicates.",
+    "elites": "Every newly won elite or optional elite bounty replaces its existing one-relic drop with a three-choice draft when available. Choosing grants exactly one relic; existing 20 gold, two Marks and hero tile rewards remain.",
+    "class_relics": "First party elite opportunity is tracked separately for stages 2 and 3. Reserve the newest living recruit unowned class relic, falling back to another living unclaimed owner. Declined class relics remain eligible in later elite pools.",
+    "acquisition_gate": "Boss defeat; no new meta purchase gate for regional boss relics.",
+    "new_combo_prescription": "No new fit/pivot roles, named companion-tile injection or forced combinations."
+  },
+  "compatibility": {
+    "save_version": "unchanged",
+    "preserved": [
+      "All seven historical boss IDs",
+      "Exact saved pending offers/order, including older four-choice boss drafts",
+      "Existing class/party flags and owned relics",
+      "Older saved companion metadata and its original reward behavior",
+      "Already-paid checkpoints without retroactive rewards"
+    ],
+    "migration": "The old run-global party flag becomes Act II history and does not block the third recruit. Resolving an older pending draft records its original stage.",
+    "validation": "Optional stage history is bounded and validated; invalid IDs/duplicate choices are rejected. Failed selection saves restore ownership, stage flags and pending reward queues."
+  },
+  "combat_contract": {
+    "timing_cases": 48,
+    "timing_method": "12 relics x ordinary/final-slot release x 1x/3x stepping, with exact endpoint ticks and matching deterministic traces; stored effects respond to their later actual trigger.",
+    "resources_and_source": "Actual HP damage/healing, Guard gained/absorbed, source tile/actor/order and later trigger metadata are preserved. Stored Wreck damage credits its original kill tile, including the causal native-versus-secondary-kill regression.",
+    "guard_sources": "Mercury keeps the real tile Guard-giver ledger even after that giver falls; passive Guard without a tile source uses the actual releasing support tile rather than inventing an earlier activation.",
+    "movement": "Use measured clear travel, wall/body/resistance limits and the actual moved body. Predicted wall contact and zero movement do not invent a proc.",
+    "secondary_effects": "Bounded fixed noncritical damage; tagged secondary effects do not recursively retrigger boss relics or replay native hit/cast animations.",
+    "activation_context_compatibility_fix": "Regional reach metadata is written only when the active context actor/tile matches. Direct legacy private cast calls outside an activation retain an empty context. Valid timeline releases and model-audit control flow are unchanged; final broad/rerun evidence is pending.",
+    "revival": "Ferryman revives one fallen hero once per fight at 20% maximum HP in a legal clear landing, preserves spent cooldowns, credits the releasing support tile and cannot rescue an already defeated party."
+  },
+  "presentation": {
+    "painted_png_portraits": 12,
+    "native_svg_hud_sigils": 12,
+    "art_method": "Separate built-in image_gen transparent generations, with one targeted built-in Refraction Fork edit; original painted artifacts. PNGs are lossless native-output copies. HUD sigils are authored native vectors.",
+    "provenance": "assets/relics/regional-boss-provenance.json",
+    "effects": "Distinct finite readiness/release motifs retain native hero release poses; source credit and actual mover remain separate.",
+    "compact_fix": "Measured 854x480 card/claim overflow fixed by reducing standalone portraits to 72px below 520px height. Full rules remain at least 13px with no internal scrolling and the outline-free portrait style.",
+    "inventory_badge_fix": "Inventory/storage count refresh is shared so drag/reward changes refresh the menu badge immediately."
+  },
+  "focused_evidence": {
+    "combat": {
+      "status": "passed",
+      "cases": 48,
+      "stderr_bytes": 0,
+      "proof": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-regional-boss-final-ed0f76946f704482903101cd104bfc5e\\regional_boss_relic_combat_test-4895a94151bd4e3089faac0492ae12f6\\result.json"
+    },
+    "reward_states": {
+      "status": "recorded_pass",
+      "seeded_offer_sets": 3072,
+      "controlled_boss_transitions": 24,
+      "third_recruit_classes": 12,
+      "test": "tests/regional_boss_reward_test.gd",
+      "proof": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-regional-boss-500949696d704527bc06dc43e4479a3c\\regional_boss_reward_test-3147a27fa5bd401581432042954e6bc2\\result.json",
+      "note": "Controlled state transitions are not combat wins. Final fresh broad rerun remains pending."
+    },
+    "ui": {
+      "status": "recorded_pass_after_compact_fix",
+      "viewports": [
+        "1280x800",
+        "854x480"
+      ],
+      "coverage": "All 12 new portraits/full rules, legacy four-choice save, real one-click boss and third-hero class claims, unchanged tile queues.",
+      "proof": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-regional-boss-500949696d704527bc06dc43e4479a3c\\regional_boss_relic_ui_test-b57e6b628e734ce5bda84e7501ebe8bc\\result.json",
+      "note": "Controlled scene fixtures; not a blind playtest or final packed verification."
+    }
+  },
+  "model_audit": {
+    "status": "passed_without_incomplete_runs",
+    "region": "brass",
+    "difficulty": "hard",
+    "classes": 12,
+    "seeds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "existing_policies_per_class": 2,
+    "runs": 96,
+    "outcomes": {
+      "victory": 28,
+      "defeat": 68,
+      "incomplete": 0
+    },
+    "by_class": {
+      "warden": {
+        "victory": 4,
+        "defeat": 4,
+        "incomplete": 0
+      },
+      "hexwright": {
+        "victory": 1,
+        "defeat": 7,
+        "incomplete": 0
+      },
+      "duelist": {
+        "victory": 1,
+        "defeat": 7,
+        "incomplete": 0
+      },
+      "apothecary": {
+        "victory": 5,
+        "defeat": 3,
+        "incomplete": 0
+      },
+      "starshot": {
+        "victory": 1,
+        "defeat": 7,
+        "incomplete": 0
+      },
+      "bulwark": {
+        "victory": 6,
+        "defeat": 2,
+        "incomplete": 0
+      },
+      "breaker": {
+        "victory": 2,
+        "defeat": 6,
+        "incomplete": 0
+      },
+      "lancer": {
+        "victory": 0,
+        "defeat": 8,
+        "incomplete": 0
+      },
+      "cantor": {
+        "victory": 7,
+        "defeat": 1,
+        "incomplete": 0
+      },
+      "rune_smith": {
+        "victory": 0,
+        "defeat": 8,
+        "incomplete": 0
+      },
+      "wayfarer": {
+        "victory": 1,
+        "defeat": 7,
+        "incomplete": 0
+      },
+      "cinder_mage": {
+        "victory": 0,
+        "defeat": 8,
+        "incomplete": 0
+      }
+    },
+    "boss_relic_claims": 99,
+    "distinct_selected_boss_ids": 5,
+    "boss_relic_selection_counts": {
+      "wreckseed_dynamo": 37,
+      "counterweight_gantry": 26,
+      "bellmaker_resonant_plate": 17,
+      "bellmaker_long_echo": 13,
+      "tollkeeper_signet": 6
+    },
+    "brass_regional_selected": {
+      "overrun_flywheel": 0,
+      "wreckseed_dynamo": 37,
+      "counterweight_gantry": 26
+    },
+    "runs_by_owned_boss_relic_count": {
+      "0": 30,
+      "1": 33,
+      "2": 33
+    },
+    "defeats_by_act": {
+      "1": 30,
+      "2": 33,
+      "3": 5
+    },
+    "method": "Unchanged class_build_audit heuristic; 12 unlocked lead classes x seeds 1-4 x two existing build policies; actual combat simulation and legal reward APIs. Brass Hard only. Not a human playtest or matched before/after balance trial.",
+    "limits": [
+      "Four seeds per class; outcomes are descriptive and policy-sensitive, not class balance conclusions.",
+      "The policy prefers three historical boss IDs, otherwise the first offered. Ownership is selection evidence, not unbiased choice-frequency evidence.",
+      "Only the Brass regional trio is eligible in these combat runs. Separate model state tests cover all four regions and 3,072 seeded offer sets.",
+      "No source/policy tuning or retries after losses. Scratch saves and isolated APPDATA only."
+    ],
+    "stderr_bytes": 0,
+    "raw_evidence": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-regional-boss-final-ed0f76946f704482903101cd104bfc5e\\class-audit-051f048c908f4b96a0f354d9b31cda5c\\class-audit.json",
+    "analysis": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-regional-boss-final-ed0f76946f704482903101cd104bfc5e\\class-audit-051f048c908f4b96a0f354d9b31cda5c\\analysis.json"
+  },
+  "broad_suite_verification": {
+    "UniqueSuites": 105,
+    "Passed": 105,
+    "Failed": [],
+    "FinalSelectedStderrBytes": 0,
+    "Method": "105 unique source suites, with focused reruns after actual integration fixes and obsolete test fixture corrections. Initial attempts remain preserved.",
+    "InitialFailures": [
+      "expedition_menu_test",
+      "frontier_combat_test",
+      "frontier_run_test",
+      "party_reward_test"
+    ],
+    "Corrections": "Guard direct casts against fabricated activation contexts; preserve old later-elite tile cadence; await actual deferred geometry; update only obsolete generated companion and pending elite choice fixtures. Legacy saved companion coverage remains.",
+    "Evidence": "C:\\Users\\conne\\AppData\\Local\\Temp\\brass-regional-boss-final-ed0f76946f704482903101cd104bfc5e\\effective-suites.json"
+  },
+  "packed_verification": {
+    "Modes": [
+      "export",
+      "core",
+      "combat",
+      "progression",
+      "ui",
+      "visual",
+      "retained_visual"
+    ],
+    "Passed": 7,
+    "Failed": [],
+    "PackBytes": 77414148,
+    "Sha256": "2343656C666A530173AD6DC31780FDDD2C6DAC20230F79D64781D24CA4F9AA9C",
+    "FrozenRuntimeSourceFiles": 1200,
+    "FrozenSourceManifestSha256": "66DE2D3C54D5A28D33759CF8175ACFFD10B00F3CE7E2C9E5C1920BDB9A22CA2B",
+    "SourceAndPackUnchanged": true,
+    "RuntimeTestsUseSourceProject": false,
+    "Method": "Actual release PCK, tests excluded, external assertion scripts load res:// from the pack. GPU core, compact UI, all12 regional ready/release motifs and retained animation/audio scenarios.",
+    "RetainedContent": {
+      "Tiles": 1249,
+      "AnimationRoots": 185,
+      "Actors": 104,
+      "NativeMotionClips": 116,
+      "MotionTextures": 114,
+      "AudioInstruments": 36
+    },
+    "Evidence": "C:/Users/conne/AppData/Local/Temp/brass-regional-boss-final-ed0f76946f704482903101cd104bfc5e"
+  },
+  "live_UI_report": {
+    "Path": "tests/regional_boss_relic_live_playtest_2026_11_29.json",
+    "Method": "Source-informed visible UI only, copied earned profile; not a blind study.",
+    "Attempts": 2,
+    "First": "Breaker: Act I boss defeat.",
+    "Second": "Lancer: Act I boss victory at11HP, Legendary tile claim, new Wreckseed Dynamo claim, saved at recruitment. Full Hard run not completed.",
+    "OriginalProfileUnchanged": true,
+    "InstalledReleaseVerification": "Recorded separately after deployment; this source UI report does not claim an installed run."
+  }
+}

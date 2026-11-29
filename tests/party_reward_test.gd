@@ -323,8 +323,8 @@ func _check_signature_milestones() -> void:
 			_check(run.finish_combat(true, hp), "Expected a victory before recruiting.")
 			for hero_index in range(leg):
 				run.reward("skip")
-			if leg == 1:
-				_check(run.choose_boss_relic("skip"), "Skip the Tollkeeper relic in the signature pacing test.")
+			if run.data.phase == "boss_relic":
+				_check(run.choose_boss_relic("skip"), "Resolve either intermediate boss relic in the signature pacing test.")
 			run.data.offers = [recruit]
 			_check(run.choose_recruit(recruit) and run.choose_recruit_starter(ClassDecks.starter(recruit)),
 				"Expected the recruit to have a normal starter.")
@@ -701,7 +701,7 @@ func _check_first_elite_signatures(run: FrontierRun, lead_signature: String, rec
 	var elite: Dictionary = run.data.layers[elite_row].filter(func(node: Dictionary): return node.type == "elite")[0]
 	run.data.node = run.data.layers[elite_row - 1][elite.column]
 	var preview := run.elite_preview(elite)
-	# Ensure the draft has a relic that can bring a companion tile into the lead's offers.
+	# A pending elite relic must be resolved before either hero's tile draft.
 	for lane: Array in run.loadout.lanes:
 		lane.clear()
 	var won := run.choose_node(elite.id) and run.finish_combat(true, [100, 100])
@@ -709,15 +709,19 @@ func _check_first_elite_signatures(run: FrontierRun, lead_signature: String, rec
 		"The first elite should advertise and award the lead's signature as a choice.")
 	if not won:
 		return
-	var relics := run.elite_relic_offers().filter(func(offer: Dictionary):
-		return not offer.companion.is_empty() and offer.companion not in run.data.offers)
-	_check(not relics.is_empty(), "The first-elite test needs a new relic companion tile.")
+	var relics := run.elite_relic_offers().duplicate(true)
+	_check(relics.size() == 3 and relics.all(func(offer: Dictionary): return offer.companion.is_empty()),
+		"The first elite offers three relic choices without prescribing companion tiles.")
 	if relics.is_empty():
 		return
 	var relic: Dictionary = relics[0]
-	_check(run.load_save(save_path) and run.choose_elite_relic(relic.id) and run.data.offers.size() == 3
-		and lead_signature in run.data.offers and relic.companion in run.data.offers,
-		"The saved first elite draft must preserve the signature while adding the relic companion.")
+	var owned: int = run.data.relics.size()
+	var tiles: Array = run.data.offers.duplicate()
+	var queued: Array = run.data.reward_remaining.duplicate(true)
+	_check(run.load_save(save_path) and run.elite_relic_offers() == relics and run.choose_elite_relic(relic.id)
+		and run.data.relics.size() == owned + 1 and run.elite_relic_offers().is_empty()
+		and run.data.offers == tiles and run.data.reward_remaining == queued and lead_signature in run.data.offers,
+		"The actual saved relic selection pays exactly one relic and preserves both original signature drafts.")
 	_check(run.reward("skip") and run.reward_lane() == 1 and run.data.offers.size() == 3
 		and recruit_signature in run.data.offers and lead_signature not in run.data.offers and run.reward("skip"),
 		"The first elite also offers the recruit's signature in their own draft.")

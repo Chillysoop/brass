@@ -172,6 +172,7 @@ func _check_wayfarers_pin() -> void:
 	sim.units[3].pos = Vector2(880, 470)
 	sim._cast(hero, "blink", "nearest")
 	_check(hero.guard == 0 and _has_event(sim, "miss", "blink"), "Wayfarer's Pin ignores a missed teleport")
+	_check(sim._activation.is_empty(), "A direct ability check outside the timeline must not fabricate an activation ledger.")
 	target.pos = original_position
 	sim._cast(hero, "blink", "nearest")
 	sim._cast(hero, "blink", "nearest")

@@ -1234,7 +1234,9 @@ func _relic_draft_card(cards: HBoxContainer, id: String, button_prefix: String, 
 			button.add_theme_font_size_override("font_size", 13 if short_arena else 16)
 		else:
 			var compact := size.y < 630 or size.x < 960
-			portrait.custom_minimum_size.y = 112 if compact else 205
+			# Keep long boss rules and the claim target inside short windows. Text
+			# stays full size; only the portrait yields the measured extra height.
+			portrait.custom_minimum_size.y = 72 if size.y < 520 else (112 if compact else 205)
 			title.add_theme_font_size_override("font_size", 22 if compact else 29)
 			details.add_theme_font_size_override("normal_font_size", 14 if compact else 17)
 	_responsive(fit_card, panel)

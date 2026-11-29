@@ -1,0 +1,358 @@
+{
+  "date": "2026-11-29",
+  "status": "source_UI_feature_validation_completed_at_saved_Act_I_boss_checkpoint",
+  "method": {
+    "perspective": "source-informed UI playtest, not a blind first-time-player study",
+    "visible_actions": "Only @oai/sky through the Node REPL: screenshots, clicks, drags, and native window controls",
+    "difficulty": "Hard Brass Frontier",
+    "speed": "Visible 3x button for routine combat; no external time manipulation",
+    "profile": "Fresh byte-identical copy of an earned profile with existing class, mastery, folio, and enchantment unlocks",
+    "not_used": [
+      "save or run-state injection",
+      "forced seeds or rerolling the starting offers",
+      "stat purchases or artificial boosts",
+      "restoring a defeated run",
+      "console, scripts, APIs, or hidden input to make game choices"
+    ],
+    "read_only_verification": "After visible Save & Title and Quit, read save metadata, hashes, logs, and OS process status",
+    "limits": "UI observations do not isolate damage contributions or prove every relic trigger. Automated tests are reported separately by the integration owner. No claim of a complete Hard win is made."
+  },
+  "profile_protection": {
+    "source": "C:/Users/conne/AppData/Local/Temp/brass-enchant-live-5e539ce3c8384b948c7cb950658f2f1a/Godot/app_userdata/Brass & Aether/frontier-save.json",
+    "source_sha256_initial_and_after_checkpoint": "250BB8DB358766F943DA7B2D0B11924C1D9EB1DDCA119EF7CDD1C9F58A0DF375",
+    "initial_copy_sha256": "250BB8DB358766F943DA7B2D0B11924C1D9EB1DDCA119EF7CDD1C9F58A0DF375",
+    "initial_copy_byte_identical": true,
+    "isolated_appdata": "C:/Users/conne/AppData/Local/Temp/brass-boss-relic-live-5a3ded0b46834a84892b114e0996baf3",
+    "proof_file": "source-copy-proof.json",
+    "source_unchanged": true,
+    "initial_marks": 162,
+    "marks_after_first_loss": 164,
+    "marks_at_second_act_1_checkpoint": 170
+  },
+  "runtime": {
+    "engine": "C:/Users/conne/Games/Brass Aether/tools/Godot_v4.7.2-stable_win64.exe",
+    "project": "C:/Users/conne/pick 3/brass-aether-game",
+    "rendering_method": "gl_compatibility",
+    "initial_process_id": 39704,
+    "resumed_process_id": 39016,
+    "both_exited_through_game_ui": true,
+    "initial_stderr_bytes": 0,
+    "resumed_stderr_bytes": 0,
+    "logs": [
+      "game-initial-out.log",
+      "game-initial-err.log",
+      "game-out.log",
+      "game-err.log"
+    ],
+    "gpu_released_for_packaged_checks": true
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "seed": 1671991986,
+      "natural_lead_offers": [
+        "Breaker",
+        "Lancer",
+        "Bulwark"
+      ],
+      "lead": "Breaker",
+      "earned_mastery": "Steel-Toed",
+      "starting_relic": "Cadence Wheel",
+      "starting_tile": "Breaker Maul",
+      "opening_enchantment": "Split Fault",
+      "route": [
+        {
+          "node": "Gate Trial",
+          "result": "victory",
+          "hp_after": 97,
+          "gold_after": 24,
+          "tile_taken": "Slam"
+        },
+        {
+          "node": "Wall Patrol",
+          "result": "victory",
+          "hp_after": 80,
+          "gold_after": 36,
+          "tile_taken": "Breaker Maul - Covering"
+        },
+        {
+          "node": "Relay Market",
+          "purchase": "Shoulder Check",
+          "cost": 28,
+          "gold_after": 8
+        },
+        {
+          "node": "The Tempered Guard",
+          "kind": "elite",
+          "result": "victory",
+          "hp_after": 62,
+          "gold_after": 28,
+          "relic_offers": [
+            "Riposte Charm",
+            "Sanctuary Censer",
+            "Wakehook Spool"
+          ],
+          "relic_taken": "Riposte Charm",
+          "tile_taken": "Collision Hammer"
+        },
+        {
+          "node": "Relay Duel",
+          "result": "victory",
+          "hp_after": 62,
+          "gold_after": 40,
+          "tile_taken": "Short Fuse"
+        },
+        {
+          "node": "Ember Post",
+          "choice": "Heal",
+          "hp_after": 92
+        },
+        {
+          "node": "The Tollkeeper",
+          "kind": "boss",
+          "result": "defeat",
+          "hp_after": 0,
+          "boss_remaining": "Approximately one fifth of the visible HP bar; no precise numeric HP observed"
+        }
+      ],
+      "boss_loadout": [
+        "Shoulder Check",
+        "Collision Hammer",
+        "Breaker Maul - Covering",
+        "one empty cell"
+      ],
+      "enchantment_move": "Moved Split Fault from stored common Breaker Maul to the equipped Covering Maul through the storage UI",
+      "result": "Act I boss defeat; +2 marks; returned to title and started a second naturally offered expedition",
+      "strategy_limitations": [
+        "Cadence Wheel was a poor match: final sequence used only widths 3 and 4, so its three-distinct-width requirement was not met",
+        "Long follow-ups did not consistently exploit short displacement windows; this is a build choice, not an established combat defect"
+      ],
+      "save_resume_checkpoint": {
+        "when": "Before the elite fight, at the integration owner's request",
+        "sha256": "FDCBDC888D86853E1BF0B0776870C23C973730E791B9FB6D9BCD5E6AD0A2B718",
+        "hp": 80,
+        "gold": 8,
+        "continued_same_seed_and_loadout": true
+      }
+    },
+    {
+      "attempt": 2,
+      "seed": 4145848295,
+      "natural_lead_offers": [
+        "Breaker",
+        "Hexwright",
+        "Lancer"
+      ],
+      "lead": "Lancer",
+      "earned_mastery": "Point Guard",
+      "starting_relic_offers": [
+        "Towline Knot",
+        "Copper Compass",
+        "Mercy Distiller"
+      ],
+      "starting_relic": "Towline Knot",
+      "starting_tile_offers": [
+        "Pull",
+        "Retreat Shot",
+        "Phalanx Charge"
+      ],
+      "starting_tile": "Phalanx Charge",
+      "opening_enchantment_offers": [
+        "Steadfast",
+        "Parting Edge",
+        "Phoenix Wake"
+      ],
+      "opening_enchantment": "Phoenix Wake on Phalanx Charge",
+      "route": [
+        {
+          "node": "Gate Trial",
+          "result": "victory",
+          "hp_after": 99,
+          "gold_after": 24,
+          "tile_taken": "Banner Pierce"
+        },
+        {
+          "node": "Class Cache",
+          "choice": "Guard and Healing",
+          "tile_taken": "Shoulder Check",
+          "rarity": "uncommon"
+        },
+        {
+          "node": "Wall Patrol",
+          "result": "victory",
+          "hp_after": 99,
+          "gold_after": 36,
+          "tile_taken": "Crosscut"
+        },
+        {
+          "node": "Brass Vanguard",
+          "kind": "elite",
+          "result": "victory",
+          "hp_after": 98,
+          "gold_after": 56,
+          "relic_offers": [
+            "Siege Fuse",
+            "Echo Prism",
+            "Afterimage"
+          ],
+          "relic_taken": "Echo Prism",
+          "tile_taken": "Fallen Standard",
+          "rarity": "epic"
+        },
+        {
+          "node": "Dust Ambush",
+          "result": "victory",
+          "hp_after": 98,
+          "gold_after": 68,
+          "tile_taken": "Reverse Cut",
+          "staged_arrival_observed": true
+        },
+        {
+          "node": "Ember Post",
+          "choice": "Forge",
+          "from": "Fallen Standard",
+          "to": "Dawn Vanguard",
+          "rarity_after": "legendary",
+          "single_tile_upgrade_without_combine": true,
+          "returned_to_empty_arena_with_storage": true
+        },
+        {
+          "node": "The Tollkeeper",
+          "kind": "boss",
+          "result": "victory",
+          "hp_before": 98,
+          "hp_after": 11,
+          "gold_after": 68
+        }
+      ],
+      "boss_loadout_before_reward": [
+        "Phalanx Charge with Phoenix Wake",
+        "Dawn Vanguard",
+        "Shoulder Check",
+        "Crosscut",
+        "one empty cell"
+      ],
+      "boss_tile_draft": {
+        "offers": [
+          "Dawn Vanguard",
+          "Part the Ranks",
+          "Comet's Return"
+        ],
+        "all_legendary": true,
+        "taken": "Part the Ranks",
+        "placement": "Dragged onto the same-width Phalanx Charge; Part the Ranks equipped, Phalanx Charge and its enchantment moved safely to storage"
+      },
+      "boss_relic_draft": {
+        "offers": [
+          "Overrun Flywheel",
+          "Wreckseed Dynamo",
+          "Guild Ledger"
+        ],
+        "taken": "Wreckseed Dynamo",
+        "art_and_full_text_visible": true,
+        "distinct_relic_selection_screen": true,
+        "acquisition_confirmed_by_hud_and_saved_relic_list": true,
+        "proc_observed": false,
+        "proc_limit": "Stopped at the following recruit screen; no battle with Wreckseed Dynamo equipped has been played yet"
+      },
+      "saved_checkpoint": {
+        "phase": "recruit",
+        "segment": 1,
+        "second_hero_offers": [
+          "Bulwark",
+          "Starshot",
+          "Duelist"
+        ],
+        "no_second_hero_selected_yet": true,
+        "hp": 11,
+        "max_hp": 100,
+        "gold": 68,
+        "marks_earned_this_run": 6,
+        "relics": [
+          "towline_knot",
+          "echo_prism",
+          "wreckseed_dynamo"
+        ],
+        "save_sha256": "526CA82633B5C1AAED5F47CDEF7ABB138F74517157DE05955650DDC7527966C3",
+        "save_and_title_then_quit_ui": true,
+        "process_exit_verified": true
+      },
+      "saved_combat_stats_after_boss_read_only": [
+        {
+          "tile": "Phalanx Charge",
+          "damage": 104,
+          "kills": 0,
+          "assists": 1
+        },
+        {
+          "tile": "Dawn Vanguard",
+          "damage": 189,
+          "kills": 0,
+          "assists": 1
+        },
+        {
+          "tile": "Shoulder Check",
+          "damage": 76,
+          "kills": 1,
+          "assists": 0
+        },
+        {
+          "tile": "Crosscut",
+          "damage": 30,
+          "kills": 0,
+          "assists": 1
+        }
+      ],
+      "individual_enemy_ids_recorded_after_ui_fights": [
+        "brass_riveter",
+        "scout",
+        "brass_sapper",
+        "brass_shieldwright",
+        "brass_runner",
+        "brass_linksmith",
+        "boss"
+      ],
+      "individual_enemy_repeats_in_played_act": 0,
+      "result": "Act I victory; saved before second recruitment for packaged-release tests. Full Hard expedition remains incomplete."
+    }
+  ],
+  "ui_findings": [
+    {
+      "finding": "Storage menu badge remained stale immediately after a displacement",
+      "status": "fixed by integration owner and verified live after resume",
+      "before": "Menu reported one tile while actual storage contained two",
+      "after": "Next preparation menu and actual two-tile, eight-cell inventory agreed",
+      "regression": "Integration owner added an immediate-caption assertion to the existing nudge regression"
+    },
+    {
+      "finding": "Precise drag placement depends on where the tile is grabbed",
+      "status": "usability observation, not confirmed data-loss bug",
+      "detail": "Grabbing a wide tile at its center preserves that offset and can target a neighboring slot. Dragging near its left edge was predictable. All displaced tiles remained available in storage."
+    },
+    {
+      "finding": "Hard boss is a substantial difficulty jump",
+      "status": "balance observation from two builds only",
+      "detail": "Breaker entered at 92 HP and lost; Lancer entered at 98 HP with a forged legendary and won at 11 HP. This sample is insufficient to justify a numeric balance adjustment."
+    }
+  ],
+  "verified_live_flows": [
+    "Natural class, earned mastery, starter relic, starter tile, and enchantment selection",
+    "Visible enemy attack charge bars, floating damage/Guard numbers, mobility and attack effects",
+    "Drag reward to sequence, same-width swaps, overflow to storage, and safe enchantment retention",
+    "Purchased shop choices remain visible and greyed",
+    "Storage enchantment move",
+    "Save/quit/resume preserves seed, HP, gold, loadout, and enchantment",
+    "Elite relic draft and subsequent elite tile reward",
+    "Rest forge upgrades a single tile and returns to an empty arena with storage open",
+    "Act I boss legendary tile draft followed by the new regional boss relic draft",
+    "Regional boss relic native art, full text, HUD acquisition, and persistence",
+    "Save and Quit from recruitment preserves the pending natural second-hero offers"
+  ],
+  "not_played_in_this_source_UI_session": [
+    "A Wreckseed Dynamo combat proc",
+    "Act II boss relic selection",
+    "Third-hero elite class relic draft",
+    "Act III or complete Hard victory",
+    "The installed release continuation"
+  ]
+}

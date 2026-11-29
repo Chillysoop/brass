@@ -144,10 +144,9 @@ func _check_mastery_and_recruit(game: Control, hero_id: String) -> void:
 	if not _check(game.run_send_reward_to_storage(run.data.offers.front()), "Store the reward so its receipt is present on the recruit draft."):
 		return
 	var relics := run.boss_relic_offers().map(func(offer: Dictionary): return offer.id)
-	relics.sort()
-	if not _check(relics == ["bellmaker_clapper", "bellmaker_long_echo", "bellmaker_resonant_plate"]
-		and not run.choose_boss_relic("guild_ledger") and run.choose_boss_relic("bellmaker_clapper"),
-		"The Bellmaker offers three distinctive relics before recruitment."):
+	if not _check(relics.size() == 3 and relics.all(func(id: String): return relics.count(id) == 1)
+		and not run.choose_boss_relic("pocket_bell") and run.choose_boss_relic(relics[0]),
+		"The Bellmaker offers three distinct seeded boss relics before recruitment."):
 		return
 	var recruit: String = run.data.offers.front()
 	run.profile.mastered_classes.append(recruit)

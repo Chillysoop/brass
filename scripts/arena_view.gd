@@ -12,6 +12,7 @@ const CombatAudio = preload("res://scripts/combat_audio.gd")
 const DiscoveryRelicVisuals = preload("res://scripts/discovery_relic_visuals.gd")
 const VanguardMasteryVisuals = preload("res://scripts/vanguard_mastery_visuals.gd")
 const ClassEnchantmentVisuals = preload("res://scripts/class_enchantment_visuals.gd")
+const RegionalBossRelicVisuals = preload("res://scripts/regional_boss_relic_visuals.gd")
 const WORLD_SIZE := Vector2(1000.0, 520.0)
 const MAX_CASTS := 48
 const MAX_COMBAT_NUMBERS := 64
@@ -94,6 +95,7 @@ const EFFECT_LENGTHS := {
 	"discovery_relic": 0.52,
 	"vanguard_mastery": 0.54,
 	"class_enchantment": 0.54,
+	"regional_boss_relic": 0.78,
 	"class_relic_wave": 0.44,
 	"retreat": 0.46,
 	"charge": 0.50,
@@ -339,8 +341,15 @@ func present(units_data: Array, events: Array, tick := 0, attack_cues: Array = [
 			var oldest: Dictionary = _attack_casts.pop_front()
 			if _actor_casts.get(oldest.actor, {}) == oldest:
 				_actor_casts.erase(oldest.actor)
+	for index in range(_effects.size() - 1, -1, -1):
+		var effect: Dictionary = _effects[index]
+		if effect.kind == "regional_boss_relic" and int(effect.get("regional_until", -1)) >= 0 \
+				and tick > int(effect.regional_until):
+			_effects.remove_at(index)
 	for event in events:
 		var tile: String = event.get("tile", "")
+		if event.kind == "revive":
+			_clear_revived_body(str(event.target), event.get("to", Vector2.ZERO), int(event.tick), int(event.get("six_origin_order", -1)))
 		if event.kind in ["hit", "heal", "guard"]:
 			_add_combat_number(event)
 		if event.kind == "hit" and int(event.get("amount", 0)) > 0:
@@ -366,7 +375,9 @@ func present(units_data: Array, events: Array, tick := 0, attack_cues: Array = [
 			continue
 		var kind: String = ENCOUNTER_EFFECTS.get(tile, event.get("kind", ""))
 		if kind == "relic_proc":
-			if event.has("discovery_relic"):
+			if event.has("regional_boss_relic"):
+				kind = "regional_boss_relic"
+			elif event.has("discovery_relic"):
 				kind = "discovery_relic"
 			elif tile in RELIC_EFFECTS:
 				kind = tile
@@ -388,6 +399,21 @@ func present(units_data: Array, events: Array, tick := 0, attack_cues: Array = [
 		var effect: Dictionary = event.duplicate()
 		effect["kind"] = kind
 		effect["age"] = 0.0
+		if kind == "regional_boss_relic":
+			var ready := str(effect.get("regional_boss_effect", "")).ends_with("_ready")
+			var key := str(effect.get("regional_key", str(effect.regional_boss_relic) + ":" + str(effect.actor)))
+			effect["regional_key"] = key
+			for index in range(_effects.size() - 1, -1, -1):
+				var older: Dictionary = _effects[index]
+				if older.kind == kind and str(older.get("regional_key", "")) == key \
+						and str(older.get("regional_boss_effect", "")).ends_with("_ready"):
+					_effects.remove_at(index)
+			if ready and int(effect.get("regional_until", -1)) > tick:
+				effect["lifetime"] = maxf(EFFECT_LENGTHS[kind], float(int(effect.regional_until) - int(event.tick)) / ArenaSim.TICKS_PER_SECOND)
+			elif ready and int(effect.get("regional_until", -1)) < 0:
+				# Ferryman's Oar waits for a support tile rather than a timer.
+				# Its release (or the fight reset) removes this readiness marker.
+				effect["lifetime"] = INF
 		if kind == "wreckmaster_slam":
 			for unit: Dictionary in units:
 				if unit.id == event.actor:
@@ -449,7 +475,7 @@ func _process(delta: float) -> void:
 	for index in range(_effects.size() - 1, -1, -1):
 		var effect := _effects[index]
 		effect.age += delta
-		if effect.age >= EFFECT_LENGTHS[effect.kind]:
+		if effect.age >= float(effect.get("lifetime", EFFECT_LENGTHS[effect.kind])):
 			_effects.remove_at(index)
 		changed = true
 	for index in range(_combat_numbers.size() - 1, -1, -1):
@@ -490,6 +516,28 @@ func _register_movement_effect(kind: String, event: Dictionary) -> void:
 		if route.size() >= step_count and (enemy_charge or mover.begins_with("hero_")):
 			_positions[mover] = route[0]
 			_curved_charges[mover] = {"route": route, "age": 0.0}
+
+
+func _clear_revived_body(id: String, position: Vector2, revived_tick: int, revived_order: int) -> void:
+	_sprite_deaths.erase(id)
+	_sprite_hits.erase(id)
+	_sprite_blocks.erase(id)
+	_sprite_reactions.erase(id)
+	_movement_recoveries.erase(id)
+	_curved_charges.erase(id)
+	var current: Dictionary = _actor_casts.get(id, {})
+	if not _cast_after_revive(current, revived_tick, revived_order):
+		_actor_casts.erase(id)
+	for index in range(_attack_casts.size() - 1, -1, -1):
+		if _attack_casts[index].actor == id and not _cast_after_revive(_attack_casts[index], revived_tick, revived_order):
+			_attack_casts.remove_at(index)
+	_positions[id] = position
+
+
+func _cast_after_revive(cast: Dictionary, revived_tick: int, revived_order: int) -> bool:
+	var cast_tick := int(cast.get("tick", -1))
+	return cast_tick > revived_tick or (cast_tick == revived_tick \
+		and int(cast.get("activation_order", -1)) > revived_order)
 
 
 func _advance_curved_charge(actor: String, position: Vector2, charge: Dictionary, delta: float) -> Vector2:
@@ -605,6 +653,8 @@ func _draw() -> void:
 					AttackAnimation.draw_secondary_contact(self, profile, start, end, progress, cast_size)
 					shown_contacts.append(end)
 	for effect in _effects:
+		if effect.kind == "regional_boss_relic":
+			_draw_regional_relic(effect, field, "front")
 		_draw_feedback(effect, field)
 	figure_space.append_array(hud_space)
 	var windup_space := _draw_windup_callouts(windup_callouts, figure_space, board)
@@ -1875,13 +1925,29 @@ func _draw_dashed_ellipse(center: Vector2, radius: Vector2, warning: Color, widt
 		draw_polyline(points, warning, width, true)
 
 
+func _draw_regional_relic(effect: Dictionary, field: Rect2, layer: String) -> void:
+	var route := PackedVector2Array()
+	for point: Vector2 in effect.get("regional_path", effect.get("route", PackedVector2Array())):
+		route.append(_project(point, field))
+	var contacts: Array = []
+	for point: Vector2 in effect.get("contact_points", []):
+		contacts.append(_project(point, field))
+	var size_scale := clampf(minf(field.size.x / WORLD_SIZE.x, field.size.y / WORLD_SIZE.y), 0.52, 1.3)
+	var progress := float(effect.age) / float(effect.get("lifetime", EFFECT_LENGTHS.regional_boss_relic))
+	RegionalBossRelicVisuals.draw(self, effect, _project(effect.from, field), _project(effect.to, field),
+		progress, size_scale, route, contacts, layer)
+
+
 func _draw_ground_effect(effect: Dictionary, field: Rect2) -> void:
 	var kind: String = effect.kind
-	if kind in ["pull", "push"] and (effect.has("discovery_relic") or effect.has("class_enchantment")):
+	if kind in ["pull", "push"] and (effect.has("discovery_relic") or effect.has("class_enchantment") or effect.has("regional_boss_relic")):
 		return # The real movement uses the Wakehook's textured flourish below.
 	var from_point := _project(effect.from, field)
 	var to_point := _project(effect.to, field)
 	var progress := float(effect.age) / float(EFFECT_LENGTHS[kind])
+	if kind == "regional_boss_relic":
+		_draw_regional_relic(effect, field, "back")
+		return
 	if kind == "class_enchantment":
 		var size_scale := clampf(minf(field.size.x / WORLD_SIZE.x, field.size.y / WORLD_SIZE.y), 0.52, 1.3)
 		var route := PackedVector2Array()
